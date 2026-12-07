@@ -8,7 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc",
     "lint": "eslint src vite.config.ts eslint-rules --max-warnings 0",
-    "format:check": "prettier --check src vite.config.ts index.html calculator eslint.config.js eslint-rules",
+    "format:check": "prettier --check src vite.config.ts index.html calculator eslint.config.js eslint-rules .github",
     "test": "vitest run",
     "dev": "vite",
     "preview": "vite preview"
