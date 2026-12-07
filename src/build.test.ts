@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const cases = [
   { base: '/', assets: '/assets/' },
@@ -11,10 +11,15 @@ const cases = [
 ];
 
 describe('vite build', () => {
+  let outDir = '';
+  afterEach(() => {
+    rmSync(outDir, { recursive: true, force: true });
+  });
+
   it.each(cases)(
     'serves the placeholder under BASE_PATH "$base"',
     ({ base, assets }) => {
-      const outDir = mkdtempSync(join(tmpdir(), 'mc-build-'));
+      outDir = mkdtempSync(join(tmpdir(), 'mc-build-'));
       execFileSync('node_modules/.bin/vite', ['build', '--outDir', outDir, '--logLevel', 'error'], {
         env: { ...process.env, BASE_PATH: base },
       });
