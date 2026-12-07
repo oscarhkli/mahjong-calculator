@@ -4,7 +4,6 @@
 @types/react-dom
 @typescript-eslint/eslint-plugin
 @typescript-eslint/parser
-esbuild
 eslint
 eslint-config-prettier
 eslint-plugin-jsx-a11y
@@ -14,4 +13,5 @@ prettier
 react
 react-dom
 typescript
+vite
 vitest

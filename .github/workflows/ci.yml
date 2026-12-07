@@ -94,6 +94,7 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          for path in "" calculator/ assets/app.js; do
-            curl --fail --silent --show-error --retry 5 --retry-all-errors --output /dev/null "${PAGE_URL}${path}"
-          done
+          get() { curl --fail --silent --show-error --retry 5 --retry-all-errors "$@"; }
+          get --output /dev/null "$PAGE_URL"
+          script=$(get "${PAGE_URL}calculator/" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
+          get --output /dev/null "$(echo "$PAGE_URL" | cut -d/ -f1-3)${script}"

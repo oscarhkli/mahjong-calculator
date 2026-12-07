@@ -7,7 +7,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import sonarjs from 'eslint-plugin-sonarjs';
 import maxCommentLines from './eslint-rules/max-comment-lines.js';
 
-const TS = ['src/**/*.{ts,tsx}', 'build.ts'];
+const TS = ['src/**/*.{ts,tsx}', 'vite.config.ts'];
 const JS = ['eslint-rules/**/*.js'];
 
 const BAN_INNER_HTML = {

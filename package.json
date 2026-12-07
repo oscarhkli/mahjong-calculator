@@ -5,11 +5,13 @@
   "type": "module",
   "engines": { "node": ">=24.2" },
   "scripts": {
-    "build": "node build.ts",
+    "build": "vite build",
     "typecheck": "tsc",
-    "lint": "eslint src build.ts eslint-rules --max-warnings 0",
-    "format:check": "prettier --check src build.ts eslint.config.js eslint-rules",
-    "test": "vitest run"
+    "lint": "eslint src vite.config.ts eslint-rules --max-warnings 0",
+    "format:check": "prettier --check src vite.config.ts index.html calculator eslint.config.js eslint-rules",
+    "test": "vitest run",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -22,7 +24,6 @@
     "@types/react-dom": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.62.0",
-    "esbuild": "^0.28.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -30,6 +31,7 @@
     "eslint-plugin-sonarjs": "^4.2.3",
     "prettier": "^3.10.1",
     "typescript": "~6.0.2",
+    "vite": "^8.4.1",
     "vitest": "^4.1.11"
   }
 }
