@@ -1,0 +1,37 @@
+{
+  "name": "mahjong-calculator",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc",
+    "lint": "eslint src vite.config.ts eslint-rules --max-warnings 0",
+    "format:check": "prettier --check src vite.config.ts index.html calculator eslint.config.js eslint-rules .github",
+    "test": "vitest run",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.62.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.11"
+  }
+}
