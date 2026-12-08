@@ -1,0 +1,194 @@
+[
+  {
+    "type": "TRICK_HAND",
+    "name": "Trick Hand",
+    "faans": -1,
+    "limitHand": false
+  },
+  {
+    "type": "CHICKEN_HAND",
+    "name": "Chicken Hand",
+    "faans": 0,
+    "limitHand": false
+  },
+  {
+    "type": "SELF_PICK_WITHOUT_EXTRA_FAAN",
+    "name": "Self Pick Without Extra Faan Hand",
+    "faans": 0,
+    "limitHand": false
+  },
+  {
+    "type": "PREVAILING_WIND",
+    "name": "Prevailing Wind",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "SEAT_WIND",
+    "name": "Seat Wind",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "FLOWER_OF_OWN_WIND",
+    "name": "Flower/Season Of Own Wind",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "NO_FLOWERS",
+    "name": "No Flowers/Seasons",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "SELF_PICK",
+    "name": "Self Pick",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "WIN_FROM_WALL",
+    "name": "Win From Wall",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "WIN_BY_LAST_CATCH",
+    "name": "Win By Last Catch",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "ROBBING_KONG",
+    "name": "Robbing Kong",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "WIN_BY_KONG",
+    "name": "Win By Kong",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "COMMON_HAND",
+    "name": "Common Hand",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "MIXED_ORPHANS",
+    "name": "Mixed Orphans",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "ONE_DRAGON",
+    "name": "A Meld of Dragon",
+    "faans": 1,
+    "limitHand": false
+  },
+  {
+    "type": "ALL_FLOWERS",
+    "name": "All Flowers/Seasons",
+    "faans": 2,
+    "limitHand": false
+  },
+  {
+    "type": "FLOWER_HANDS",
+    "name": "Flower Hands",
+    "faans": 3,
+    "limitHand": false
+  },
+  {
+    "type": "ALL_IN_TRIPLETS",
+    "name": "All in Triplets",
+    "faans": 3,
+    "limitHand": false
+  },
+  {
+    "type": "MIXED_ONE_SUIT",
+    "name": "Mixed One Suit",
+    "faans": 3,
+    "limitHand": false
+  },
+  {
+    "type": "SMALL_DRAGON",
+    "name": "Small Dragon",
+    "faans": 3,
+    "limitHand": false
+  },
+  {
+    "type": "SMALL_WINDS",
+    "name": "Small Winds",
+    "faans": 3,
+    "limitHand": false
+  },
+  {
+    "type": "GREAT_DRAGON",
+    "name": "Great Dragon",
+    "faans": 5,
+    "limitHand": false
+  },
+  {
+    "type": "ALL_ONE_SUIT",
+    "name": "All One Suit",
+    "faans": 7,
+    "limitHand": false
+  },
+  {
+    "type": "GREAT_FLOWERS",
+    "name": "Great Flowers",
+    "faans": 8,
+    "limitHand": false
+  },
+  {
+    "type": "WIN_BY_DOUBLE_KONG",
+    "name": "Win By Double Kong",
+    "faans": 8,
+    "limitHand": false
+  },
+  {
+    "type": "SELF_TRIPLETS",
+    "name": "Self Triplets",
+    "faans": 8,
+    "limitHand": false
+  },
+  {
+    "type": "ALL_HONOR_TILES",
+    "name": "All Honor Tiles",
+    "faans": 10,
+    "limitHand": true
+  },
+  {
+    "type": "NINE_GATES",
+    "name": "Nine Gates",
+    "faans": 10,
+    "limitHand": true
+  },
+  {
+    "type": "ORPHANS",
+    "name": "Orphans",
+    "faans": 10,
+    "limitHand": true
+  },
+  {
+    "type": "GREAT_WINDS",
+    "name": "Great Winds",
+    "faans": 13,
+    "limitHand": true
+  },
+  {
+    "type": "THIRTEEN_ORPHANS",
+    "name": "Thirteen Orphans",
+    "faans": 13,
+    "limitHand": true
+  },
+  {
+    "type": "ALL_KONGS",
+    "name": "All Kongs",
+    "faans": 13,
+    "limitHand": true
+  }
+]
