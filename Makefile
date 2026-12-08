@@ -1,4 +1,4 @@
-.PHONY: check deps-lint
+.PHONY: check deps-lint journeys
 
 check: deps-lint
 	npm run format:check
@@ -12,3 +12,6 @@ deps-lint:
 	added=$$(printf '%s\n' "$$got" | grep -vxF -f deps.allow | tr '\n' ' '); \
 	missing=$$(printf '%s\n' "$$got" | grep -vxF -f - deps.allow | tr '\n' ' '); \
 	if [ -n "$$added$$missing" ]; then echo "npm packages differ from deps.allow (added: $$added missing: $$missing): a new npm package needs the human's approval; edit deps.allow"; exit 1; fi
+
+journeys:
+	npx playwright test

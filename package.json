@@ -7,8 +7,8 @@
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc",
-    "lint": "eslint src vite.config.ts eslint-rules --max-warnings 0",
-    "format:check": "prettier --check src vite.config.ts index.html calculator eslint.config.js eslint-rules .github",
+    "lint": "eslint src vite.config.ts playwright.config.ts e2e eslint-rules --max-warnings 0",
+    "format:check": "prettier --check src vite.config.ts playwright.config.ts e2e index.html calculator eslint.config.js eslint-rules .github",
     "test": "vitest run",
     "dev": "vite",
     "preview": "vite preview"
@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

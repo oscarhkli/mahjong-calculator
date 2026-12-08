@@ -33,3 +33,47 @@ describe('lint config', () => {
     expect(await ruleIds('src/scoring/index.ts', 'export {};\n')).toEqual([]);
   });
 });
+
+const SPEC = 'e2e/calculator.spec.ts';
+const SCREEN = 'e2e/screen.ts';
+
+function journey(body: string) {
+  return `import { expect, test } from '@playwright/test';\n\ntest('t', async ({ page }) => {\n  ${body}\n  await expect(page).toHaveTitle('t');\n});\n`;
+}
+
+describe('journey lint', () => {
+  it.each([
+    "await page.getByTestId('a').click();",
+    "await page.getByAltText('a').click();",
+    "await page.getByLabel('a').click();",
+    "await page.locator('a').click();",
+    "await page.$('a');",
+    "await page.$$('a');",
+    'await page.evaluate(() => 1);',
+    "await page.waitForSelector('a');",
+    'await page.screenshot();',
+    'await expect(page).toHaveScreenshot();',
+    'test.skip();',
+    'test.fixme();',
+    "test.only('u', () => undefined);",
+    "await page.getByRole('img').click({ force: true });",
+    "await page.goto('calculator');",
+  ])('a spec may not %s', async body => {
+    expect(await ruleIds(SPEC, journey(body))).toContain('no-restricted-syntax');
+  });
+
+  it('the screen helper may not use getByTestId', async () => {
+    expect(await ruleIds(SCREEN, journey("await page.getByTestId('a').click();"))).toContain(
+      'no-restricted-syntax'
+    );
+  });
+
+  it('a spec may use getByRole', async () => {
+    expect(await ruleIds(SPEC, journey("await page.getByRole('button').click();"))).toEqual([]);
+  });
+
+  it('the screen helper may force a click', async () => {
+    const body = "await page.getByRole('img').click({ force: true });";
+    expect(await ruleIds(SCREEN, journey(body))).toEqual([]);
+  });
+});

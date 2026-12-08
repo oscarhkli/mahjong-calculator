@@ -7,13 +7,48 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import sonarjs from 'eslint-plugin-sonarjs';
 import maxCommentLines from './eslint-rules/max-comment-lines.js';
 
-const TS = ['src/**/*.{ts,tsx}', 'vite.config.ts'];
+const TS = ['src/**/*.{ts,tsx}', 'vite.config.ts', 'e2e/**/*.ts', 'playwright.config.ts'];
 const JS = ['eslint-rules/**/*.js'];
 
 const BAN_INNER_HTML = {
   selector: 'JSXAttribute[name.name="dangerouslySetInnerHTML"]',
   message: 'Render text through React, never turn a string into HTML.',
 };
+
+const E2E_BANS = [
+  {
+    selector: 'CallExpression[callee.property.name=/^getBy(?!(Role|Text)$)/]',
+    message: 'Find elements as a user does, with getByRole or getByText.',
+  },
+  {
+    selector: 'CallExpression[callee.property.name=/^(evaluate|waitForSelector)/]',
+    message: 'Act through the page as a user does, never run code in it.',
+  },
+  {
+    selector: 'CallExpression[callee.property.name=/^(locator|\\$\\$?)$/]',
+    message: 'Find elements as a user does, with getByRole or getByText.',
+  },
+  {
+    selector: 'CallExpression[callee.property.name=/^(screenshot|toHaveScreenshot)$/]',
+    message: 'Assert on text and roles, not pixels, so a CSS change keeps the journeys.',
+  },
+  {
+    selector: 'MemberExpression[object.name="test"][property.name=/^(skip|fixme|only)$/]',
+    message: 'Every journey runs every time.',
+  },
+];
+
+const E2E_SPEC_BANS = [
+  ...E2E_BANS,
+  {
+    selector: 'Property[key.name="force"]',
+    message: 'Click through e2e/screen.ts, the only file that may force a click.',
+  },
+  {
+    selector: 'CallExpression[callee.property.name="goto"]',
+    message: 'Open pages through e2e/screen.ts.',
+  },
+];
 
 export default [
   { linterOptions: { noInlineConfig: true } },
@@ -70,6 +105,14 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'no-restricted-syntax': ['error', BAN_INNER_HTML],
     },
+  },
+  {
+    files: ['e2e/**/*.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...E2E_BANS] },
+  },
+  {
+    files: ['e2e/**/*.spec.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...E2E_SPEC_BANS] },
   },
   {
     files: ['src/scoring/**/*.ts'],
