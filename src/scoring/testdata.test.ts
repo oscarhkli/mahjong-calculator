@@ -16,6 +16,13 @@ interface Hand {
   reasons?: string[];
 }
 
+interface Pattern {
+  type: string;
+  name: string;
+  faans: number;
+  limitHand: boolean;
+}
+
 interface Grouping {
   source: string;
   candidates: unknown[];
@@ -124,8 +131,8 @@ const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: 
 
 const hands = JSON.parse(read('hands.json')) as Hand[];
 const groupings = JSON.parse(read('groupings.json')) as Grouping[];
-const patternRows = [...read('patterns.md').matchAll(/^\| `([A-Z_]+)` +\|[^|]*\| (yes|no) +\|/gm)];
-const limitHands = new Set(patternRows.filter(row => row[2] === 'yes').map(row => row[1]));
+const patterns = JSON.parse(read('patterns.json')) as Pattern[];
+const limitHands = new Set(patterns.filter(p => p.limitHand).map(p => p.type));
 
 const differs = (hand: Hand) =>
   hand.java.error !== undefined ||
@@ -206,11 +213,12 @@ describe('expected results exported from the Java scorer', () => {
     expect(hand?.reasons).toEqual(['limit hand extras']);
   });
 
-  it('covers every pattern in patterns.md plus TRICK_HAND, 32 in all', () => {
+  it('lists 32 unique patterns, and expected uses every one and no other', () => {
+    const types = patterns.map(p => p.type);
+    expect(new Set(types).size).toBe(32);
+    expect(types).toHaveLength(32);
     const seen = new Set(hands.flatMap(hand => hand.expected.winningHandTypes));
-    expect(patternRows).toHaveLength(31);
-    expect([...seen].sort()).toEqual([...patternRows.map(row => row[1]), 'TRICK_HAND'].sort());
-    expect(seen.size).toBe(32);
+    expect([...seen].sort()).toEqual([...types].sort());
   });
 
   it('has 24 grouping rows, each with candidates', () => {
