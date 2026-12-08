@@ -56,6 +56,8 @@ describe('journey lint', () => {
     'test.skip();',
     'test.fixme();',
     "test.only('u', () => undefined);",
+    "test.describe.skip('u', () => undefined);",
+    "test.describe.only('u', () => undefined);",
     "await page.getByRole('img').click({ force: true });",
     "await page.goto('calculator');",
   ])('a spec may not %s', async body => {

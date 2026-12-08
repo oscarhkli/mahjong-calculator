@@ -30,7 +30,7 @@ export function message(page: Page, text: string) {
   return calculator(page).getByText(text);
 }
 
-export function prevailingWind(page: Page) {
+function prevailingWind(page: Page) {
   return calculator(page).getByRole('img').nth(-2);
 }
 

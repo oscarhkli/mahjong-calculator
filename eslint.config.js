@@ -36,6 +36,11 @@ const E2E_BANS = [
     selector: 'MemberExpression[object.name="test"][property.name=/^(skip|fixme|only)$/]',
     message: 'Every journey runs every time.',
   },
+  {
+    selector:
+      'MemberExpression[object.object.name="test"][object.property.name="describe"][property.name=/^(skip|fixme|only)$/]',
+    message: 'Every journey runs every time.',
+  },
 ];
 
 const E2E_SPEC_BANS = [
