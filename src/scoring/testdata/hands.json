@@ -1,0 +1,8253 @@
+[
+  {
+    "source": "ScoreCalculatorTest#1",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#2",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "D3",
+        "D2",
+        "D3",
+        "D4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#3",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "D2",
+        "D2",
+        "D3",
+        "D3",
+        "D4",
+        "D5",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D3"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D2",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#4",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D2",
+        "D2",
+        "D3",
+        "D3",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D4"],
+          "pongs": ["D1", "D2", "D3"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        },
+        {
+          "chows": ["D1", "D1", "D1", "D4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#5",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "WEST",
+        "WEST",
+        "D3",
+        "D3",
+        "D4",
+        "D5",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D3"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#6",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "B2",
+        "B2",
+        "B2",
+        "C5",
+        "C5",
+        "C5",
+        "C7",
+        "C7",
+        "C7",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C5", "C7"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#7",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "B2",
+        "B2",
+        "B2",
+        "C5",
+        "C5",
+        "C5",
+        "C7",
+        "C7",
+        "C7",
+        "EAST",
+        "EAST"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "EAST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C5", "C7"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#8",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "B2",
+        "B2",
+        "B2",
+        "C5",
+        "C5",
+        "C5",
+        "C7",
+        "C7",
+        "C7",
+        "GREEN",
+        "GREEN"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C5", "C7"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#9",
+    "request": {
+      "handTiles": [
+        "WEST",
+        "WEST",
+        "WEST",
+        "B2",
+        "B2",
+        "B2",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "C7",
+        "C7",
+        "C7",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["WEST"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C7"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "ONE_DRAGON", "NO_FLOWERS"],
+      "faans": 6
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "ONE_DRAGON", "NO_FLOWERS"],
+      "faans": 6
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#10",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "C2",
+        "C2",
+        "C2",
+        "D3",
+        "D4",
+        "D5",
+        "D7",
+        "D7",
+        "D7",
+        "B9",
+        "B9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B9",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D3"],
+          "pongs": ["D1", "D7"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 2
+    },
+    "expected": {
+      "winningHandTypes": ["WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 2
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#11",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D5",
+        "D5",
+        "D7",
+        "D7",
+        "D7",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D2"],
+          "pongs": ["D1", "D5", "D7"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#12",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D2",
+        "D2",
+        "D2",
+        "D2",
+        "D3",
+        "D4",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D2", "D7"],
+          "pongs": ["D2", "D9"],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#13",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B3",
+        "B3",
+        "B3",
+        "B8",
+        "B8",
+        "B9",
+        "B9",
+        "B9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B2", "B3", "B9"],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        },
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 12
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 12
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#14",
+    "request": {
+      "handTiles": ["B2", "B2", "B2", "B3", "B3", "B3", "B8", "B8", "B9", "B9", "B9"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["B1"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B2", "B3", "B9"],
+          "kongs": ["B1"],
+          "eye": "B8",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 11
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#15",
+    "request": {
+      "handTiles": ["B1", "B1", "B2", "B2", "B3", "B3", "B8", "B8", "B9", "B9", "B9"],
+      "exposedMelds": {
+        "chows": ["B1"],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#16",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B3",
+        "B3",
+        "B3",
+        "B8",
+        "B8",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B2", "B3"],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        },
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#17",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B3",
+        "B3",
+        "B3",
+        "B8",
+        "B8",
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B2", "B3"],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        },
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B8",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#18",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B3",
+        "B3",
+        "B3",
+        "B9",
+        "B9",
+        "B9",
+        "WEST",
+        "WEST"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B2", "B3", "B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        },
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 8
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 8
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#19",
+    "request": {
+      "handTiles": ["B1", "B1", "B2", "B2", "B3", "B3", "B9", "B9", "B9", "WEST", "WEST"],
+      "exposedMelds": {
+        "chows": ["B1"],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B1", "B1", "B1"],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["MIXED_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 4
+    },
+    "expected": {
+      "winningHandTypes": ["MIXED_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 4
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#20",
+    "request": {
+      "handTiles": ["B3", "B3", "B3", "B9", "B9", "B9", "WEST", "WEST"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": ["B1", "B2"],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B2", "B3", "B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "MIXED_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 7
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_IN_TRIPLETS", "MIXED_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 7
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#21",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B3",
+        "B3",
+        "B3",
+        "B7",
+        "B8",
+        "B9",
+        "WEST",
+        "WEST"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B7"],
+          "pongs": ["B1", "B2", "B3"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        },
+        {
+          "chows": ["B1", "B1", "B1", "B7"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 6
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 6
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#22",
+    "request": {
+      "handTiles": [
+        "B1",
+        "B1",
+        "B1",
+        "B2",
+        "B2",
+        "B2",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "WEST",
+        "WEST"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WEST",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B4", "B7"],
+          "pongs": ["B1", "B2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": ["MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#23",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "RED",
+        "RED",
+        "RED",
+        "GREEN",
+        "GREEN"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_HONOR_TILES",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_HONOR_TILES", "WIN_FROM_WALL"],
+      "faans": 11
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#24",
+    "request": {
+      "handTiles": ["GREEN", "GREEN"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": ["WEST", "RED"],
+        "kongs": ["EAST", "SOUTH"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["WEST"],
+          "kongs": ["EAST", "SOUTH"],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_HONOR_TILES",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_HONOR_TILES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#25",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "NORTH",
+        "NORTH",
+        "NORTH",
+        "GREEN",
+        "GREEN"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST", "NORTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "GREAT_WINDS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["GREAT_WINDS", "WIN_FROM_WALL"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#26",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "RED",
+        "RED",
+        "RED",
+        "GREEN",
+        "GREEN"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "WHITE"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_HONOR_TILES",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_HONOR_TILES", "WIN_FROM_WALL"],
+      "faans": 11
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#27",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "D5",
+        "D6",
+        "D7",
+        "NORTH",
+        "NORTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST"],
+          "kongs": [],
+          "eye": "NORTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D5"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "SMALL_WINDS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": [
+        "SMALL_WINDS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#28",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "D5",
+        "D5",
+        "D5",
+        "NORTH",
+        "NORTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST"],
+          "kongs": [],
+          "eye": "NORTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D5"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "SMALL_WINDS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "SMALL_WINDS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#29",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "D5",
+        "D5",
+        "D5",
+        "D4",
+        "D4"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D5"],
+          "kongs": [],
+          "eye": "D4",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#30",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "RED",
+        "RED",
+        "RED",
+        "NORTH",
+        "NORTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST"],
+          "kongs": [],
+          "eye": "NORTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_HONOR_TILES",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_HONOR_TILES", "WIN_FROM_WALL"],
+      "faans": 11
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#31",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "NORTH",
+        "RED",
+        "RED",
+        "NORTH",
+        "NORTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST", "NORTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "RED",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "GREAT_WINDS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["GREAT_WINDS", "WIN_FROM_WALL"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#32",
+    "request": {
+      "handTiles": [
+        "EAST",
+        "EAST",
+        "EAST",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH",
+        "WEST",
+        "WEST",
+        "WEST",
+        "NORTH",
+        "D1",
+        "D1",
+        "NORTH",
+        "NORTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH", "WEST", "NORTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "GREAT_WINDS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["GREAT_WINDS", "WIN_FROM_WALL"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#33",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D2",
+        "D2"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "WHITE"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1", "D2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#34",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "D1",
+        "D2",
+        "D3",
+        "D2",
+        "D2",
+        "D2"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "WHITE"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": ["D2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": [
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 10
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#35",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "D1",
+        "D2",
+        "D3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "WHITE"],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "SMALL_DRAGON",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 7
+    },
+    "expected": {
+      "winningHandTypes": [
+        "SMALL_DRAGON",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 7
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#36",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "D1",
+        "D1",
+        "D2",
+        "D2",
+        "D2"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D2"],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#37",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "D1",
+        "D3",
+        "D2",
+        "D2",
+        "D2"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D2",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#38",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "D2",
+        "D3",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D2", "D3"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#39",
+    "request": {
+      "handTiles": [
+        "RED",
+        "RED",
+        "RED",
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "C3",
+        "C3",
+        "C2",
+        "C2",
+        "C2"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C2"],
+          "kongs": [],
+          "eye": "C3",
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#40",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D9",
+        "D9",
+        "D9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST"],
+          "kongs": [],
+          "eye": "SOUTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 12
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 12
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#41",
+    "request": {
+      "handTiles": [
+        "D9",
+        "D9",
+        "D9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["D1"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST"],
+          "kongs": [],
+          "eye": "SOUTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D9"],
+          "kongs": ["D1"],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 11
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#42",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D9",
+        "D9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 12
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 12
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#43",
+    "request": {
+      "handTiles": [
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "D9",
+        "D9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#44",
+    "request": {
+      "handTiles": [
+        "WHITE",
+        "WHITE",
+        "WHITE",
+        "D9",
+        "D9",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN", "WHITE"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "GREAT_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#45",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "C9",
+        "C9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST", "SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "C9",
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 9
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 9
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#46",
+    "request": {
+      "handTiles": [
+        "WHITE",
+        "WHITE",
+        "D9",
+        "D9",
+        "D9",
+        "GREEN",
+        "GREEN",
+        "GREEN",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED", "GREEN"],
+          "kongs": [],
+          "eye": "WHITE",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "SMALL_DRAGON",
+        "MIXED_ONE_SUIT",
+        "WIN_FROM_WALL",
+        "ONE_DRAGON",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 13
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#47",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "B9",
+        "B9",
+        "B9",
+        "EAST",
+        "EAST",
+        "EAST",
+        "RED",
+        "RED",
+        "RED",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST"],
+          "kongs": [],
+          "eye": "SOUTH",
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 9
+    },
+    "expected": {
+      "winningHandTypes": [
+        "ALL_IN_TRIPLETS",
+        "MIXED_ORPHANS",
+        "WIN_FROM_WALL",
+        "PREVAILING_WIND",
+        "SEAT_WIND",
+        "ONE_DRAGON",
+        "NO_FLOWERS"
+      ],
+      "faans": 9
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#48",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "B9",
+        "B9",
+        "B9",
+        "D9",
+        "D9",
+        "D9",
+        "C1",
+        "C1",
+        "C1",
+        "C9",
+        "C9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C1"],
+          "kongs": [],
+          "eye": "C9",
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ORPHANS", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 12
+    },
+    "expected": {
+      "winningHandTypes": ["ORPHANS", "WIN_FROM_WALL"],
+      "faans": 11
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#49",
+    "request": {
+      "handTiles": ["D1", "D1", "D1", "B9", "B9", "B9", "D9", "D9", "D9", "C9", "C9"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["C1"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["C1"],
+          "eye": "C9",
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ORPHANS", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["ORPHANS"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#50",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D8"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D2", "D5"],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": "D8",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NINE_GATES", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["NINE_GATES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#51",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D4"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D2", "D2", "D4", "D7"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        },
+        {
+          "chows": ["D1", "D1", "D4", "D7"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D4",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#52",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D4", "D7"],
+          "pongs": ["D9"],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NINE_GATES", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["NINE_GATES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#53",
+    "request": {
+      "handTiles": ["D5", "D6", "D7", "D8", "D9", "D9", "D9", "D9"],
+      "exposedMelds": {
+        "chows": ["D2"],
+        "pongs": ["D1"],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D2", "D5"],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D8", "D9", "D9", "D9", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#54",
+    "request": {
+      "handTiles": ["D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D9", "D9", "D2"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": ["D1"],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D3", "D6"],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": "D2",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#55",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D1"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D4", "D7"],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NINE_GATES", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["NINE_GATES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#56",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D2",
+        "D3",
+        "B1",
+        "B2",
+        "B4",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B2", "B4"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#57",
+    "request": {
+      "handTiles": [
+        "D1",
+        "WEST",
+        "D3",
+        "B1",
+        "GREEN",
+        "B4",
+        "C1",
+        "C2",
+        "C3",
+        "WHITE",
+        "C5",
+        "C6",
+        "D5",
+        "D5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["WEST"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["GREEN", "WHITE"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C5", "C6"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B4"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D5",
+          "unused": ["D1", "D3"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#58",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D3",
+        "D3",
+        "GREEN",
+        "GREEN",
+        "C1",
+        "C1",
+        "C3",
+        "C3",
+        "C5",
+        "C5",
+        "C6",
+        "C6"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "C1",
+          "unused": ["C3", "C3", "C5", "C5", "C6", "C6"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D1",
+          "unused": ["D3", "D3"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "ScoreCalculatorTest#59",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C9",
+        "B1",
+        "B9",
+        "D1",
+        "D9",
+        "EAST",
+        "SOUTH",
+        "WEST",
+        "NORTH",
+        "RED",
+        "GREEN",
+        "WHITE",
+        "C1"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["EAST", "SOUTH", "WEST", "NORTH"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["RED", "GREEN", "WHITE"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "C1",
+          "unused": ["C9"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B9"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D1", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "NO_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#60",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C9",
+        "B1",
+        "B9",
+        "D1",
+        "D9",
+        "EAST",
+        "SOUTH",
+        "WEST",
+        "NORTH",
+        "RED",
+        "GREEN",
+        "WHITE",
+        "EAST"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "EAST",
+          "unused": ["SOUTH", "WEST", "NORTH"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["RED", "GREEN", "WHITE"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C1", "C9"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B9"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D1", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "NO_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#61",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C9",
+        "B1",
+        "B9",
+        "D1",
+        "D9",
+        "EAST",
+        "SOUTH",
+        "WEST",
+        "NORTH",
+        "RED",
+        "GREEN",
+        "WHITE",
+        "WHITE"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["EAST", "SOUTH", "WEST", "NORTH"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "WHITE",
+          "unused": ["RED", "GREEN"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C1", "C9"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B9"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D1", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "NO_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["THIRTEEN_ORPHANS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#62",
+    "request": {
+      "handTiles": ["D5", "D5"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["D1", "D2", "D3", "D4"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["D1", "D2", "D3", "D4"],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_KONGS", "NO_FLOWERS"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_KONGS"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#63",
+    "request": {
+      "handTiles": ["D5", "D5"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["B1", "WEST", "D3", "C1"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["WEST"],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["C1"],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["B1"],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["D3"],
+          "eye": "D5",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_KONGS", "NO_FLOWERS"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_KONGS"],
+      "faans": 13
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "ScoreCalculatorTest#64",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C9",
+        "B1",
+        "B9",
+        "D1",
+        "D9",
+        "EAST",
+        "SOUTH",
+        "WEST",
+        "NORTH",
+        "RED",
+        "GREEN",
+        "WHITE",
+        "D3"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["EAST", "SOUTH", "WEST", "NORTH"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["RED", "GREEN", "WHITE"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C1", "C9"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B9"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D1", "D3", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "MahjongApiComponentTest#1",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D2",
+        "D2",
+        "D3",
+        "D3",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D9",
+        "D9"
+      ],
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "WEST"
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D4"],
+          "pongs": ["D1", "D2", "D3"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        },
+        {
+          "chows": ["D1", "D1", "D1", "D4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 10
+    }
+  },
+  {
+    "source": "MahjongApiComponentTest#2",
+    "request": {
+      "handTiles": ["D9", "D9"],
+      "exposedMelds": {
+        "chows": ["D1", "D3"],
+        "pongs": ["D5", "D6"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "WEST"
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D3"],
+          "pongs": ["D5", "D6"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "NO_FLOWERS"],
+      "faans": 8
+    }
+  },
+  {
+    "source": "MahjongApiComponentTest#3",
+    "request": {
+      "handTiles": ["D9", "D9"],
+      "exposedMelds": {
+        "chows": ["D1", "D3"],
+        "pongs": ["D5", "D6"]
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4", "S1", "S2", "S3"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "WEST"
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D3"],
+          "pongs": ["D5", "D6"],
+          "kongs": [],
+          "eye": "D9",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "FLOWER_HANDS"],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "FLOWER_HANDS"],
+      "faans": 10
+    }
+  },
+  {
+    "source": "MahjongApiComponentTest#4",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": []
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4", "S1", "S2", "S3"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "WEST"
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D4", "D7"],
+          "pongs": ["D9"],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NINE_GATES", "FLOWER_HANDS"],
+      "faans": 13
+    },
+    "expected": {
+      "winningHandTypes": ["NINE_GATES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "MahjongApiComponentTest#5",
+    "request": {
+      "handTiles": [
+        "D7",
+        "D8",
+        "B5",
+        "B6",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "WEST",
+        "EAST",
+        "RED",
+        "GREEN",
+        "GREEN"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": []
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4", "S1", "S2", "S3"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "WEST"
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["EAST", "WEST"]
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "GREEN",
+          "unused": ["RED"]
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C4", "C5"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B5", "B6"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D7", "D8"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "added: winds",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "EAST",
+        "EAST",
+        "EAST",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["EAST"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["WIN_FROM_WALL", "PREVAILING_WIND", "SEAT_WIND", "NO_FLOWERS"],
+      "faans": 4
+    },
+    "expected": {
+      "winningHandTypes": ["WIN_FROM_WALL", "PREVAILING_WIND", "SEAT_WIND", "NO_FLOWERS"],
+      "faans": 4
+    }
+  },
+  {
+    "source": "added: one dragon",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "RED",
+        "RED",
+        "RED",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": ["RED"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["WIN_FROM_WALL", "ONE_DRAGON", "NO_FLOWERS"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["WIN_FROM_WALL", "ONE_DRAGON", "NO_FLOWERS"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "added: own flower",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F1"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "FLOWER_OF_OWN_WIND"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "FLOWER_OF_OWN_WIND"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "added: all flowers",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "ALL_FLOWERS"],
+      "faans": 4
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "ALL_FLOWERS"],
+      "faans": 4
+    }
+  },
+  {
+    "source": "added: flower hands",
+    "request": {
+      "handTiles": [],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4", "S1", "S2", "S3"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "added: great flowers",
+    "request": {
+      "handTiles": [],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F1", "F2", "F3", "F4", "S1", "S2", "S3", "S4"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["GREAT_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 8
+    },
+    "expected": {
+      "winningHandTypes": ["GREAT_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "faans": 8
+    }
+  },
+  {
+    "source": "added: self pick",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": true,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS", "SELF_PICK"],
+      "faans": 4
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS", "SELF_PICK"],
+      "faans": 4
+    }
+  },
+  {
+    "source": "added: self triplets",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C1",
+        "C1",
+        "C5",
+        "C5",
+        "C5",
+        "D2",
+        "D2",
+        "D2",
+        "B7",
+        "B7",
+        "B7",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": true,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": ["C1", "C5"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B7"],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D2"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["SELF_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS", "SELF_PICK"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["SELF_TRIPLETS", "WIN_FROM_WALL", "NO_FLOWERS", "SELF_PICK"],
+      "faans": 11
+    }
+  },
+  {
+    "source": "added: last catch",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": true,
+        "isWinByLastCatch": true,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": [
+        "COMMON_HAND",
+        "WIN_FROM_WALL",
+        "NO_FLOWERS",
+        "WIN_BY_LAST_CATCH",
+        "SELF_PICK"
+      ],
+      "faans": 5
+    },
+    "expected": {
+      "winningHandTypes": [
+        "COMMON_HAND",
+        "WIN_FROM_WALL",
+        "NO_FLOWERS",
+        "WIN_BY_LAST_CATCH",
+        "SELF_PICK"
+      ],
+      "faans": 5
+    }
+  },
+  {
+    "source": "added: robbing kong",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "D2",
+        "D3",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B5"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": true,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS", "ROBBING_KONG"],
+      "faans": 4
+    },
+    "expected": {
+      "winningHandTypes": ["COMMON_HAND", "WIN_FROM_WALL", "NO_FLOWERS", "ROBBING_KONG"],
+      "faans": 4
+    }
+  },
+  {
+    "source": "added: win by kong",
+    "request": {
+      "handTiles": ["C1", "C2", "C3", "C4", "C5", "C6", "D1", "D2", "D3", "B5", "B5"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["B9"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": true,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": true,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["B9"],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NO_FLOWERS", "WIN_BY_KONG", "SELF_PICK"],
+      "faans": 3
+    },
+    "expected": {
+      "winningHandTypes": ["NO_FLOWERS", "WIN_BY_KONG", "SELF_PICK"],
+      "faans": 3
+    }
+  },
+  {
+    "source": "added: double kong",
+    "request": {
+      "handTiles": ["C1", "C2", "C3", "C4", "C5", "C6", "B5", "B5"],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": ["B9", "D9"]
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": true,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": true
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["B9"],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": ["D9"],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NO_FLOWERS", "WIN_BY_DOUBLE_KONG", "SELF_PICK"],
+      "faans": 10
+    },
+    "expected": {
+      "winningHandTypes": ["NO_FLOWERS", "WIN_BY_DOUBLE_KONG", "SELF_PICK"],
+      "faans": 10
+    }
+  },
+  {
+    "source": "added: chicken",
+    "request": {
+      "handTiles": ["C4", "C5", "C6", "D1", "D1", "D1", "B2", "B3", "B4", "B5", "B5"],
+      "exposedMelds": {
+        "chows": ["C1"],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F2"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": ["C1", "C4"],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": ["B2"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "B5",
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["CHICKEN_HAND"],
+      "faans": 0
+    },
+    "expected": {
+      "winningHandTypes": ["CHICKEN_HAND"],
+      "faans": 0
+    }
+  },
+  {
+    "source": "added: trick",
+    "request": {
+      "handTiles": [
+        "C1",
+        "C3",
+        "C5",
+        "C7",
+        "C9",
+        "B1",
+        "B3",
+        "B5",
+        "B7",
+        "B9",
+        "D1",
+        "D3",
+        "D5",
+        "D7"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["C1", "C3", "C5", "C7", "C9"]
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["B1", "B3", "B5", "B7", "B9"]
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D1", "D3", "D5", "D7"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    }
+  },
+  {
+    "source": "added: null eye",
+    "request": {
+      "handTiles": [
+        "D5",
+        "D5",
+        "D5",
+        "D6",
+        "D6",
+        "D7",
+        "D7",
+        "D7",
+        "D7",
+        "D8",
+        "D8",
+        "D8",
+        "D8",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "java": {
+      "error": "NullPointerException"
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    },
+    "reasons": ["null eye"]
+  },
+  {
+    "source": "added: missed all one suit",
+    "request": {
+      "handTiles": [
+        "D6",
+        "D6",
+        "D6",
+        "D7",
+        "D7",
+        "D7",
+        "D8",
+        "D8",
+        "D8",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D6", "D7", "D7"],
+          "pongs": [],
+          "kongs": [],
+          "eye": "D6",
+          "unused": ["D8", "D9", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["ALL_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 9
+    },
+    "reasons": ["missed grouping"]
+  },
+  {
+    "source": "added: missed mixed one suit",
+    "request": {
+      "handTiles": [
+        "D6",
+        "D6",
+        "D6",
+        "D7",
+        "D8",
+        "D8",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9",
+        "SOUTH",
+        "SOUTH",
+        "SOUTH"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": ["SOUTH"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D6", "D8"],
+          "kongs": [],
+          "eye": null,
+          "unused": ["D7", "D9", "D9", "D9", "D9"]
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["TRICK_HAND"],
+      "faans": -1
+    },
+    "expected": {
+      "winningHandTypes": ["MIXED_ONE_SUIT", "WIN_FROM_WALL", "NO_FLOWERS"],
+      "faans": 5
+    },
+    "reasons": ["missed grouping"]
+  },
+  {
+    "source": "added: orphans with flower",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D9",
+        "D9",
+        "D9",
+        "B1",
+        "B1",
+        "B1",
+        "B9",
+        "B9",
+        "B9",
+        "C1",
+        "C1"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": ["F1"],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": "C1",
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": ["B1", "B9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": [],
+          "pongs": ["D1", "D9"],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["ORPHANS", "WIN_FROM_WALL", "FLOWER_OF_OWN_WIND"],
+      "faans": 12
+    },
+    "expected": {
+      "winningHandTypes": ["ORPHANS", "WIN_FROM_WALL"],
+      "faans": 11
+    },
+    "reasons": ["limit hand extras"]
+  },
+  {
+    "source": "added: nine gates",
+    "request": {
+      "handTiles": [
+        "D1",
+        "D1",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D9",
+        "D9",
+        "D9"
+      ],
+      "exposedMelds": {
+        "chows": [],
+        "pongs": [],
+        "kongs": []
+      },
+      "bonusTiles": [],
+      "wind": {
+        "prevailing": "EAST",
+        "seat": "EAST"
+      },
+      "winningConditions": {
+        "isSelfPick": false,
+        "isWinByLastCatch": false,
+        "isRobbingKong": false,
+        "isWinByKong": false,
+        "isWinByDoubleKong": false
+      }
+    },
+    "groupings": {
+      "WIND": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DRAGON": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "CHARACTER": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "BAMBOO": [
+        {
+          "chows": [],
+          "pongs": [],
+          "kongs": [],
+          "eye": null,
+          "unused": []
+        }
+      ],
+      "DOT": [
+        {
+          "chows": ["D1", "D4", "D7"],
+          "pongs": ["D9"],
+          "kongs": [],
+          "eye": "D1",
+          "unused": []
+        }
+      ]
+    },
+    "java": {
+      "winningHandTypes": ["NINE_GATES", "NO_FLOWERS"],
+      "faans": 11
+    },
+    "expected": {
+      "winningHandTypes": ["NINE_GATES"],
+      "faans": 10
+    },
+    "reasons": ["limit hand extras"]
+  }
+]

@@ -1,0 +1,465 @@
+[
+  {
+    "source": "MeldsFactoryTest#1",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D3"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1"],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#2",
+    "setType": "DOT",
+    "tiles": ["D1", "D1", "D2", "D3", "D3"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1"],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": ["D1", "D3"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#3",
+    "setType": "DOT",
+    "tiles": ["D1", "D1", "D2", "D2", "D2", "D3", "D3", "D3", "D3", "D4", "D4", "D5", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D1", "D2", "D3"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D5",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#4",
+    "setType": "DOT",
+    "tiles": ["D1", "D1", "D2", "D2", "D2", "D3", "D3", "D3", "D4", "D4", "D5", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D1", "D2"],
+        "pongs": ["D5"],
+        "kongs": [],
+        "eye": null,
+        "unused": ["D4"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#5",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D2", "D2", "D3", "D3", "D4", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D3"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D2",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#6",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D2", "D2", "D3", "D3", "D4", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D3"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D2",
+        "unused": ["D5"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#7",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D2", "D2", "D3", "D3", "D4", "D5", "D5", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D3"],
+        "pongs": ["D5"],
+        "kongs": [],
+        "eye": "D2",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#8",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D3", "D1", "D2", "D3", "D2", "D3", "D4", "D2", "D3", "D4", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D1", "D3", "D3"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D2",
+        "unused": []
+      },
+      {
+        "chows": ["D1", "D1", "D2", "D2"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D5",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#9",
+    "setType": "DOT",
+    "tiles": ["D1", "D3", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": ["D1", "D3", "D5"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#10",
+    "setType": "DOT",
+    "tiles": [],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#11",
+    "setType": "BAMBOO",
+    "tiles": ["B1", "B1", "B1"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": ["B1"],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#12",
+    "setType": "WIND",
+    "tiles": ["SOUTH", "SOUTH", "SOUTH", "EAST", "EAST", "EAST", "NORTH", "NORTH"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": ["EAST", "SOUTH"],
+        "kongs": [],
+        "eye": "NORTH",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#13",
+    "setType": "DOT",
+    "tiles": ["D2", "D3", "D4"],
+    "exposedMelds": {
+      "chows": ["D1"],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D2"],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#14",
+    "setType": "DOT",
+    "tiles": ["D5", "D5", "D5"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": ["D1"],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": ["D1", "D5"],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#15",
+    "setType": "BAMBOO",
+    "tiles": ["B2", "B3", "B4"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": [],
+      "kongs": ["B1"]
+    },
+    "candidates": [
+      {
+        "chows": ["B2"],
+        "pongs": [],
+        "kongs": ["B1"],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#16",
+    "setType": "DOT",
+    "tiles": ["D7", "D8", "D9"],
+    "exposedMelds": {
+      "chows": ["D4"],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D4", "D7"],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#17",
+    "setType": "CHARACTER",
+    "tiles": [],
+    "exposedMelds": {
+      "chows": ["C1"],
+      "pongs": ["C4"],
+      "kongs": ["C5"]
+    },
+    "candidates": [
+      {
+        "chows": ["C1"],
+        "pongs": ["C4"],
+        "kongs": ["C5"],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#18",
+    "setType": "BAMBOO",
+    "tiles": ["B7"],
+    "exposedMelds": {
+      "chows": ["B1"],
+      "pongs": ["B4"],
+      "kongs": ["B5"]
+    },
+    "candidates": [
+      {
+        "chows": ["B1"],
+        "pongs": ["B4"],
+        "kongs": ["B5"],
+        "eye": null,
+        "unused": ["B7"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#19",
+    "setType": "WIND",
+    "tiles": ["EAST"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": ["SOUTH", "WEST"],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": ["SOUTH", "WEST"],
+        "kongs": [],
+        "eye": null,
+        "unused": ["EAST"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#20",
+    "setType": "WIND",
+    "tiles": ["EAST", "EAST"],
+    "exposedMelds": {
+      "chows": [],
+      "pongs": ["SOUTH", "WEST"],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": [],
+        "pongs": ["SOUTH", "WEST"],
+        "kongs": [],
+        "eye": "EAST",
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#21",
+    "setType": "DOT",
+    "tiles": ["D3"],
+    "exposedMelds": {
+      "chows": ["D1"],
+      "pongs": [],
+      "kongs": ["D4"]
+    },
+    "candidates": [
+      {
+        "chows": ["D1"],
+        "pongs": [],
+        "kongs": ["D4"],
+        "eye": null,
+        "unused": ["D3"]
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#22",
+    "setType": "DOT",
+    "tiles": [],
+    "exposedMelds": {
+      "chows": ["D1", "B4"],
+      "pongs": ["B1"],
+      "kongs": ["WEST"]
+    },
+    "candidates": [
+      {
+        "chows": ["D1"],
+        "pongs": [],
+        "kongs": [],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#23",
+    "setType": "DOT",
+    "tiles": [],
+    "exposedMelds": {
+      "chows": ["D5"],
+      "pongs": ["D8"],
+      "kongs": ["D9"]
+    },
+    "candidates": [
+      {
+        "chows": ["D5"],
+        "pongs": ["D8"],
+        "kongs": ["D9"],
+        "eye": null,
+        "unused": []
+      }
+    ]
+  },
+  {
+    "source": "MeldsFactoryTest#24",
+    "setType": "DOT",
+    "tiles": ["D1", "D2", "D3", "D1", "D2", "D3", "D2", "D3", "D4", "D5", "D5"],
+    "exposedMelds": {
+      "chows": ["D2"],
+      "pongs": [],
+      "kongs": []
+    },
+    "candidates": [
+      {
+        "chows": ["D1", "D1", "D2", "D2"],
+        "pongs": [],
+        "kongs": [],
+        "eye": "D5",
+        "unused": []
+      }
+    ]
+  }
+]
