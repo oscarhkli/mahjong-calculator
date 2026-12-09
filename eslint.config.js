@@ -10,6 +10,21 @@ import maxCommentLines from './eslint-rules/max-comment-lines.js';
 const TS = ['src/**/*.{ts,tsx}', 'vite.config.ts', 'e2e/**/*.ts', 'playwright.config.ts'];
 const JS = ['eslint-rules/**/*.js'];
 
+const SCORING_PATHS = [
+  { name: 'react', message: 'scoring is pure and imports no UI code' },
+  { name: 'react-dom', message: 'scoring is pure and imports no UI code' },
+];
+
+const SCORING_PATTERNS = [
+  { group: ['react-dom/*'], message: 'scoring is pure and imports no UI code' },
+  { group: ['**/ui/*'], message: 'scoring sits below the UI' },
+];
+
+const FIXTURE_PATTERN = {
+  group: ['**/scoring/fixture', './fixture'],
+  message: 'only tests import the scoring fixture',
+};
+
 const BAN_INNER_HTML = {
   selector: 'JSXAttribute[name.name="dangerouslySetInnerHTML"]',
   message: 'Render text through React, never turn a string into HTML.',
@@ -136,20 +151,25 @@ export default [
   },
   {
     files: ['src/scoring/**/*.ts'],
+    ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
-        {
-          paths: [
-            { name: 'react', message: 'scoring is pure and imports no UI code' },
-            { name: 'react-dom', message: 'scoring is pure and imports no UI code' },
-          ],
-          patterns: [
-            { group: ['react-dom/*'], message: 'scoring is pure and imports no UI code' },
-            { group: ['**/ui/*'], message: 'scoring sits below the UI' },
-          ],
-        },
+        { paths: SCORING_PATHS, patterns: [...SCORING_PATTERNS, FIXTURE_PATTERN] },
       ],
+    },
+  },
+  {
+    files: ['src/scoring/**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: SCORING_PATHS, patterns: SCORING_PATTERNS }],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/scoring/**', '**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [FIXTURE_PATTERN] }],
     },
   },
   prettier,
