@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { groupingRows, handRows, type Melds } from './fixture';
 import { groupHand, splitSuit, type Grouping } from './group';
 import { rankOf, SUIT_TILES, SUITS, suitOf, type Suit, type Tile } from './tile';
 
@@ -47,9 +46,6 @@ const TABLE: [string, Tile[], Partial<Grouping>, Grouping[]][] = [
   ['no tiles and no melds', [], {}, [{ chows: [], pongs: [], kongs: [] }]],
 ];
 
-const dir = join(import.meta.dirname, 'testdata');
-const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, name), 'utf8'));
-
 describe('groupHand', () => {
   it.each(TABLE)('%s', (_name, tiles, melds, expected) => {
     expect(groupHand(tiles, { ...NO_MELDS, ...melds })).toStrictEqual(expected);
@@ -87,11 +83,11 @@ const SLOTS = [
 const bruteForce = (): Map<string, Set<string>> => {
   const found = new Map<string, Set<string>>();
   const counts = Array.from({ length: 9 }, () => 0);
-  const picked = { chows: [] as number[], pongs: [] as number[] };
+  const picked: Record<'chows' | 'pongs', number[]> = { chows: [], pongs: [] };
   const fits = () => counts.every(c => c <= 4) && counts.reduce((a, b) => a + b, 0) <= 14;
   const shift = (at: number, span: number, by: number) => {
     for (let k = at; k < at + span; k++) {
-      counts[k]! += by;
+      counts[k] = (counts[k] ?? 0) + by;
     }
   };
   const record = () => {
@@ -132,9 +128,7 @@ const bruteForce = (): Map<string, Set<string>> => {
 };
 
 const tilesOf = (vector: string): Tile[] =>
-  Array.from(vector, Number).flatMap((count, i) =>
-    Array.from({ length: count }, () => NUMBERED[i]!)
-  );
+  NUMBERED.flatMap((tile, i) => Array.from({ length: Number(vector[i]) }, () => tile));
 
 const everyVector = function* (): Generator<string> {
   const walk = function* (prefix: string, left: number): Generator<string> {
@@ -173,20 +167,25 @@ describe('splitSuit against brute force over every numbered-suit count vector', 
   });
 
   it('finds the single split of D666 777 8888 9999 that Java misses', () => {
-    const tiles: Tile[] = Array.from('66677788889999', rank => `D${rank}` as Tile);
+    const tiles: Tile[] = [
+      'D6',
+      'D6',
+      'D6',
+      'D7',
+      'D7',
+      'D7',
+      'D8',
+      'D8',
+      'D8',
+      'D8',
+      'D9',
+      'D9',
+      'D9',
+      'D9',
+    ];
     expect(splitSuit(tiles)).toHaveLength(1);
   });
 });
-
-interface Melds {
-  chows?: readonly Tile[];
-  pongs?: readonly Tile[];
-  kongs?: readonly Tile[];
-}
-interface Candidate extends Melds {
-  eye: Tile | null;
-  unused: Tile[];
-}
 
 const normal = (split: Melds & { eye?: Tile | null }) => ({
   chows: [...(split.chows ?? [])].sort(),
@@ -210,12 +209,7 @@ const suitSplits = (suit: Suit, tiles: Tile[], melds: Melds) => {
 describe('splitSuit against the Java fixtures', () => {
   it('contains every Java candidate that has no unused tile', () => {
     let checked = 0;
-    const rows = read('groupings.json') as {
-      setType: Suit;
-      tiles: Tile[];
-      exposedMelds: Melds;
-      candidates: Candidate[];
-    }[];
+    const rows = groupingRows;
     for (const row of rows) {
       for (const candidate of row.candidates.filter(c => c.unused.length === 0)) {
         expect(suitSplits(row.setType, row.tiles, row.exposedMelds)).toContainEqual(
@@ -224,10 +218,7 @@ describe('splitSuit against the Java fixtures', () => {
         checked++;
       }
     }
-    const hands = read('hands.json') as {
-      request: { handTiles: Tile[]; exposedMelds?: Melds };
-      groupings?: Record<Suit, Candidate[]>;
-    }[];
+    const hands = handRows;
     for (const hand of hands) {
       for (const suit of SUITS) {
         for (const candidate of (hand.groupings?.[suit] ?? []).filter(c => c.unused.length === 0)) {

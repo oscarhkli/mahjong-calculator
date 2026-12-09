@@ -9,13 +9,54 @@ export const SUIT_TILES = {
 export type Suit = keyof typeof SUIT_TILES;
 export type Tile = (typeof SUIT_TILES)[Suit][number];
 
-export const SUITS = Object.keys(SUIT_TILES) as Suit[];
+export const SUITS = [
+  'WIND',
+  'DRAGON',
+  'CHARACTER',
+  'BAMBOO',
+  'DOT',
+] as const satisfies readonly Suit[];
 
-const SUIT_OF = Object.fromEntries(
-  SUITS.flatMap(suit => SUIT_TILES[suit].map(tile => [tile, suit] as const))
-) as Record<Tile, Suit>;
+const SUIT_OF = {
+  EAST: 'WIND',
+  SOUTH: 'WIND',
+  WEST: 'WIND',
+  NORTH: 'WIND',
+  RED: 'DRAGON',
+  GREEN: 'DRAGON',
+  WHITE: 'DRAGON',
+  C1: 'CHARACTER',
+  C2: 'CHARACTER',
+  C3: 'CHARACTER',
+  C4: 'CHARACTER',
+  C5: 'CHARACTER',
+  C6: 'CHARACTER',
+  C7: 'CHARACTER',
+  C8: 'CHARACTER',
+  C9: 'CHARACTER',
+  B1: 'BAMBOO',
+  B2: 'BAMBOO',
+  B3: 'BAMBOO',
+  B4: 'BAMBOO',
+  B5: 'BAMBOO',
+  B6: 'BAMBOO',
+  B7: 'BAMBOO',
+  B8: 'BAMBOO',
+  B9: 'BAMBOO',
+  D1: 'DOT',
+  D2: 'DOT',
+  D3: 'DOT',
+  D4: 'DOT',
+  D5: 'DOT',
+  D6: 'DOT',
+  D7: 'DOT',
+  D8: 'DOT',
+  D9: 'DOT',
+} satisfies Record<Tile, Suit>;
 
 export const suitOf = (tile: Tile): Suit => SUIT_OF[tile];
 
-export const rankOf = (tile: Tile): number =>
-  (SUIT_TILES[suitOf(tile)] as readonly Tile[]).indexOf(tile) + 1;
+export const rankOf = (tile: Tile): number => {
+  const siblings: readonly Tile[] = SUIT_TILES[suitOf(tile)];
+  return siblings.indexOf(tile) + 1;
+};

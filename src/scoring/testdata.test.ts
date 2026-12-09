@@ -1,35 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-
-interface Result {
-  winningHandTypes: string[];
-  faans: number;
-}
-
-interface Hand {
-  source: string;
-  request: unknown;
-  groupings?: unknown;
-  java: Partial<Result> & { error?: string };
-  expected: Result;
-  reasons?: string[];
-}
-
-interface Pattern {
-  type: string;
-  name: string;
-  faans: number;
-  limitHand: boolean;
-}
-
-interface Grouping {
-  source: string;
-  candidates: unknown[];
-}
-
-const dir = join(import.meta.dirname, 'testdata');
-const read = (name: string) => readFileSync(join(dir, name), 'utf8');
+import { groupingRows, handRows, patternRows, type Result } from './fixture';
 
 const REASONS = ['missed grouping', 'null eye', 'limit hand extras'];
 
@@ -129,12 +99,12 @@ const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: 
   },
 };
 
-const hands = JSON.parse(read('hands.json')) as Hand[];
-const groupings = JSON.parse(read('groupings.json')) as Grouping[];
-const patterns = JSON.parse(read('patterns.json')) as Pattern[];
+const hands = handRows;
+const groupings = groupingRows;
+const patterns = patternRows;
 const limitHands = new Set(patterns.filter(p => p.limitHand).map(p => p.type));
 
-const differs = (hand: Hand) =>
+const differs = (hand: (typeof hands)[number]) =>
   hand.java.error !== undefined ||
   hand.java.faans !== hand.expected.faans ||
   hand.java.winningHandTypes?.join() !== hand.expected.winningHandTypes.join();
@@ -202,8 +172,8 @@ describe('expected results exported from the Java scorer', () => {
     const hand = hands.find(h => h.source === `added: ${name}`);
     expect(hand).toBeDefined();
     const java = row.java === 'NullPointerException' ? { error: row.java } : row.java;
-    expect(hand!.java).toEqual(java);
-    expect(hand!.expected).toEqual(row.expected ?? row.java);
+    expect(hand?.java).toEqual(java);
+    expect(hand?.expected).toEqual(row.expected ?? row.java);
   });
 
   it('drops the flower hand from the nine gates component hand', () => {
