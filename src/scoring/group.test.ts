@@ -4,18 +4,25 @@ import { describe, expect, it } from 'vitest';
 import { groupHand, splitSuit, type Grouping } from './group';
 import { rankOf, SUIT_TILES, SUITS, suitOf, type Suit, type Tile } from './tile';
 
-const NO_MELDS = { chows: [], pongs: [], kongs: [] };
+type Melds = Pick<Grouping, 'chows' | 'pongs' | 'kongs'>;
 
-const TABLE: [string, Tile[], Partial<Grouping>, Grouping[]][] = [
+const NO_MELDS: Melds = { chows: [], pongs: [], kongs: [] };
+
+const TABLE: [string, Tile[], Partial<Melds>, Grouping[]][] = [
   ['pairs in two suits', ['D1', 'D1', 'B2', 'B2'], {}, []],
   ['one suit that fails to split', ['D1', 'D2', 'B1', 'B1'], {}, []],
-  ['no eye leaves eye absent', ['D1', 'D2', 'D3'], {}, [{ chows: ['D1'], pongs: [], kongs: [] }]],
+  [
+    'no eye leaves eye null',
+    ['D1', 'D2', 'D3'],
+    {},
+    [{ chows: ['D1'], pongs: [], kongs: [], eye: null }],
+  ],
   ['four equal honors', ['SOUTH', 'SOUTH', 'SOUTH', 'SOUTH'], {}, []],
   [
     'three equal honors are a Pong',
     ['SOUTH', 'SOUTH', 'SOUTH'],
     {},
-    [{ chows: [], pongs: ['SOUTH'], kongs: [] }],
+    [{ chows: [], pongs: ['SOUTH'], kongs: [], eye: null }],
   ],
   [
     'two equal honors are the eye',
@@ -44,7 +51,7 @@ const TABLE: [string, Tile[], Partial<Grouping>, Grouping[]][] = [
     { kongs: ['D4'] },
     [{ chows: ['D1'], pongs: [], kongs: ['D4'], eye: 'D9' }],
   ],
-  ['no tiles and no melds', [], {}, [{ chows: [], pongs: [], kongs: [] }]],
+  ['no tiles and no melds', [], {}, [{ chows: [], pongs: [], kongs: [], eye: null }]],
 ];
 
 const dir = join(import.meta.dirname, 'testdata');
@@ -72,12 +79,13 @@ interface Key {
 }
 
 const NUMBERED = SUIT_TILES.DOT;
-const keyOf = (split: Grouping): string =>
-  JSON.stringify({
-    chows: split.chows.map(rankOf),
-    pongs: split.pongs.map(rankOf),
-    eye: split.eye === undefined ? null : rankOf(split.eye),
-  } satisfies Key);
+const keyOf = (split: Grouping): string => {
+  const key: Key = { chows: split.chows.map(rankOf), pongs: split.pongs.map(rankOf), eye: null };
+  if (split.eye !== null) {
+    key.eye = rankOf(split.eye);
+  }
+  return JSON.stringify(key);
+};
 
 const SLOTS = [
   ...Array.from({ length: 7 }, (_, at) => ({ kind: 'chows' as const, at, span: 3, size: 1 })),
@@ -100,9 +108,17 @@ const bruteForce = (): Map<string, Set<string>> => {
         shift(eye, 1, 2);
       }
       if (fits()) {
-        const key: Key = { ...picked, eye: eye === null ? null : eye + 1 };
+        const key: Key = { ...picked, eye: null };
+        if (eye !== null) {
+          key.eye = eye + 1;
+        }
         const vector = counts.join('');
-        found.set(vector, (found.get(vector) ?? new Set()).add(JSON.stringify(key)));
+        let keys = found.get(vector);
+        if (keys === undefined) {
+          keys = new Set();
+          found.set(vector, keys);
+        }
+        keys.add(JSON.stringify(key));
       }
       if (eye !== null) {
         shift(eye, 1, -2);
@@ -156,14 +172,20 @@ describe('splitSuit against brute force over every numbered-suit count vector', 
     const mismatches: string[] = [];
     for (const vector of everyVector()) {
       const splits = splitSuit(tilesOf(vector)).map(keyOf);
-      const want = [...(expected.get(vector) ?? [])].sort();
+      const keys = expected.get(vector);
+      let want: string[] = [];
+      if (keys !== undefined) {
+        want = [...keys].sort();
+      }
       if (splits.length !== new Set(splits).size) {
         mismatches.push(`${vector} duplicates`);
       }
       if (JSON.stringify([...splits].sort()) !== JSON.stringify(want)) {
         mismatches.push(`${vector} differs`);
       }
-      groupable += splits.length > 0 ? 1 : 0;
+      if (splits.length > 0) {
+        groupable++;
+      }
     }
     expect(mismatches.slice(0, 5)).toEqual([]);
     expect(groupable).toBe(21743);
@@ -178,33 +200,46 @@ describe('splitSuit against brute force over every numbered-suit count vector', 
   });
 });
 
-interface Melds {
-  chows?: readonly Tile[];
-  pongs?: readonly Tile[];
-  kongs?: readonly Tile[];
-}
 interface Candidate extends Melds {
   eye: Tile | null;
   unused: Tile[];
 }
 
-const normal = (split: Melds & { eye?: Tile | null }) => ({
-  chows: [...(split.chows ?? [])].sort(),
-  pongs: [...(split.pongs ?? [])].sort(),
-  kongs: [...(split.kongs ?? [])].sort(),
-  eye: split.eye ?? null,
+const normal = (split: Melds & { eye: Tile | null }) => ({
+  chows: [...split.chows].sort(),
+  pongs: [...split.pongs].sort(),
+  kongs: [...split.kongs].sort(),
+  eye: split.eye,
 });
 
 const suitSplits = (suit: Suit, tiles: Tile[], melds: Melds) => {
-  const own = (list: readonly Tile[] = []) => list.filter(tile => suitOf(tile) === suit);
+  const own = (list: readonly Tile[]) => list.filter(tile => suitOf(tile) === suit);
   return splitSuit(tiles.filter(tile => suitOf(tile) === suit)).map(split =>
     normal({
       chows: [...own(melds.chows), ...split.chows],
       pongs: [...own(melds.pongs), ...split.pongs],
       kongs: [...own(melds.kongs), ...split.kongs],
-      eye: split.eye ?? null,
+      eye: split.eye,
     })
   );
+};
+
+const listOrEmpty = (list: readonly Tile[] | undefined): readonly Tile[] => {
+  if (list === undefined) {
+    return [];
+  }
+  return list;
+};
+
+const completeMelds = (melds: Partial<Melds> | undefined): Melds => {
+  if (melds === undefined) {
+    return NO_MELDS;
+  }
+  return {
+    chows: listOrEmpty(melds.chows),
+    pongs: listOrEmpty(melds.pongs),
+    kongs: listOrEmpty(melds.kongs),
+  };
 };
 
 describe('splitSuit against the Java fixtures', () => {
@@ -225,15 +260,20 @@ describe('splitSuit against the Java fixtures', () => {
       }
     }
     const hands = read('hands.json') as {
-      request: { handTiles: Tile[]; exposedMelds?: Melds };
-      groupings?: Record<Suit, Candidate[]>;
+      request: { handTiles: Tile[]; exposedMelds: Partial<Melds> | undefined };
+      groupings: Record<Suit, Candidate[]> | undefined;
     }[];
     for (const hand of hands) {
+      const groupings = hand.groupings;
+      if (groupings === undefined) {
+        continue;
+      }
+      const exposed = completeMelds(hand.request.exposedMelds);
       for (const suit of SUITS) {
-        for (const candidate of (hand.groupings?.[suit] ?? []).filter(c => c.unused.length === 0)) {
-          expect(
-            suitSplits(suit, hand.request.handTiles, hand.request.exposedMelds ?? {})
-          ).toContainEqual(normal(candidate));
+        for (const candidate of groupings[suit].filter(c => c.unused.length === 0)) {
+          expect(suitSplits(suit, hand.request.handTiles, exposed)).toContainEqual(
+            normal(candidate)
+          );
           checked++;
         }
       }

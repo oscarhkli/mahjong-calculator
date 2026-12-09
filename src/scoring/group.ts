@@ -4,7 +4,7 @@ export interface Grouping {
   readonly chows: readonly Tile[];
   readonly pongs: readonly Tile[];
   readonly kongs: readonly Tile[];
-  readonly eye?: Tile;
+  readonly eye: Tile | null;
 }
 
 type Melds = Pick<Grouping, 'chows' | 'pongs' | 'kongs'>;
@@ -55,7 +55,7 @@ const sets = (entries: readonly Entry[], suited: boolean, from = 0, pongAllowed 
 export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
   const first = tiles[0];
   if (first === undefined) {
-    return [{ chows: [], pongs: [], kongs: [] }];
+    return [{ chows: [], pongs: [], kongs: [], eye: null }];
   }
   const suit = suitOf(first);
   const suited = NUMBERED.includes(suit);
@@ -63,7 +63,11 @@ export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
     tile,
     count: tiles.filter(t => t === tile).length,
   }));
-  const result: Grouping[] = sets(entries, suited).map(split => ({ ...split, kongs: [] }));
+  const result: Grouping[] = sets(entries, suited).map(split => ({
+    ...split,
+    kongs: [],
+    eye: null,
+  }));
   for (const [i, entry] of entries.entries()) {
     if (entry.count >= 2) {
       for (const split of sets(remove(entries, i, 1, 2), suited)) {
@@ -75,26 +79,23 @@ export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
 };
 
 export const groupHand = (handTiles: readonly Tile[], exposed: Melds): Grouping[] => {
-  let hands: Grouping[] = [{ chows: [], pongs: [], kongs: [] }];
+  let hands: Grouping[] = [{ chows: [], pongs: [], kongs: [], eye: null }];
   for (const suit of SUITS) {
     const own = (list: readonly Tile[]) => list.filter(tile => suitOf(tile) === suit);
     const splits = splitSuit(handTiles.filter(tile => suitOf(tile) === suit));
     hands = hands.flatMap(hand =>
       splits
-        .filter(split => hand.eye === undefined || split.eye === undefined)
+        .filter(split => hand.eye === null || split.eye === null)
         .map(split => {
-          const grouping = {
+          const merged = {
             chows: [...hand.chows, ...own(exposed.chows), ...split.chows],
             pongs: [...hand.pongs, ...own(exposed.pongs), ...split.pongs],
             kongs: [...hand.kongs, ...own(exposed.kongs), ...split.kongs],
           };
-          if (hand.eye !== undefined) {
-            return { ...grouping, eye: hand.eye };
+          if (hand.eye === null) {
+            return { ...merged, eye: split.eye };
           }
-          if (split.eye !== undefined) {
-            return { ...grouping, eye: split.eye };
-          }
-          return grouping;
+          return { ...merged, eye: hand.eye };
         })
     );
   }
