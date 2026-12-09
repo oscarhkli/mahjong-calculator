@@ -5,5 +5,14 @@ const base = process.env.BASE_PATH;
 export default defineConfig({
   base: base === undefined || base === '' ? '/' : base,
   build: { rolldownOptions: { input: ['index.html', 'calculator/index.html'] } },
-  test: { include: ['src/**/*.test.{ts,tsx}'] },
+  test: {
+    include: ['src/**/*.test.{ts,tsx}'],
+    testTimeout: 30000,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/testdata/**', 'src/ui/main.tsx'],
+      reporter: [['text', { skipFull: false }], 'json-summary', 'json', 'lcov'],
+    },
+  },
 });
