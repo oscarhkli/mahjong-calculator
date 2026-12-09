@@ -64,6 +64,7 @@ type Rank = number;
 interface Key {
   chows: Rank[];
   pongs: Rank[];
+  kongs: Rank[];
   eye: Rank | null;
 }
 
@@ -72,6 +73,7 @@ const keyOf = (split: Grouping): string =>
   JSON.stringify({
     chows: split.chows.map(rankOf),
     pongs: split.pongs.map(rankOf),
+    kongs: split.kongs.map(rankOf),
     eye: split.eye === undefined ? null : rankOf(split.eye),
   } satisfies Key);
 
@@ -96,7 +98,7 @@ const bruteForce = (): Map<string, Set<string>> => {
         shift(eye, 1, 2);
       }
       if (fits()) {
-        const key: Key = { ...picked, eye: eye === null ? null : eye + 1 };
+        const key: Key = { ...picked, kongs: [], eye: eye === null ? null : eye + 1 };
         const vector = counts.join('');
         found.set(vector, (found.get(vector) ?? new Set()).add(JSON.stringify(key)));
       }
