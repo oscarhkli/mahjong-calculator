@@ -19,9 +19,12 @@ interface Entry {
 type Sets = Pick<Grouping, 'chows' | 'pongs'>;
 
 const remove = (entries: readonly Entry[], at: number, span: number, times: number): Entry[] =>
-  entries.map((entry, i) =>
-    i >= at && i < at + span ? { ...entry, count: entry.count - times } : entry
-  );
+  entries.map((entry, i) => {
+    const inSpan = i >= at && i < at + span;
+    return inSpan ? { ...entry, count: entry.count - times } : entry;
+  });
+
+const has = (entries: readonly Entry[], i: number): boolean => (entries[i]?.count ?? 0) > 0;
 
 const sets = (entries: readonly Entry[], suited: boolean, from = 0, pongAllowed = true): Sets[] => {
   const i = entries.findIndex((entry, k) => k >= from && entry.count > 0);
@@ -29,21 +32,18 @@ const sets = (entries: readonly Entry[], suited: boolean, from = 0, pongAllowed 
   if (entry === undefined) {
     return [{ chows: [], pongs: [] }];
   }
-  const pongs =
-    (pongAllowed || i > from) && entry.count >= 3
-      ? sets(remove(entries, i, 1, 3), suited, i, false).map(rest => ({
-          chows: rest.chows,
-          pongs: [entry.tile, ...rest.pongs],
-        }))
-      : [];
-  const chows =
-    suited && (entries[i + 1]?.count ?? 0) > 0 && (entries[i + 2]?.count ?? 0) > 0
-      ? sets(remove(entries, i, 3, 1), suited, i, false).map(rest => ({
-          chows: [entry.tile, ...rest.chows],
-          pongs: rest.pongs,
-        }))
-      : [];
-  return [...pongs, ...chows];
+  const result: Sets[] = [];
+  if ((pongAllowed || i > from) && entry.count >= 3) {
+    for (const rest of sets(remove(entries, i, 1, 3), suited, i, false)) {
+      result.push({ chows: rest.chows, pongs: [entry.tile, ...rest.pongs] });
+    }
+  }
+  if (suited && has(entries, i + 1) && has(entries, i + 2)) {
+    for (const rest of sets(remove(entries, i, 3, 1), suited, i, false)) {
+      result.push({ chows: [entry.tile, ...rest.chows], pongs: rest.pongs });
+    }
+  }
+  return result;
 };
 
 export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
@@ -57,16 +57,15 @@ export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
     tile,
     count: tiles.filter(t => t === tile).length,
   }));
-  const withEye = (rest: Entry[], eye?: Tile): Grouping[] =>
-    sets(rest, suited).map(split =>
-      eye === undefined ? { ...split, kongs: [] } : { ...split, kongs: [], eye }
-    );
-  return [
-    ...withEye(entries),
-    ...entries.flatMap((entry, i) =>
-      entry.count >= 2 ? withEye(remove(entries, i, 1, 2), entry.tile) : []
-    ),
-  ];
+  const result: Grouping[] = sets(entries, suited).map(split => ({ ...split, kongs: [] }));
+  for (const [i, entry] of entries.entries()) {
+    if (entry.count >= 2) {
+      for (const split of sets(remove(entries, i, 1, 2), suited)) {
+        result.push({ ...split, kongs: [], eye: entry.tile });
+      }
+    }
+  }
+  return result;
 };
 
 export const groupHand = (handTiles: readonly Tile[], exposed: Melds): Grouping[] => {
@@ -74,19 +73,23 @@ export const groupHand = (handTiles: readonly Tile[], exposed: Melds): Grouping[
   for (const suit of SUITS) {
     const own = (list: readonly Tile[]) => list.filter(tile => suitOf(tile) === suit);
     const splits = splitSuit(handTiles.filter(tile => suitOf(tile) === suit));
-    hands = hands.flatMap(hand =>
-      splits
-        .filter(split => hand.eye === undefined || split.eye === undefined)
-        .map(split => {
-          const eye = hand.eye ?? split.eye;
-          const merged = {
-            chows: [...hand.chows, ...own(exposed.chows), ...split.chows],
-            pongs: [...hand.pongs, ...own(exposed.pongs), ...split.pongs],
-            kongs: [...hand.kongs, ...own(exposed.kongs), ...split.kongs],
-          };
-          return eye === undefined ? merged : { ...merged, eye };
-        })
-    );
+    const merged: Grouping[] = [];
+    for (const hand of hands) {
+      for (const split of splits) {
+        const bothHaveEye = hand.eye !== undefined && split.eye !== undefined;
+        if (bothHaveEye) {
+          continue;
+        }
+        const eye = hand.eye ?? split.eye;
+        const grouping = {
+          chows: [...hand.chows, ...own(exposed.chows), ...split.chows],
+          pongs: [...hand.pongs, ...own(exposed.pongs), ...split.pongs],
+          kongs: [...hand.kongs, ...own(exposed.kongs), ...split.kongs],
+        };
+        merged.push(eye === undefined ? grouping : { ...grouping, eye });
+      }
+    }
+    hands = merged;
   }
   return hands;
 };
