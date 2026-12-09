@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { groupingRows, handRows, patternRows, type Result } from './fixture';
+import {
+  groupingRows as groupings,
+  handRows as hands,
+  patternRows as patterns,
+  type Result,
+} from './fixture';
 
 const REASONS = ['missed grouping', 'null eye', 'limit hand extras'];
 
@@ -99,9 +104,6 @@ const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: 
   },
 };
 
-const hands = handRows;
-const groupings = groupingRows;
-const patterns = patternRows;
 const limitHands = new Set(patterns.filter(p => p.limitHand).map(p => p.type));
 
 const differs = (hand: (typeof hands)[number]) =>
