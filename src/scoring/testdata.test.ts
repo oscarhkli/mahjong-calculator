@@ -1,35 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-
-interface Result {
-  winningHandTypes: string[];
-  faans: number;
-}
-
-interface Hand {
-  source: string;
-  request: unknown;
-  groupings?: unknown;
-  java: Partial<Result> & { error?: string };
-  expected: Result;
-  reasons?: string[];
-}
-
-interface Pattern {
-  type: string;
-  name: string;
-  faans: number;
-  limitHand: boolean;
-}
-
-interface Grouping {
-  source: string;
-  candidates: unknown[];
-}
-
-const dir = join(import.meta.dirname, 'testdata');
-const read = (name: string) => readFileSync(join(dir, name), 'utf8');
+import {
+  groupingRows as groupings,
+  handRows as hands,
+  patternRows as patterns,
+  type Result,
+} from './fixture';
 
 const REASONS = ['missed grouping', 'null eye', 'limit hand extras'];
 
@@ -129,17 +104,17 @@ const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: 
   },
 };
 
-const hands = JSON.parse(read('hands.json')) as Hand[];
-const groupings = JSON.parse(read('groupings.json')) as Grouping[];
-const patterns = JSON.parse(read('patterns.json')) as Pattern[];
 const limitHands = new Set(patterns.filter(p => p.limitHand).map(p => p.type));
 
-const differs = (hand: Hand) =>
+const differs = (hand: (typeof hands)[number]) =>
   hand.java.error !== undefined ||
   hand.java.faans !== hand.expected.faans ||
   hand.java.winningHandTypes?.join() !== hand.expected.winningHandTypes.join();
 
-const isLimit = (types: string[] | undefined) => (types ?? []).some(t => limitHands.has(t));
+const isLimit = (types: string[] | undefined) => {
+  const list = types ?? [];
+  return list.some(t => limitHands.has(t));
+};
 
 describe('expected results exported from the Java scorer', () => {
   it('has 88 hands with source, request, java and expected', () => {
@@ -154,9 +129,9 @@ describe('expected results exported from the Java scorer', () => {
   it('records groupings exactly when java has no error, and one null eye error', () => {
     for (const hand of hands) {
       const keys = Object.keys(hand.java).sort();
-      expect(keys).toEqual(
-        hand.java.error === undefined ? ['faans', 'winningHandTypes'] : ['error']
-      );
+      const expectedKeys =
+        hand.java.error === undefined ? ['faans', 'winningHandTypes'] : ['error'];
+      expect(keys).toEqual(expectedKeys);
       expect(hand.groupings !== undefined, hand.source).toBe(hand.java.error === undefined);
     }
     const errors = hands.filter(hand => hand.java.error !== undefined);
@@ -202,8 +177,9 @@ describe('expected results exported from the Java scorer', () => {
     const hand = hands.find(h => h.source === `added: ${name}`);
     expect(hand).toBeDefined();
     const java = row.java === 'NullPointerException' ? { error: row.java } : row.java;
-    expect(hand!.java).toEqual(java);
-    expect(hand!.expected).toEqual(row.expected ?? row.java);
+    expect(hand?.java).toEqual(java);
+    const expected = row.expected ?? row.java;
+    expect(hand?.expected).toEqual(expected);
   });
 
   it('drops the flower hand from the nine gates component hand', () => {

@@ -10,6 +10,21 @@ import maxCommentLines from './eslint-rules/max-comment-lines.js';
 const TS = ['src/**/*.{ts,tsx}', 'vite.config.ts', 'e2e/**/*.ts', 'playwright.config.ts'];
 const JS = ['eslint-rules/**/*.js'];
 
+const SCORING_PATHS = [
+  { name: 'react', message: 'scoring is pure and imports no UI code' },
+  { name: 'react-dom', message: 'scoring is pure and imports no UI code' },
+];
+
+const SCORING_PATTERNS = [
+  { group: ['react-dom/*'], message: 'scoring is pure and imports no UI code' },
+  { group: ['**/ui/*'], message: 'scoring sits below the UI' },
+];
+
+const FIXTURE_PATTERN = {
+  group: ['**/scoring/fixture', './fixture'],
+  message: 'only tests import the scoring fixture',
+};
+
 const BAN_INNER_HTML = {
   selector: 'JSXAttribute[name.name="dangerouslySetInnerHTML"]',
   message: 'Render text through React, never turn a string into HTML.',
@@ -78,12 +93,27 @@ export default [
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
       'sonarjs/cognitive-complexity': ['error', 15],
       'no-inline-comments': 'error',
-      'local/max-comment-lines': ['error', { max: 2 }],
+      'no-nested-ternary': 'error',
+      'no-unneeded-ternary': 'error',
+      eqeqeq: ['error', 'always'],
+      'no-param-reassign': 'error',
+      '@typescript-eslint/no-shadow': 'error',
+      'sonarjs/no-nested-conditional': 'error',
+      'max-depth': ['error', 3],
+      'max-params': ['error', 4],
+      'no-eval': 'error',
+      'no-script-url': 'error',
+      complexity: ['error', 10],
+      '@typescript-eslint/strict-boolean-expressions': 'error',
+      '@typescript-eslint/prefer-readonly': 'error',
+      'local/max-comment-lines': ['error', { max: 2, declarationMax: 0 }],
     },
   },
   { files: JS, ...tsPlugin.configs['flat/disable-type-checked'] },
@@ -92,14 +122,14 @@ export default [
     plugins: { sonarjs, local: { rules: { 'max-comment-lines': maxCommentLines } } },
     rules: {
       'sonarjs/cognitive-complexity': ['error', 15],
-      'local/max-comment-lines': ['error', { max: 2 }],
+      'local/max-comment-lines': ['error', { max: 2, declarationMax: 0 }],
       'no-inline-comments': 'error',
     },
   },
   {
-    files: ['src/**/*.test.{ts,tsx}'],
+    files: ['src/scoring/fixture.ts'],
     rules: {
-      '@typescript-eslint/no-non-null-assertion': 'off',
+      '@typescript-eslint/consistent-type-assertions': 'off',
     },
   },
   {
@@ -121,20 +151,25 @@ export default [
   },
   {
     files: ['src/scoring/**/*.ts'],
+    ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
-        {
-          paths: [
-            { name: 'react', message: 'scoring is pure and imports no UI code' },
-            { name: 'react-dom', message: 'scoring is pure and imports no UI code' },
-          ],
-          patterns: [
-            { group: ['react-dom/*'], message: 'scoring is pure and imports no UI code' },
-            { group: ['**/ui/*'], message: 'scoring sits below the UI' },
-          ],
-        },
+        { paths: SCORING_PATHS, patterns: [...SCORING_PATTERNS, FIXTURE_PATTERN] },
       ],
+    },
+  },
+  {
+    files: ['src/scoring/**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: SCORING_PATHS, patterns: SCORING_PATTERNS }],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/scoring/**', '**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [FIXTURE_PATTERN] }],
     },
   },
   prettier,
