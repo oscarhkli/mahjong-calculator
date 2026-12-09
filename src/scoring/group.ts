@@ -27,26 +27,36 @@ const remove = (entries: readonly Entry[], at: number, span: number, times: numb
     return entry;
   });
 
+const startsChow = (entries: readonly Entry[], i: number): boolean => {
+  const nextCount = entries[i + 1]?.count ?? 0;
+  const afterNextCount = entries[i + 2]?.count ?? 0;
+  return nextCount > 0 && afterNextCount > 0;
+};
+
+const withPong = (entries: readonly Entry[], suited: boolean, i: number, tile: Tile): Sets[] =>
+  sets(remove(entries, i, 1, 3), suited, i, false).map(rest => ({
+    chows: rest.chows,
+    pongs: [tile, ...rest.pongs],
+  }));
+
+const withChow = (entries: readonly Entry[], suited: boolean, i: number, tile: Tile): Sets[] =>
+  sets(remove(entries, i, 3, 1), suited, i, false).map(rest => ({
+    chows: [tile, ...rest.chows],
+    pongs: rest.pongs,
+  }));
+
 const sets = (entries: readonly Entry[], suited: boolean, from = 0, pongAllowed = true): Sets[] => {
   const i = entries.findIndex((entry, k) => k >= from && entry.count > 0);
   const entry = entries[i];
   if (entry === undefined) {
     return [{ chows: [], pongs: [] }];
   }
-  const result: Sets[] = [];
-  if ((pongAllowed || i > from) && entry.count >= 3) {
-    for (const rest of sets(remove(entries, i, 1, 3), suited, i, false)) {
-      result.push({ chows: rest.chows, pongs: [entry.tile, ...rest.pongs] });
-    }
-  }
-  const nextCount = entries[i + 1]?.count ?? 0;
-  const afterNextCount = entries[i + 2]?.count ?? 0;
-  if (suited && nextCount > 0 && afterNextCount > 0) {
-    for (const rest of sets(remove(entries, i, 3, 1), suited, i, false)) {
-      result.push({ chows: [entry.tile, ...rest.chows], pongs: rest.pongs });
-    }
-  }
-  return result;
+  const canPong = (pongAllowed || i > from) && entry.count >= 3;
+  const canChow = suited && startsChow(entries, i);
+  return [
+    ...(canPong ? withPong(entries, suited, i, entry.tile) : []),
+    ...(canChow ? withChow(entries, suited, i, entry.tile) : []),
+  ];
 };
 
 export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
