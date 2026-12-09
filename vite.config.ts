@@ -12,7 +12,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/**/testdata/**', 'src/ui/main.tsx'],
-      reporter: [['text', { skipFull: false }], 'json-summary', 'lcov'],
+      reporter: [['text', { skipFull: false }], 'json-summary', 'json', 'lcov'],
     },
   },
 });
