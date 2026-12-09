@@ -10,6 +10,7 @@
     "lint": "eslint src vite.config.ts playwright.config.ts e2e eslint-rules --max-warnings 0",
     "format:check": "prettier --check src vite.config.ts playwright.config.ts e2e index.html calculator eslint.config.js eslint-rules .github",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage --testTimeout=30000",
     "dev": "vite",
     "preview": "vite preview"
   },
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.62.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-jsx-a11y": "^6.10.2",
