@@ -5,6 +5,7 @@
 @types/react-dom
 @typescript-eslint/eslint-plugin
 @typescript-eslint/parser
+@vitest/coverage-v8
 eslint
 eslint-config-prettier
 eslint-plugin-jsx-a11y
