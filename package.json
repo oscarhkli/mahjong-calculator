@@ -10,7 +10,7 @@
     "lint": "eslint src vite.config.ts playwright.config.ts e2e eslint-rules --max-warnings 0",
     "format:check": "prettier --check src vite.config.ts playwright.config.ts e2e index.html calculator eslint.config.js eslint-rules .github",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage --testTimeout=30000",
+    "test:coverage": "vitest run --coverage",
     "dev": "vite",
     "preview": "vite preview"
   },

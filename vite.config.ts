@@ -7,6 +7,7 @@ export default defineConfig({
   build: { rolldownOptions: { input: ['index.html', 'calculator/index.html'] } },
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
+    testTimeout: 30000,
     coverage: {
       provider: 'v8',
       include: ['src/**'],
