@@ -5,7 +5,7 @@ import { rankOf, SUIT_TILES, SUITS, suitOf, type Suit, type Tile } from './tile'
 
 const NO_MELDS = { chows: [], pongs: [], kongs: [] };
 
-const TABLE: [string, Tile[], Partial<Grouping>, Grouping[]][] = [
+const TABLE: [string, Tile[], Melds, Grouping[]][] = [
   ['pairs in two suits', ['D1', 'D1', 'B2', 'B2'], {}, []],
   ['one suit that fails to split', ['D1', 'D2', 'B1', 'B1'], {}, []],
   ['no eye leaves eye absent', ['D1', 'D2', 'D3'], {}, [{ chows: ['D1'], pongs: [], kongs: [] }]],
@@ -69,13 +69,15 @@ interface Key {
 }
 
 const NUMBERED = SUIT_TILES.DOT;
-const keyOf = (split: Grouping): string =>
-  JSON.stringify({
+const keyOf = (split: Grouping): string => {
+  const eye = split.eye === undefined ? null : rankOf(split.eye);
+  return JSON.stringify({
     chows: split.chows.map(rankOf),
     pongs: split.pongs.map(rankOf),
     kongs: split.kongs.map(rankOf),
-    eye: split.eye === undefined ? null : rankOf(split.eye),
+    eye,
   } satisfies Key);
+};
 
 const SLOTS = [
   ...Array.from({ length: 7 }, (_, at) => ({ kind: 'chows' as const, at, span: 3, size: 1 })),
@@ -89,7 +91,8 @@ const bruteForce = (): Map<string, Set<string>> => {
   const fits = () => counts.every(c => c <= 4) && counts.reduce((a, b) => a + b, 0) <= 14;
   const shift = (at: number, span: number, by: number) => {
     for (let k = at; k < at + span; k++) {
-      counts[k] = (counts[k] ?? 0) + by;
+      const current = counts[k] ?? 0;
+      counts[k] = current + by;
     }
   };
   const record = () => {
@@ -98,9 +101,11 @@ const bruteForce = (): Map<string, Set<string>> => {
         shift(eye, 1, 2);
       }
       if (fits()) {
-        const key: Key = { ...picked, kongs: [], eye: eye === null ? null : eye + 1 };
+        const rank = eye === null ? null : eye + 1;
+        const key: Key = { ...picked, kongs: [], eye: rank };
         const vector = counts.join('');
-        found.set(vector, (found.get(vector) ?? new Set()).add(JSON.stringify(key)));
+        const keys = found.get(vector) ?? new Set<string>();
+        found.set(vector, keys.add(JSON.stringify(key)));
       }
       if (eye !== null) {
         shift(eye, 1, -2);
@@ -152,14 +157,17 @@ describe('splitSuit against brute force over every numbered-suit count vector', 
     const mismatches: string[] = [];
     for (const vector of everyVector()) {
       const splits = splitSuit(tilesOf(vector)).map(keyOf);
-      const want = [...(expected.get(vector) ?? [])].sort();
+      const wanted = expected.get(vector) ?? new Set<string>();
+      const want = [...wanted].sort();
       if (splits.length !== new Set(splits).size) {
         mismatches.push(`${vector} duplicates`);
       }
       if (JSON.stringify([...splits].sort()) !== JSON.stringify(want)) {
         mismatches.push(`${vector} differs`);
       }
-      groupable += splits.length > 0 ? 1 : 0;
+      if (splits.length > 0) {
+        groupable++;
+      }
     }
     expect(mismatches.slice(0, 5)).toEqual([]);
     expect(groupable).toBe(21743);
@@ -189,23 +197,29 @@ describe('splitSuit against brute force over every numbered-suit count vector', 
   });
 });
 
-const normal = (split: Melds & { eye?: Tile | null }) => ({
-  chows: [...(split.chows ?? [])].sort(),
-  pongs: [...(split.pongs ?? [])].sort(),
-  kongs: [...(split.kongs ?? [])].sort(),
-  eye: split.eye ?? null,
+const normal = ({
+  chows = [],
+  pongs = [],
+  kongs = [],
+  eye = null,
+}: Melds & { eye?: Tile | null }) => ({
+  chows: [...chows].sort(),
+  pongs: [...pongs].sort(),
+  kongs: [...kongs].sort(),
+  eye,
 });
 
 const suitSplits = (suit: Suit, tiles: Tile[], melds: Melds) => {
   const own = (list: readonly Tile[] = []) => list.filter(tile => suitOf(tile) === suit);
-  return splitSuit(tiles.filter(tile => suitOf(tile) === suit)).map(split =>
-    normal({
+  return splitSuit(tiles.filter(tile => suitOf(tile) === suit)).map(split => {
+    const eye = split.eye ?? null;
+    return normal({
       chows: [...own(melds.chows), ...split.chows],
       pongs: [...own(melds.pongs), ...split.pongs],
       kongs: [...own(melds.kongs), ...split.kongs],
-      eye: split.eye ?? null,
-    })
-  );
+      eye,
+    });
+  });
 };
 
 describe('splitSuit against the Java fixtures', () => {
@@ -223,10 +237,12 @@ describe('splitSuit against the Java fixtures', () => {
     const hands = handRows;
     for (const hand of hands) {
       for (const suit of SUITS) {
-        for (const candidate of (hand.groupings?.[suit] ?? []).filter(c => c.unused.length === 0)) {
-          expect(
-            suitSplits(suit, hand.request.handTiles, hand.request.exposedMelds ?? {})
-          ).toContainEqual(normal(candidate));
+        const candidates = hand.groupings?.[suit] ?? [];
+        const exposed = hand.request.exposedMelds ?? {};
+        for (const candidate of candidates.filter(c => c.unused.length === 0)) {
+          expect(suitSplits(suit, hand.request.handTiles, exposed)).toContainEqual(
+            normal(candidate)
+          );
           checked++;
         }
       }

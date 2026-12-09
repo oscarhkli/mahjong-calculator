@@ -109,7 +109,10 @@ const differs = (hand: (typeof hands)[number]) =>
   hand.java.faans !== hand.expected.faans ||
   hand.java.winningHandTypes?.join() !== hand.expected.winningHandTypes.join();
 
-const isLimit = (types: string[] | undefined) => (types ?? []).some(t => limitHands.has(t));
+const isLimit = (types: string[] | undefined) => {
+  const list = types ?? [];
+  return list.some(t => limitHands.has(t));
+};
 
 describe('expected results exported from the Java scorer', () => {
   it('has 88 hands with source, request, java and expected', () => {
@@ -124,9 +127,9 @@ describe('expected results exported from the Java scorer', () => {
   it('records groupings exactly when java has no error, and one null eye error', () => {
     for (const hand of hands) {
       const keys = Object.keys(hand.java).sort();
-      expect(keys).toEqual(
-        hand.java.error === undefined ? ['faans', 'winningHandTypes'] : ['error']
-      );
+      const expectedKeys =
+        hand.java.error === undefined ? ['faans', 'winningHandTypes'] : ['error'];
+      expect(keys).toEqual(expectedKeys);
       expect(hand.groupings !== undefined, hand.source).toBe(hand.java.error === undefined);
     }
     const errors = hands.filter(hand => hand.java.error !== undefined);
@@ -173,7 +176,8 @@ describe('expected results exported from the Java scorer', () => {
     expect(hand).toBeDefined();
     const java = row.java === 'NullPointerException' ? { error: row.java } : row.java;
     expect(hand?.java).toEqual(java);
-    expect(hand?.expected).toEqual(row.expected ?? row.java);
+    const expected = row.expected ?? row.java;
+    expect(hand?.expected).toEqual(expected);
   });
 
   it('drops the flower hand from the nine gates component hand', () => {

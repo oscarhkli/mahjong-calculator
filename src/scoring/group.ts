@@ -81,26 +81,34 @@ export const splitSuit = (tiles: readonly Tile[]): Grouping[] => {
   return result;
 };
 
+const canJoin = (hand: Grouping, split: Grouping): boolean =>
+  hand.eye === undefined || split.eye === undefined;
+
+const mergeSuit = (hand: Grouping, split: Grouping, own: Melds): Grouping => {
+  const grouping = {
+    chows: [...hand.chows, ...own.chows, ...split.chows],
+    pongs: [...hand.pongs, ...own.pongs, ...split.pongs],
+    kongs: [...hand.kongs, ...own.kongs, ...split.kongs],
+  };
+  const eye = hand.eye ?? split.eye;
+  if (eye === undefined) {
+    return grouping;
+  }
+  return { ...grouping, eye };
+};
+
 export const groupHand = (handTiles: readonly Tile[], exposed: Melds): Grouping[] => {
   let hands: Grouping[] = [{ chows: [], pongs: [], kongs: [] }];
   for (const suit of SUITS) {
     const own = (list: readonly Tile[]) => list.filter(tile => suitOf(tile) === suit);
+    const ownMelds = {
+      chows: own(exposed.chows),
+      pongs: own(exposed.pongs),
+      kongs: own(exposed.kongs),
+    };
     const splits = splitSuit(handTiles.filter(tile => suitOf(tile) === suit));
     hands = hands.flatMap(hand =>
-      splits
-        .filter(split => hand.eye === undefined || split.eye === undefined)
-        .map(split => {
-          const grouping = {
-            chows: [...hand.chows, ...own(exposed.chows), ...split.chows],
-            pongs: [...hand.pongs, ...own(exposed.pongs), ...split.pongs],
-            kongs: [...hand.kongs, ...own(exposed.kongs), ...split.kongs],
-          };
-          const eye = hand.eye ?? split.eye;
-          if (eye === undefined) {
-            return grouping;
-          }
-          return { ...grouping, eye };
-        })
+      splits.filter(split => canJoin(hand, split)).map(split => mergeSuit(hand, split, ownMelds))
     );
   }
   return hands;
