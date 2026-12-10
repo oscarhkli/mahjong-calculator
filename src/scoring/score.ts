@@ -114,7 +114,7 @@ function itemsFor(hand: Hand, split: Grouping, patterns: readonly PatternType[])
   return [...cleaned, ...winItems(hand, patterns, cleaned)];
 }
 
-export function specialHand(hand: Hand): PatternType | undefined {
+function specialHand(hand: Hand): PatternType | undefined {
   if (isAllKongs(hand)) {
     return 'ALL_KONGS';
   }
@@ -203,11 +203,7 @@ function suitPatterns(split: CompleteSplit): PatternType[] {
   return [groups.some(isHonor) ? 'MIXED_ONE_SUIT' : 'ALL_ONE_SUIT'];
 }
 
-export function bonusItems(
-  hand: Hand,
-  split: Grouping,
-  patterns: readonly PatternType[]
-): PatternType[] {
+function bonusItems(hand: Hand, split: Grouping, patterns: readonly PatternType[]): PatternType[] {
   const items: PatternType[] = [
     ...(isConcealed(hand) ? (['WIN_FROM_WALL'] as const) : []),
     ...windItems(hand, split),
@@ -258,7 +254,7 @@ export function flowerItems(bonusTiles: readonly BonusTile[], seat: Wind): Patte
   return own;
 }
 
-export function winItems(
+function winItems(
   hand: Hand,
   patterns: readonly PatternType[],
   items: readonly PatternType[]
@@ -266,27 +262,13 @@ export function winItems(
   const flowersOnly =
     patterns.length === 0 && (items.includes('GREAT_FLOWERS') || items.includes('FLOWER_HANDS'));
   const plainItem = hasLimitHand(patterns) || flowersOnly;
-  return [...winEvent(hand.win, patterns), ...pickItem(hand.win, patterns, flowersOnly, plainItem)];
-}
-
-function winEvent(win: Win, patterns: readonly PatternType[]): readonly PatternType[] {
-  if (KONG_WINS.includes(win) && patterns.includes('ALL_KONGS')) {
-    return [];
-  }
-  return WIN_EVENTS[win];
-}
-
-function pickItem(
-  win: Win,
-  patterns: readonly PatternType[],
-  flowersOnly: boolean,
-  plainItem: boolean
-): PatternType[] {
-  if (SELF_PICKED.includes(win)) {
-    return [plainItem ? 'SELF_PICK_WITHOUT_EXTRA_FAAN' : 'SELF_PICK'];
+  const event =
+    KONG_WINS.includes(hand.win) && patterns.includes('ALL_KONGS') ? [] : WIN_EVENTS[hand.win];
+  if (SELF_PICKED.includes(hand.win)) {
+    return [...event, plainItem ? 'SELF_PICK_WITHOUT_EXTRA_FAAN' : 'SELF_PICK'];
   }
   if (patterns.includes('THIRTEEN_ORPHANS') || flowersOnly) {
-    return ['SELF_PICK_WITHOUT_EXTRA_FAAN'];
+    return [...event, 'SELF_PICK_WITHOUT_EXTRA_FAAN'];
   }
-  return [];
+  return [...event];
 }
