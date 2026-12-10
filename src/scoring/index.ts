@@ -11,3 +11,5 @@ export {
   type Win,
 } from './hand';
 export type { Tile } from './tile';
+export type { PatternType } from './pattern';
+export { scoreHand, type ScoreResult } from './score';
