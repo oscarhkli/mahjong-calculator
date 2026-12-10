@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { HandRequest } from './hand';
 import type { Suit, Tile } from './tile';
 
 export interface Melds {
@@ -18,9 +19,9 @@ export interface Result {
   faans: number;
 }
 
-interface Hand {
+interface HandRow {
   source: string;
-  request: { handTiles: Tile[]; exposedMelds?: Melds };
+  request: HandRequest;
   groupings?: Record<Suit, Candidate[]>;
   java: Partial<Result> & { error?: string };
   expected: Result;
@@ -45,6 +46,6 @@ interface GroupingRow {
 const parse = (name: string): unknown =>
   JSON.parse(readFileSync(join(import.meta.dirname, 'testdata', name), 'utf8'));
 
-export const handRows = parse('hands.json') as Hand[];
+export const handRows = parse('hands.json') as HandRow[];
 export const groupingRows = parse('groupings.json') as GroupingRow[];
 export const patternRows = parse('patterns.json') as Pattern[];
