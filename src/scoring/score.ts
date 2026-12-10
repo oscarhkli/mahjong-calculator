@@ -3,8 +3,8 @@ import {
   validateHand,
   type BonusTile,
   type Hand,
-  type HandError,
   type HandRequest,
+  type ValidationResult,
   type Win,
   type Wind,
 } from './hand';
@@ -19,7 +19,7 @@ import {
 import { rankOf, SUIT_TILES, SUITS, suitOf, type Tile } from './tile';
 
 export type ScoreResult =
-  | { readonly ok: false; readonly errors: readonly HandError[] }
+  | Extract<ValidationResult, { readonly ok: false }>
   | {
       readonly ok: true;
       readonly winningHandTypes: readonly PatternType[];
