@@ -21,9 +21,9 @@ const ALL_BONUS = ['F1', 'F2', 'F3', 'F4', 'S1', 'S2', 'S3', 'S4'] as const sati
 
 const WINDS = ['EAST', 'SOUTH', 'WEST', 'NORTH'] as const satisfies Wind[];
 
-const CHOW_STARTS = [
-  ...['C', 'B', 'D'].flatMap(suit => [1, 2, 3, 4, 5, 6, 7].map(rank => `${suit}${rank}`)),
-];
+const CHOW_SUITS = ['C', 'B', 'D'] as const;
+const CHOW_RANKS = [1, 2, 3, 4, 5, 6, 7] as const;
+const CHOW_STARTS = CHOW_SUITS.flatMap(suit => CHOW_RANKS.map(rank => `${suit}${rank}` as const));
 
 describe('validateHand', () => {
   it('accepts every request in the java scorer test data', () => {
@@ -62,14 +62,14 @@ describe('hand types', () => {
     expectTypeOf<'C1'>().not.toExtend<Wind>();
     expectTypeOf<'RED'>().not.toExtend<Wind>();
     expectTypeOf<Wind>().toExtend<Tile>();
-    expectTypeOf<BonusTile>().not.toExtend<Tile>();
-    expectTypeOf<Tile>().not.toExtend<BonusTile>();
+    expectTypeOf<Extract<BonusTile, Tile>>().toEqualTypeOf<never>();
     expectTypeOf<'C8'>().not.toExtend<ChowStart>();
     expectTypeOf<'B8'>().not.toExtend<ChowStart>();
     expectTypeOf<'D9'>().not.toExtend<ChowStart>();
     expectTypeOf<'EAST'>().not.toExtend<ChowStart>();
     expectTypeOf<'RED'>().not.toExtend<ChowStart>();
     expectTypeOf<ChowStart>().toExtend<Tile>();
+    expectTypeOf<ChowStart>().toEqualTypeOf<(typeof CHOW_STARTS)[number]>();
   });
 });
 
