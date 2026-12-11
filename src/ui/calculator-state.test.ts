@@ -212,7 +212,7 @@ describe('winning conditions', () => {
     },
     { name: 'Kong turns Self-Pick on', start: [], press: 'byKong', win: 'byKong' },
     {
-      name: 'Double Kong replaces nothing when Self-Pick is on',
+      name: 'Double Kong replaces Self-Pick',
       start: ['selfPick'],
       press: 'byDoubleKong',
       win: 'byDoubleKong',
@@ -333,7 +333,7 @@ describe('Calculate', () => {
     { name: 'a bonus pick hides the result', actions: pick('F1'), hidden: true },
     {
       name: 'a bonus removal hides the result',
-      actions: [...pick('F1'), { type: 'removeBonus', index: 0 }],
+      actions: [...pick('F1'), calculate, { type: 'removeBonus', index: 0 }],
       hidden: true,
     },
     { name: 'a fifteenth tile keeps the result', actions: pick('C9'), hidden: false },
@@ -343,11 +343,13 @@ describe('Calculate', () => {
       hidden: false,
     },
     {
-      name: 'a removal past the end keeps the result',
-      actions: [
-        { type: 'removeHand', index: 14 },
-        { type: 'removeBonus', index: 0 },
-      ],
+      name: 'a hand removal past the end keeps the result',
+      actions: [{ type: 'removeHand', index: 14 }],
+      hidden: false,
+    },
+    {
+      name: 'a bonus removal past the end keeps the result',
+      actions: [{ type: 'removeBonus', index: 0 }],
       hidden: false,
     },
     {
