@@ -30,6 +30,14 @@ export function message(page: Page, text: string) {
   return calculator(page).getByText(text);
 }
 
+export function handsHeading(page: Page) {
+  return calculator(page).getByRole('heading', { name: 'Hands', exact: true });
+}
+
+export function calculateButton(page: Page) {
+  return calculator(page).getByRole('button').nth(-2);
+}
+
 function prevailingWind(page: Page) {
   return calculator(page).getByRole('img').nth(-2);
 }
@@ -80,11 +88,11 @@ export async function turnSeatWind(page: Page, times: number) {
 }
 
 export async function calculate(page: Page) {
-  await calculator(page).getByRole('button').nth(0).click();
+  await calculateButton(page).click();
 }
 
 export async function clear(page: Page) {
-  await calculator(page).getByRole('button').nth(1).click();
+  await calculator(page).getByRole('button').nth(-1).click();
 }
 
 export async function expectFreshCalculator(page: Page) {

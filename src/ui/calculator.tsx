@@ -1,8 +1,12 @@
-import { useReducer } from 'react';
+import { useEffect, useId, useReducer } from 'react';
 import { BONUS_TILES, SUIT_TILES, type BonusTile, type Tile } from '../scoring';
 import { calculatorReducer, initialState, MAX_HAND } from './calculator-state';
+import { Conditions } from './conditions';
 import type { Dictionary } from './dictionary';
+import { orderedMessages } from './result';
+import { ResultTable } from './result-table';
 import { TileButton, TileImage } from './tile-button';
+import { WindButton } from './wind-button';
 
 interface CalculatorProps {
   readonly dictionary: Dictionary;
@@ -18,7 +22,14 @@ const PALETTE_ROWS: readonly (readonly (Tile | BonusTile)[])[] = [
 
 export function Calculator({ dictionary }: CalculatorProps) {
   const [state, dispatch] = useReducer(calculatorReducer, initialState);
+  const messagesId = useId();
   const emptySlots = Array.from({ length: MAX_HAND - state.hand.length }, (_, i) => i);
+
+  useEffect(() => {
+    if (state.result !== undefined) {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+  }, [state.result]);
 
   return (
     <>
@@ -62,14 +73,53 @@ export function Calculator({ dictionary }: CalculatorProps) {
           ))}
         </div>
       ))}
+      <WindButton
+        caption={dictionary.layout.prevailingWind}
+        wind={state.prevailingWind}
+        onClick={() => {
+          dispatch({ type: 'turnWind', wind: 'prevailing' });
+        }}
+      />
+      <WindButton
+        caption={dictionary.layout.seatWind}
+        wind={state.seatWind}
+        onClick={() => {
+          dispatch({ type: 'turnWind', wind: 'seat' });
+        }}
+      />
+      <Conditions
+        dictionary={dictionary}
+        win={state.win}
+        onToggle={condition => {
+          dispatch({ type: 'toggle', condition });
+        }}
+      />
+      <div id={messagesId} aria-live="polite">
+        {orderedMessages(state.messages).map(code => (
+          <p key={code}>
+            <span aria-hidden="true">{dictionary.result.warning}</span> {dictionary.errors[code]}
+          </p>
+        ))}
+      </div>
+      <button
+        type="button"
+        aria-describedby={messagesId}
+        onClick={() => {
+          dispatch({ type: 'calculate' });
+        }}
+      >
+        {dictionary.layout.calculate}
+      </button>
       <button
         type="button"
         onClick={() => {
           dispatch({ type: 'clear' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       >
         {dictionary.layout.clear}
       </button>
+      {state.result !== undefined && <ResultTable dictionary={dictionary} result={state.result} />}
     </>
   );
 }

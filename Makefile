@@ -1,6 +1,6 @@
 .PHONY: check deps-lint journeys journeys-local
 
-JOURNEY_TITLES := fifth copy|bonus tile removes|hand tile removes|first load|keyboard
+SKIPPED_JOURNEYS := About|exposed|meld box|chow cannot|pong or a kong|one kong
 
 check: deps-lint
 	npm run format:check
@@ -26,4 +26,4 @@ journeys-local:
 	BASE_PATH=/mahjong-calculator/ npx vite build --outDir "$$dir" --logLevel error; \
 	BASE_PATH=/mahjong-calculator/ npx vite preview --port 4173 --strictPort --outDir "$$dir" >/dev/null & pid=$$!; \
 	curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused --output /dev/null http://localhost:4173/mahjong-calculator/; \
-	JOURNEY_BASE_URL=http://localhost:4173/mahjong-calculator/ npx playwright test -g "$(JOURNEY_TITLES)"
+	JOURNEY_BASE_URL=http://localhost:4173/mahjong-calculator/ npx playwright test --grep-invert "$(SKIPPED_JOURNEYS)"

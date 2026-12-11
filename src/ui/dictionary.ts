@@ -1,3 +1,6 @@
+import type { HandError, PatternType } from '../scoring';
+import type { Condition } from './calculator-state';
+
 export interface Dictionary {
   readonly brand: string;
   readonly logoAlt: string;
@@ -14,5 +17,19 @@ export interface Dictionary {
     readonly hands: string;
     readonly bonusTiles: string;
     readonly clear: string;
+    readonly calculate: string;
+    readonly prevailingWind: string;
+    readonly seatWind: string;
+    readonly extraWinningConditions: string;
   };
+  readonly conditions: Record<Condition, string>;
+  readonly result: {
+    readonly title: string;
+    readonly totalFaans: string;
+    readonly lose: string;
+    readonly limitHand: string;
+    readonly warning: string;
+  };
+  readonly patterns: Record<PatternType, string>;
+  readonly errors: Record<HandError, string>;
 }
