@@ -30,7 +30,7 @@ async function expectRows(page: Page, rows: string[]) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await open(page, 'calculator');
+  await open(page, '');
 });
 
 test.describe('Calculate', () => {

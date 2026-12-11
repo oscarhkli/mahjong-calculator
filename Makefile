@@ -1,4 +1,6 @@
-.PHONY: check deps-lint journeys
+.PHONY: check deps-lint journeys journeys-local
+
+JOURNEY_TITLES := fifth copy|bonus tile removes|hand tile removes|first load|keyboard
 
 check: deps-lint
 	npm run format:check
@@ -15,3 +17,13 @@ deps-lint:
 
 journeys:
 	npx playwright test
+
+journeys-local:
+	@set -e; \
+	if curl --silent --output /dev/null http://localhost:4173/; then echo "port 4173 already answers: stop the stale server first"; exit 1; fi; \
+	dir=$$(mktemp -d); \
+	trap 'kill $$pid 2>/dev/null || true; rm -r "$${dir:?}"' EXIT; \
+	BASE_PATH=/mahjong-calculator/ npx vite build --outDir "$$dir" --logLevel error; \
+	BASE_PATH=/mahjong-calculator/ npx vite preview --port 4173 --strictPort --outDir "$$dir" >/dev/null & pid=$$!; \
+	curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused --output /dev/null http://localhost:4173/mahjong-calculator/; \
+	JOURNEY_BASE_URL=http://localhost:4173/mahjong-calculator/ npx playwright test -g "$(JOURNEY_TITLES)"

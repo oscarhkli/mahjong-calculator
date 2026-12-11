@@ -1,8 +1,11 @@
+import { Calculator } from './calculator';
+import { en } from './en';
+import { Layout } from './layout';
+
 export function App() {
   return (
-    <main>
-      <h1>Mahjong Calculator</h1>
-      <p>Coming soon.</p>
-    </main>
+    <Layout dictionary={en} year={new Date().getFullYear()}>
+      <Calculator dictionary={en} />
+    </Layout>
   );
 }

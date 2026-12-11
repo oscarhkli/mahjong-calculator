@@ -58,6 +58,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Journeys
+        run: make journeys-local
+
   coverage_report:
     name: Coverage report
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
@@ -129,6 +135,6 @@ jobs:
         run: |
           get() { curl --fail --silent --show-error --retry 5 --retry-all-errors "$@"; }
           get --output /dev/null "$PAGE_URL"
-          script=$(get "${PAGE_URL}calculator/" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
+          script=$(get "$PAGE_URL" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
           test -n "$script"
           get --output /dev/null "$(echo "$PAGE_URL" | cut -d/ -f1-3)${script}"

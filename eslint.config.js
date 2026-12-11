@@ -30,6 +30,28 @@ const BAN_INNER_HTML = {
   message: 'Render text through React, never turn a string into HTML.',
 };
 
+const TEXT_ATTRIBUTES = '/^(aria-label|alt|title|placeholder)$/';
+
+const BAN_LITERAL_TEXT = [
+  {
+    selector: 'JSXText[value=/\\S/]',
+    message: 'Show text from the dictionary, never write it in a component.',
+  },
+  {
+    selector:
+      ':matches(JSXElement, JSXFragment) > JSXExpressionContainer > :matches(Literal, TemplateLiteral)',
+    message: 'Show text from the dictionary, never write it in a component.',
+  },
+  {
+    selector: `JSXAttribute[name.name=${TEXT_ATTRIBUTES}] > :matches(Literal, TemplateLiteral)`,
+    message: 'Take this attribute from the dictionary, never write it in a component.',
+  },
+  {
+    selector: `JSXAttribute[name.name=${TEXT_ATTRIBUTES}] > JSXExpressionContainer > :matches(Literal, TemplateLiteral)`,
+    message: 'Take this attribute from the dictionary, never write it in a component.',
+  },
+];
+
 const E2E_BANS = [
   {
     selector: 'CallExpression[callee.property.name=/^getBy(?!(Role|Text)$)/]',
@@ -140,6 +162,11 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'no-restricted-syntax': ['error', BAN_INNER_HTML],
     },
+  },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    rules: { 'no-restricted-syntax': ['error', BAN_INNER_HTML, ...BAN_LITERAL_TEXT] },
   },
   {
     files: ['e2e/**/*.ts'],
