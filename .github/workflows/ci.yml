@@ -135,6 +135,6 @@ jobs:
         run: |
           get() { curl --fail --silent --show-error --retry 5 --retry-all-errors "$@"; }
           get --output /dev/null "$PAGE_URL"
-          script=$(get "${PAGE_URL}calculator/" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
+          script=$(get "$PAGE_URL" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
           test -n "$script"
           get --output /dev/null "$(echo "$PAGE_URL" | cut -d/ -f1-3)${script}"

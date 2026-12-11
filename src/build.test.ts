@@ -28,11 +28,10 @@ describe('vite build', () => {
         env: { ...process.env, BASE_PATH: base },
       });
 
-      const calculator = readFileSync(join(outDir, 'calculator/index.html'), 'utf8');
-      const root = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const calculator = readFileSync(join(outDir, 'index.html'), 'utf8');
       const script = /<script type="module" crossorigin src="([^"]+)"/.exec(calculator)?.[1] ?? '';
 
-      expect(root).toBe(calculator);
+      expect(existsSync(join(outDir, 'calculator'))).toBe(false);
       expect(calculator).toContain('<html lang="en">');
       expect(calculator).toMatch(/<title>[^<]+<\/title>/);
       expect(calculator).toContain('id="root"');
@@ -47,7 +46,7 @@ describe('vite build', () => {
         expect(url, `${name}.${ext}`).not.toBe('');
         expect(existsSync(join(outDir, url.slice(prefix.length)))).toBe(true);
       });
-      expect(js).toContain(`${prefix}calculator/`);
+      expect(js).toMatch(new RegExp(`href:\\s*["'\`]${prefix}["'\`]`));
       [...calculator.matchAll(ASSET_REFERENCE), ...js.matchAll(ASSET_REFERENCE)].forEach(
         ([ref]) => {
           expect(ref.startsWith(assets), ref).toBe(true);

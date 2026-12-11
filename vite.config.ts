@@ -7,7 +7,7 @@ export default defineConfig({
   base,
   build: {
     assetsInlineLimit: 0,
-    rolldownOptions: { input: ['index.html', 'calculator/index.html'] },
+    rolldownOptions: { input: ['index.html'] },
   },
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'eslint-rules/**/*.test.js'],

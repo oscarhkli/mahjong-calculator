@@ -4,9 +4,7 @@ import icon from './icon.png';
 
 const LOGO_SIZE = 32;
 
-const PAGES = [
-  { name: 'calculator', href: `${import.meta.env.BASE_URL}calculator/` },
-] as const satisfies readonly {
+const PAGES = [{ name: 'calculator', href: import.meta.env.BASE_URL }] as const satisfies readonly {
   readonly name: keyof Dictionary['pages'];
   readonly href: string;
 }[];

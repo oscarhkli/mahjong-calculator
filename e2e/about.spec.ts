@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { expectFreshCalculator, open, scoreSelfPickedHandAsSouth } from './screen';
 
 test('About and back starts a fresh calculator', async ({ page }) => {
-  await open(page, 'calculator');
+  await open(page, '');
   await scoreSelfPickedHandAsSouth(page);
   await page.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'About Mahjong101' })).toBeVisible();
