@@ -12,5 +12,5 @@ export {
   type Win,
 } from './hand';
 export { SUIT_TILES, type Tile } from './tile';
-export type { PatternType } from './pattern';
+export { hasLimitHand, PATTERNS, type PatternType } from './pattern';
 export { scoreHand, type ScoreResult } from './score';

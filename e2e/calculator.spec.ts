@@ -1,11 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
   calculate,
+  calculateButton,
   COMMON_HAND,
   expectFreshCalculator,
   calculator,
   checkbox,
   clear,
+  handsHeading,
   images,
   meld,
   message,
@@ -156,6 +158,15 @@ test.describe('Error', () => {
     await toggle(page, 'Win by Kong');
     await calculate(page);
     await expect(message(page, NO_KONG)).toBeVisible();
+    await expect(calculateButton(page)).toHaveAccessibleDescription(new RegExp(NO_KONG));
+    await expect(resultHeading(page)).toHaveCount(0);
+  });
+
+  test('win by double kong without a kong', async ({ page }) => {
+    await pick(page, COMMON_HAND);
+    await toggle(page, 'Win by Double Kong');
+    await calculate(page);
+    await expect(message(page, ONE_KONG)).toBeVisible();
     await expect(resultHeading(page)).toHaveCount(0);
   });
 
@@ -270,6 +281,23 @@ test.describe('Limits', () => {
     await expect(images(page, 'F1')).toHaveCount(2);
     await expect(resultHeading(page)).toBeVisible();
   });
+});
+
+test('Calculate scrolls to the result every time and Clear scrolls back to the top', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 250 });
+  await pick(page, COMMON_HAND);
+  await calculate(page);
+  await expect(resultRows(page).last()).toBeInViewport({ ratio: 1 });
+  await expect(async () => {
+    await page.mouse.wheel(0, -10000);
+    await expect(handsHeading(page)).toBeInViewport({ timeout: 500 });
+  }).toPass();
+  await calculate(page);
+  await expect(resultRows(page).last()).toBeInViewport({ ratio: 1 });
+  await clear(page);
+  await expect(handsHeading(page)).toBeInViewport();
 });
 
 test('Reload starts a fresh calculator', async ({ page }) => {
