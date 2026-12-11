@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 export const COMMON_HAND = 'D1 D2 D3 B2 B3 B4 C1 C2 C3 C4 C5 C6 D5 D5';
 
-export async function open(page: Page, path: 'calculator' | 'about') {
+export async function open(page: Page, path: '' | 'calculator' | 'about') {
   await page.goto(path);
 }
 

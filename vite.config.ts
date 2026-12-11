@@ -1,10 +1,14 @@
 import { defineConfig } from 'vitest/config';
 
-const base = process.env['BASE_PATH'];
+const basePath = process.env['BASE_PATH'] ?? '';
+const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
 
 export default defineConfig({
-  base: base === undefined || base === '' ? '/' : base,
-  build: { rolldownOptions: { input: ['index.html', 'calculator/index.html'] } },
+  base,
+  build: {
+    assetsInlineLimit: 0,
+    rolldownOptions: { input: ['index.html', 'calculator/index.html'] },
+  },
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'eslint-rules/**/*.test.js'],
     testTimeout: 30000,

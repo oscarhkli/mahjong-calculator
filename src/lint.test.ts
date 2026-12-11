@@ -29,6 +29,32 @@ describe('lint config', () => {
     expect(await ruleIds('src/ui/app.tsx', code)).toContain('react-hooks/rules-of-hooks');
   });
 
+  it.each([
+    'export const A = () => <p>Hello</p>;',
+    "export const A = () => <p>{'Hello'}</p>;",
+    'export const A = () => <p>{`Hello`}</p>;',
+    "export const A = () => <><i />{'Hello'}</>;",
+    'export const A = () => <img alt="Hello" src="x" />;',
+    'export const A = () => <img alt={\'Hello\'} src="x" />;',
+    'export const A = () => <button aria-label="Hello" type="button" />;',
+    'export const A = () => <a href="x" title="Hello">x</a>;',
+    'export const A = () => <input placeholder="Hello" />;',
+  ])('a component may not hold English text: %s', async code => {
+    expect(await ruleIds('src/ui/app.tsx', `${code}\n`)).toContain('no-restricted-syntax');
+  });
+
+  it.each([
+    'export const A = ({ d }: Props) => <p>{d.name}</p>;',
+    'export const A = ({ d }: Props) => <p>\n  {d.name} {d.name}\n</p>;',
+    'export const A = ({ d }: Props) => <img alt={d.name} src="x" />;',
+    'export const A = ({ d }: Props) => <button aria-label={d.name} type="button" />;',
+    'export const A = ({ d }: Props) => <a href="x" title={d.name}>{d.name}</a>;',
+    'export const A = ({ d }: Props) => <input placeholder={d.name} />;',
+  ])('a component may show dictionary text: %s', async code => {
+    const source = `interface Props {\n  readonly d: { readonly name: string };\n}\n${code}\n`;
+    expect(await ruleIds('src/ui/app.tsx', source)).toEqual([]);
+  });
+
   it('accepts an empty module', async () => {
     expect(await ruleIds('src/scoring/index.ts', 'export {};\n')).toEqual([]);
   });

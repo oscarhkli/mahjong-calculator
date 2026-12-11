@@ -1,7 +1,8 @@
 import { rankOf, SUIT_TILES, suitOf, type Tile } from './tile';
 
 export type Wind = (typeof SUIT_TILES.WIND)[number];
-export type BonusTile = 'F1' | 'F2' | 'F3' | 'F4' | 'S1' | 'S2' | 'S3' | 'S4';
+export const BONUS_TILES = ['F1', 'F2', 'F3', 'F4', 'S1', 'S2', 'S3', 'S4'] as const;
+export type BonusTile = (typeof BONUS_TILES)[number];
 export type ChowStart = `${'C' | 'B' | 'D'}${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
 
 export type Win = 'discard' | 'selfPick' | 'robbingKong' | 'lastCatch' | 'byKong' | 'byDoubleKong';

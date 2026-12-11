@@ -1,5 +1,6 @@
 export { groupHand, splitSuit, type Grouping } from './group';
 export {
+  BONUS_TILES,
   validateHand,
   type BonusTile,
   type ChowStart,
@@ -10,6 +11,6 @@ export {
   type Wind,
   type Win,
 } from './hand';
-export type { Tile } from './tile';
+export { SUIT_TILES, type Tile } from './tile';
 export type { PatternType } from './pattern';
 export { scoreHand, type ScoreResult } from './score';
