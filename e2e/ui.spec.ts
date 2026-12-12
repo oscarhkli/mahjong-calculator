@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { calculator, images, open, pick, remove } from './screen';
+import { calculator, checkbox, images, open, pick, remove } from './screen';
 
 test('a keyboard user picks a tile and clears the hand', async ({ page }) => {
   await open(page, '');
@@ -19,6 +19,22 @@ test('a keyboard user picks a tile and clears the hand', async ({ page }) => {
   await expect(images(page, 'BACK')).toHaveCount(14);
   await pick(page, 'C1');
   await expect(images(page, 'C1')).toHaveCount(2);
+});
+
+test('a keyboard user picks an exposed Chow and removes it', async ({ page }) => {
+  await open(page, '');
+  const chow = checkbox(page, 'Chow');
+  await chow.focus();
+  await page.keyboard.press('Space');
+  await expect(chow).toBeChecked();
+  const palettePick = calculator(page).getByRole('button', { name: 'C1', exact: true }).first();
+  await palettePick.focus();
+  await page.keyboard.press('Enter');
+  await expect(images(page, 'BACK')).toHaveCount(11);
+  const exposed = calculator(page).getByRole('button', { name: 'C1C2C3', exact: true });
+  await exposed.focus();
+  await page.keyboard.press('Enter');
+  await expect(images(page, 'BACK')).toHaveCount(14);
 });
 
 test('clicking a hand tile removes it from the hand', async ({ page }) => {

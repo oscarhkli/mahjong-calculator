@@ -1,5 +1,5 @@
 import type { HandError, PatternType } from '../scoring';
-import type { Condition } from './calculator-state';
+import type { Condition, MeldKind } from './calculator-state';
 
 export interface Dictionary {
   readonly brand: string;
@@ -23,6 +23,7 @@ export interface Dictionary {
     readonly extraWinningConditions: string;
   };
   readonly conditions: Record<Condition, string>;
+  readonly melds: Record<MeldKind, string>;
   readonly result: {
     readonly title: string;
     readonly totalFaans: string;

@@ -1,6 +1,15 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { handRows } from './fixture';
-import { validateHand, type BonusTile, type ChowStart, type HandRequest, type Wind } from './hand';
+import {
+  chowTiles,
+  copiesInUse,
+  isChowStart,
+  validateHand,
+  type BonusTile,
+  type ChowStart,
+  type HandRequest,
+  type Wind,
+} from './hand';
 import { SUIT_TILES, type Tile } from './tile';
 
 const BASE: HandRequest = {
@@ -414,5 +423,46 @@ describe('validateHand purity', () => {
     const before = structuredClone(request);
     expect(validateHand(request)).toEqual(validateHand(request));
     expect(request).toEqual(before);
+  });
+});
+
+describe('isChowStart', () => {
+  it.each<{ tile: Tile; start: boolean }>([
+    { tile: 'C1', start: true },
+    { tile: 'C7', start: true },
+    { tile: 'C8', start: false },
+    { tile: 'C9', start: false },
+    { tile: 'B1', start: true },
+    { tile: 'B7', start: true },
+    { tile: 'B8', start: false },
+    { tile: 'B9', start: false },
+    { tile: 'D1', start: true },
+    { tile: 'D7', start: true },
+    { tile: 'D8', start: false },
+    { tile: 'D9', start: false },
+    { tile: 'EAST', start: false },
+    { tile: 'NORTH', start: false },
+    { tile: 'RED', start: false },
+    { tile: 'WHITE', start: false },
+  ])('$tile is a Chow start: $start', ({ tile, start }) => {
+    expect(isChowStart(tile)).toBe(start);
+  });
+});
+
+describe('chowTiles', () => {
+  it.each<{ start: ChowStart; tiles: [Tile, Tile, Tile] }>([
+    { start: 'C1', tiles: ['C1', 'C2', 'C3'] },
+    { start: 'C7', tiles: ['C7', 'C8', 'C9'] },
+    { start: 'B4', tiles: ['B4', 'B5', 'B6'] },
+    { start: 'D2', tiles: ['D2', 'D3', 'D4'] },
+  ])('$start holds $tiles', ({ start, tiles }) => {
+    expect(chowTiles(start)).toEqual(tiles);
+  });
+});
+
+describe('copiesInUse', () => {
+  it('counts a hand tile once, a Chow tile once, a Pong 3 and a Kong 4', () => {
+    const copies = copiesInUse(['C1', 'C1'], { chows: ['C1'], pongs: ['B1'], kongs: ['D1'] });
+    expect(Object.fromEntries(copies)).toEqual({ C1: 3, C2: 1, C3: 1, B1: 3, D1: 4 });
   });
 });

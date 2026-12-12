@@ -1,4 +1,4 @@
-import { rankOf, SUIT_TILES, suitOf, type Tile } from './tile';
+import { rankOf, SUIT_TILES, suitOf, type Suit, type Tile } from './tile';
 
 export type Wind = (typeof SUIT_TILES.WIND)[number];
 export const BONUS_TILES = ['F1', 'F2', 'F3', 'F4', 'S1', 'S2', 'S3', 'S4'] as const;
@@ -71,18 +71,32 @@ interface Facts {
   readonly bonusTiles: readonly BonusTile[];
 }
 
-const copiesOf = ({ handTiles, melds }: Facts): number[] => {
+const CHOW_SUITS: readonly Suit[] = ['CHARACTER', 'BAMBOO', 'DOT'];
+
+export const isChowStart = (tile: Tile): tile is ChowStart =>
+  CHOW_SUITS.includes(suitOf(tile)) && rankOf(tile) <= 7;
+
+export function chowTiles(start: ChowStart): readonly [Tile, Tile, Tile] {
+  const rank = rankOf(start);
+  const [first, second, third] = SUIT_TILES[suitOf(start)].slice(rank - 1, rank + 2);
+  if (first === undefined || second === undefined || third === undefined) {
+    throw new Error(`No Chow starts at ${start}`);
+  }
+  return [first, second, third];
+}
+
+export function copiesInUse(
+  handTiles: readonly Tile[],
+  melds: Hand['exposedMelds']
+): ReadonlyMap<Tile, number> {
   const copies = new Map<Tile, number>();
   const add = (tile: Tile, count: number) => copies.set(tile, (copies.get(tile) ?? 0) + count);
   handTiles.forEach(tile => add(tile, 1));
   melds.pongs.forEach(tile => add(tile, 3));
   melds.kongs.forEach(tile => add(tile, 4));
-  melds.chows.forEach(start => {
-    const rank = rankOf(start);
-    SUIT_TILES[suitOf(start)].slice(rank - 1, rank + 2).forEach(tile => add(tile, 1));
-  });
-  return [...copies.values()];
-};
+  melds.chows.forEach(start => chowTiles(start).forEach(tile => add(tile, 1)));
+  return copies;
+}
 
 const tilesOf = ({ handTiles, melds }: Facts): number =>
   handTiles.length + 3 * (melds.chows.length + melds.pongs.length + melds.kongs.length);
@@ -104,7 +118,10 @@ const GUARDS: readonly (readonly [HandError, (facts: Facts) => boolean])[] = [
   ['winByDoubleKong', ({ flags, melds }) => flags.isWinByDoubleKong && melds.kongs.length < 2],
   ['tooManyTiles', facts => tilesOf(facts) > 14],
   ['incomplete', facts => tilesOf(facts) < 14 && facts.bonusTiles.length < 7],
-  ['tileOverflow', facts => copiesOf(facts).some(count => count > 4)],
+  [
+    'tileOverflow',
+    ({ handTiles, melds }) => [...copiesInUse(handTiles, melds).values()].some(count => count > 4),
+  ],
   ['duplicateBonusTile', ({ bonusTiles }) => new Set(bonusTiles).size < bonusTiles.length],
 ];
 

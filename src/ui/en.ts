@@ -28,6 +28,11 @@ export const en: Dictionary = {
     byKong: 'Win by Kong',
     byDoubleKong: 'Win by Double Kong',
   },
+  melds: {
+    chows: 'Chow',
+    pongs: 'Pong',
+    kongs: 'Kong',
+  },
   result: {
     title: 'Result',
     totalFaans: 'Total Faans',

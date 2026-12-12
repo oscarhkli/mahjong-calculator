@@ -1,8 +1,12 @@
 import {
   BONUS_TILES,
+  chowTiles,
+  copiesInUse,
+  isChowStart,
   scoreHand,
   SUIT_TILES,
   type BonusTile,
+  type Hand,
   type HandError,
   type ScoreResult,
   type Tile,
@@ -11,10 +15,13 @@ import {
 } from '../scoring';
 
 export type Condition = Exclude<Win, 'discard'>;
+export type MeldKind = keyof Hand['exposedMelds'];
 
 export interface CalculatorState {
   readonly hand: readonly Tile[];
   readonly bonus: readonly BonusTile[];
+  readonly melds: Hand['exposedMelds'];
+  readonly meld: MeldKind | undefined;
   readonly prevailingWind: Wind;
   readonly seatWind: Wind;
   readonly win: Win;
@@ -26,6 +33,8 @@ export type CalculatorAction =
   | { readonly type: 'pick'; readonly tile: Tile | BonusTile }
   | { readonly type: 'removeHand'; readonly index: number }
   | { readonly type: 'removeBonus'; readonly index: number }
+  | { readonly type: 'toggleMeld'; readonly meld: MeldKind }
+  | { readonly type: 'removeMeld'; readonly meld: MeldKind; readonly index: number }
   | { readonly type: 'turnWind'; readonly wind: 'prevailing' | 'seat' }
   | { readonly type: 'toggle'; readonly condition: Condition }
   | { readonly type: 'calculate' }
@@ -34,6 +43,8 @@ export type CalculatorAction =
 export const initialState: CalculatorState = {
   hand: [],
   bonus: [],
+  melds: { chows: [], pongs: [], kongs: [] },
+  meld: undefined,
   prevailingWind: 'EAST',
   seatWind: 'EAST',
   win: 'discard',
@@ -54,17 +65,61 @@ const SELF_PICKED: readonly Win[] = ['selfPick', ...EXTRA_WINS];
 const without = <T>(tiles: readonly T[], index: number): readonly T[] =>
   tiles.filter((_, i) => i !== index);
 
+export const openSlots = ({ hand, melds }: CalculatorState): number =>
+  MAX_HAND - hand.length - 3 * (melds.chows.length + melds.pongs.length + melds.kongs.length);
+
+function fits(state: CalculatorState, added: readonly Tile[], slots: number): boolean {
+  const copies = copiesInUse([...state.hand, ...added], state.melds);
+  return slots <= openSlots(state) && [...copies.values()].every(count => count <= MAX_COPIES);
+}
+
 function pickTile(state: CalculatorState, tile: Tile | BonusTile): CalculatorState {
-  if (isBonus(tile)) {
-    return state.bonus.includes(tile)
-      ? state
-      : { ...state, bonus: [...state.bonus, tile], result: undefined };
+  return isBonus(tile) ? pickBonus(state, tile) : pickSuited(state, tile);
+}
+
+function pickBonus(state: CalculatorState, tile: BonusTile): CalculatorState {
+  return state.bonus.includes(tile)
+    ? state
+    : { ...state, bonus: [...state.bonus, tile], result: undefined };
+}
+
+function pickSuited(state: CalculatorState, tile: Tile): CalculatorState {
+  const { chows, pongs, kongs } = state.melds;
+  switch (state.meld) {
+    case 'chows':
+      return isChowStart(tile) && fits(state, chowTiles(tile), 3)
+        ? withMelds(state, { chows: [...chows, tile] })
+        : state;
+    case 'pongs':
+      return fits(state, [tile, tile, tile], 3)
+        ? withMelds(state, { pongs: [...pongs, tile] })
+        : state;
+    case 'kongs':
+      return fits(state, [tile, tile, tile, tile], 3)
+        ? withMelds(state, { kongs: [...kongs, tile] })
+        : state;
+    case undefined:
+      return fits(state, [tile], 1)
+        ? { ...state, hand: [...state.hand, tile], result: undefined }
+        : state;
   }
-  const copies = state.hand.filter(held => held === tile).length;
-  if (state.hand.length >= MAX_HAND || copies >= MAX_COPIES) {
-    return state;
-  }
-  return { ...state, hand: [...state.hand, tile], result: undefined };
+}
+
+function withMelds(
+  state: CalculatorState,
+  changed: Partial<Hand['exposedMelds']>
+): CalculatorState {
+  return { ...state, melds: { ...state.melds, ...changed }, result: undefined };
+}
+
+function removeMeld(state: CalculatorState, kind: MeldKind, index: number): CalculatorState {
+  return state.melds[kind][index] === undefined
+    ? state
+    : withMelds(state, { [kind]: without(state.melds[kind], index) });
+}
+
+function toggleMeld(state: CalculatorState, meld: MeldKind): CalculatorState {
+  return { ...state, meld: state.meld === meld ? undefined : meld };
 }
 
 export function isConditionOn(win: Win, condition: Condition): boolean {
@@ -121,6 +176,7 @@ function calculate(state: CalculatorState): CalculatorState {
   const scored = scoreHand({
     handTiles: [...state.hand],
     bonusTiles: [...state.bonus],
+    exposedMelds: state.melds,
     wind: { prevailing: state.prevailingWind, seat: state.seatWind },
     winningConditions: {
       isSelfPick: isConditionOn(state.win, 'selfPick'),
@@ -146,6 +202,10 @@ export function calculatorReducer(
       return removeHandTile(state, action.index);
     case 'removeBonus':
       return removeBonusTile(state, action.index);
+    case 'toggleMeld':
+      return toggleMeld(state, action.meld);
+    case 'removeMeld':
+      return removeMeld(state, action.meld, action.index);
     case 'turnWind':
       return turnWind(state, action.wind);
     case 'toggle':
@@ -158,6 +218,7 @@ export function calculatorReducer(
         prevailingWind: state.prevailingWind,
         seatWind: state.seatWind,
         win: state.win,
+        meld: state.meld,
       };
   }
 }
