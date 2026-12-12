@@ -19,6 +19,7 @@ export interface Dictionary {
   };
   readonly layout: {
     readonly hands: string;
+    readonly exposedMelds: string;
     readonly bonusTiles: string;
     readonly clear: string;
     readonly calculate: string;

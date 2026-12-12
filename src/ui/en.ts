@@ -18,6 +18,7 @@ export const en: Dictionary = {
   },
   layout: {
     hands: 'Hands',
+    exposedMelds: 'Exposed',
     bonusTiles: 'Bonus Tiles',
     clear: 'Clear',
     calculate: 'Calculate',

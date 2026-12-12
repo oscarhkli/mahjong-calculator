@@ -54,6 +54,9 @@ test('clicking a hand tile removes it from the hand', async ({ page }) => {
 test('first load renders the calculator', async ({ page }) => {
   await open(page, '');
   await expect(images(page, 'BACK')).toHaveCount(14);
+  await expect(
+    calculator(page).getByRole('heading', { name: 'Exposed', exact: true })
+  ).toBeVisible();
 });
 
 test('a phone visitor opens and closes the menu', async ({ page }) => {

@@ -55,6 +55,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
           <TileImage key={slot} code="BACK" />
         ))}
       </div>
+      <h2 className="text-white">{dictionary.layout.exposedMelds}</h2>
       <ExposedMelds
         melds={state.melds}
         onRemove={(meld, index) => {
