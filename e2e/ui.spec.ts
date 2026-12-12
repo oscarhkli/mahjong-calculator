@@ -16,6 +16,9 @@ test('a keyboard user picks a tile and clears the hand', async ({ page }) => {
   await expect(
     calculator(page).getByRole('button', { name: 'Calculate', exact: true })
   ).toBeVisible();
+  await expect(
+    calculator(page).getByRole('button', { name: 'Seat WindEAST', exact: true })
+  ).toBeVisible();
   const clear = calculator(page).getByRole('button', { name: 'Clear', exact: true });
   await clear.focus();
   await page.keyboard.press('Enter');

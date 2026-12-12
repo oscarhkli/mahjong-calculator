@@ -120,7 +120,7 @@ function PageLinks({
   className,
 }: HeaderProps & { readonly className: string }) {
   return PAGES.map(({ name, href }) => {
-    const highlight = [currentPage].includes(name) ? 'bg-slate-400 text-slate-50' : '';
+    const highlight = Object.is(name, currentPage) ? 'bg-slate-400 text-slate-50' : '';
     return (
       <a key={name} href={href} className={`${LINK} ${className} ${highlight}`}>
         {dictionary.pages[name]}

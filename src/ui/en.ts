@@ -42,7 +42,7 @@ export const en: Dictionary = {
     totalFaans: 'Total Faans',
     lose: 'You lose…',
     limitHand: '(Limit Hand)',
-    warning: '⚠',
+    warning: '⚠️',
   },
   patterns: {
     TRICK_HAND: 'Trick Hand',
