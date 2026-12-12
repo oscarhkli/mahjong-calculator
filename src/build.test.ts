@@ -13,7 +13,7 @@ const cases = [
 
 const ASSET_REFERENCE = /(?:\/[\w.-]+)*\/assets\/[\w.-]+/g;
 const CSS_URL = /url\(["']?([^"')]+)["']?\)/g;
-const FONTS = ['inter-latin', 'permanent-marker-latin'];
+const FONTS = ['inter-latin-wght-normal', 'permanent-marker-latin-400-normal'];
 
 describe('vite build', () => {
   let outDir = '';
@@ -66,7 +66,9 @@ describe('vite build', () => {
         expect(existsSync(join(outDir, url.slice(prefix.length))), url).toBe(true);
       });
       FONTS.forEach(font => {
-        const found = cssUrls.filter(url => url.startsWith(`${assets}${font}-`));
+        const found = cssUrls.filter(
+          url => url.startsWith(`${assets}${font}-`) && url.endsWith('.woff2')
+        );
         expect(found, font).toHaveLength(1);
       });
     },

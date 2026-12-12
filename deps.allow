@@ -1,4 +1,6 @@
 @eslint/js
+@fontsource-variable/inter
+@fontsource/permanent-marker
 @playwright/test
 @tailwindcss/vite
 @types/node
