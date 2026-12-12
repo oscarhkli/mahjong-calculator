@@ -1,5 +1,9 @@
 @eslint/js
+@fontsource-variable/inter
+@fontsource/permanent-marker
 @playwright/test
+@tailwindcss/vite
+@testing-library/react
 @types/node
 @types/react
 @types/react-dom
@@ -11,9 +15,11 @@ eslint-config-prettier
 eslint-plugin-jsx-a11y
 eslint-plugin-react-hooks
 eslint-plugin-sonarjs
+jsdom
 prettier
 react
 react-dom
+tailwindcss
 typescript
 vite
 vitest

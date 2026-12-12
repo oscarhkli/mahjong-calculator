@@ -1,5 +1,6 @@
 import type { MeldKind } from './calculator-state';
 import type { Dictionary } from './dictionary';
+import { Switch } from './switch';
 
 interface MeldBoxesProps {
   readonly dictionary: Dictionary;
@@ -11,18 +12,16 @@ const KINDS: readonly MeldKind[] = ['chows', 'pongs', 'kongs'];
 
 export function MeldBoxes({ dictionary, meld, onToggle }: MeldBoxesProps) {
   return (
-    <div>
+    <div className="flex flex-wrap justify-center gap-4 space-x-4 p-4">
       {KINDS.map(kind => (
-        <label key={kind}>
-          <input
-            type="checkbox"
-            checked={meld === kind}
-            onChange={() => {
-              onToggle(kind);
-            }}
-          />
-          {dictionary.melds[kind]}
-        </label>
+        <Switch
+          key={kind}
+          label={dictionary.melds[kind]}
+          checked={meld === kind}
+          onChange={() => {
+            onToggle(kind);
+          }}
+        />
       ))}
     </div>
   );

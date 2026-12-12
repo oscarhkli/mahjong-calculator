@@ -68,6 +68,14 @@ const without = <T>(tiles: readonly T[], index: number): readonly T[] =>
 export const openSlots = ({ hand, melds }: CalculatorState): number =>
   MAX_HAND - hand.length - 3 * (melds.chows.length + melds.pongs.length + melds.kongs.length);
 
+export function isUsedUp(state: CalculatorState, tile: Tile | BonusTile): boolean {
+  if (isBonus(tile)) {
+    return state.bonus.includes(tile);
+  }
+  const copies = copiesInUse(state.hand, state.melds).get(tile) ?? 0;
+  return copies >= MAX_COPIES;
+}
+
 function fits(state: CalculatorState, added: readonly Tile[], slots: number): boolean {
   const copies = copiesInUse([...state.hand, ...added], state.melds);
   return slots <= openSlots(state) && [...copies.values()].every(count => count <= MAX_COPIES);

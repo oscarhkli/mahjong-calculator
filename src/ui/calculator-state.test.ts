@@ -4,6 +4,7 @@ import {
   calculatorReducer,
   initialState,
   isConditionDisabled,
+  isUsedUp,
   openSlots,
   type Condition,
   type MeldKind,
@@ -760,5 +761,38 @@ describe('exposed melds and the result', () => {
   it('a bad meld removal index returns the same state, result kept', () => {
     const scored = play([...KONG_HAND, calculate]);
     expect(calculatorReducer(scored, removeMeld('kongs', 1))).toBe(scored);
+  });
+});
+
+describe('isUsedUp', () => {
+  it.each<{ name: string; actions: CalculatorAction[]; tile: Tile | BonusTile; used: boolean }>([
+    {
+      name: '3 copies leave a tile free',
+      actions: pick('C1', 'C1', 'C1'),
+      tile: 'C1',
+      used: false,
+    },
+    {
+      name: '4 copies use a tile up',
+      actions: pick('C1', 'C1', 'C1', 'C1'),
+      tile: 'C1',
+      used: true,
+    },
+    {
+      name: 'the copies in a Pong count',
+      actions: [...meldPick('pongs', 'C1'), ...pick('C1')],
+      tile: 'C1',
+      used: true,
+    },
+    {
+      name: 'the copy in a Chow counts',
+      actions: [...pick('C2', 'C2', 'C2'), ...meldPick('chows', 'C1')],
+      tile: 'C2',
+      used: true,
+    },
+    { name: 'a picked bonus tile is used up', actions: pick('F1'), tile: 'F1', used: true },
+    { name: 'another bonus tile stays free', actions: pick('F1'), tile: 'F2', used: false },
+  ])('$name', ({ actions, tile, used }) => {
+    expect(isUsedUp(play(actions), tile)).toBe(used);
   });
 });

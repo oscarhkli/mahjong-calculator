@@ -1,0 +1,170 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { PatternType } from '../scoring';
+import { App } from './app';
+import { en } from './en';
+import { ResultTable } from './result-table';
+
+const COMMON_HAND = 'D1 D2 D3 B2 B3 B4 C1 C2 C3 C4 C5 C6 D5 D5';
+const PAGE_HEIGHT = 900;
+
+const scrollTo = vi.fn();
+const hidePopover = vi.fn();
+let wideScreen = Object.assign(new EventTarget(), { matches: false });
+
+function click(name: string, position = 0) {
+  const button = screen.getAllByRole('button', { name }).at(position);
+  if (button === undefined) {
+    throw new Error(`No button ${name}`);
+  }
+  fireEvent.click(button);
+}
+
+function pick(tiles: string) {
+  for (const code of tiles.split(' ')) {
+    click(code, -1);
+  }
+}
+
+const toggle = (name: string) => {
+  fireEvent.click(screen.getByRole('checkbox', { name }));
+};
+
+const checkbox = (name: string) => screen.getByRole<HTMLInputElement>('checkbox', { name });
+
+const images = (name: string) => screen.queryAllByRole('img', { name });
+
+describe('App', () => {
+  beforeEach(() => {
+    wideScreen = Object.assign(new EventTarget(), { matches: false });
+    vi.stubGlobal('matchMedia', () => wideScreen);
+    vi.stubGlobal('scrollTo', scrollTo);
+    HTMLElement.prototype.hidePopover = hidePopover;
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(PAGE_HEIGHT);
+    render(<App />);
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.resetAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    { row: 'hand', tiles: 'C1 C2', removed: 'C2', kept: 'C1' },
+    { row: 'bonus row', tiles: 'F1 F2', removed: 'F2', kept: 'F1' },
+  ])('takes only the clicked tile out of the $row', ({ tiles, removed, kept }) => {
+    pick(tiles);
+    click(removed);
+    expect(images(removed)).toHaveLength(1);
+    expect(images(kept)).toHaveLength(2);
+  });
+
+  it.each([
+    { meld: 'Chow', first: 'C1C2C3', second: 'C4C5C6' },
+    { meld: 'Pong', first: 'C1C1C1', second: 'C4C4C4' },
+    { meld: 'Kong', first: 'C1C1C1C1', second: 'C4C4C4C4' },
+  ])('exposes each $meld and removes only the clicked one', ({ meld, first, second }) => {
+    toggle(meld);
+    pick('C1 C4');
+    click(second);
+    expect(screen.queryByRole('button', { name: second })).toBeNull();
+    expect(screen.getByRole('button', { name: first })).toBeDefined();
+    expect(images('BACK')).toHaveLength(11);
+  });
+
+  it('picks single tiles again after the meld box is cleared', () => {
+    toggle('Pong');
+    toggle('Pong');
+    pick('C1');
+    expect(checkbox('Pong').checked).toBe(false);
+    expect(images('BACK')).toHaveLength(13);
+  });
+
+  it.each([
+    { turned: 'Prevailing Wind', other: 'Seat Wind' },
+    { turned: 'Seat Wind', other: 'Prevailing Wind' },
+  ])('turns only the $turned', ({ turned, other }) => {
+    click(`${turned}EAST`);
+    expect(screen.getByRole('button', { name: `${turned}SOUTH` })).toBeDefined();
+    expect(screen.getByRole('button', { name: `${other}EAST` })).toBeDefined();
+  });
+
+  it('disables Self-Pick while Robbing Kong is on', () => {
+    toggle('Robbing Kong');
+    expect(checkbox('Robbing Kong').checked).toBe(true);
+    expect(checkbox('Self-Pick').disabled).toBe(true);
+    toggle('Robbing Kong');
+    expect(checkbox('Self-Pick').disabled).toBe(false);
+  });
+
+  it('dims only the tile with no copy left', () => {
+    pick('C1 C1 C1 C1 C2');
+    const look = (name: string) =>
+      screen.getAllByRole('button', { name }).at(-1)?.classList.contains('opacity-25');
+    expect(look('C1')).toBe(true);
+    expect(look('C2')).toBe(false);
+  });
+
+  it('describes Calculate with the error and does not scroll', () => {
+    pick('C1');
+    click('Calculate');
+    const id = screen.getByRole('button', { name: 'Calculate' }).getAttribute('aria-describedby');
+    expect(document.getElementById(id ?? '')?.textContent).toContain("The hand isn't completed.");
+    expect(screen.queryByRole('heading', { name: 'Result' })).toBeNull();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('scrolls down to a new result, and Clear empties the hand and scrolls up', () => {
+    pick(COMMON_HAND);
+    click('Calculate');
+    expect(screen.getByRole('heading', { name: 'Result' })).toBeDefined();
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: PAGE_HEIGHT, behavior: 'smooth' });
+    click('Clear');
+    expect(screen.queryByRole('heading', { name: 'Result' })).toBeNull();
+    expect(images('BACK')).toHaveLength(14);
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'smooth' });
+  });
+
+  it.each([
+    { name: 'closes the menu when the screen becomes wide', matches: true, closed: 1 },
+    { name: 'leaves the menu when the screen becomes narrow', matches: false, closed: 0 },
+  ])('$name', ({ matches, closed }) => {
+    wideScreen.matches = matches;
+    wideScreen.dispatchEvent(new Event('change'));
+    expect(hidePopover).toHaveBeenCalledTimes(closed);
+  });
+});
+
+describe('ResultTable', () => {
+  it.each<{ name: string; type: PatternType; shown: string[]; hidden: string[] }>([
+    {
+      name: 'totals the faans',
+      type: 'COMMON_HAND',
+      shown: ['Total Faans', '>3</td>'],
+      hidden: ['(Limit Hand)', 'You lose'],
+    },
+    {
+      name: 'says a trick hand loses, with no total',
+      type: 'TRICK_HAND',
+      shown: ['You lose'],
+      hidden: ['Total Faans', '>3</td>'],
+    },
+    {
+      name: 'marks a limit hand',
+      type: 'THIRTEEN_ORPHANS',
+      shown: ['Total Faans', '(Limit Hand)'],
+      hidden: ['You lose'],
+    },
+  ])('$name', ({ type, shown, hidden }) => {
+    const result = { ok: true, winningHandTypes: [type], faans: 3 } as const;
+    const html = renderToStaticMarkup(<ResultTable dictionary={en} result={result} />);
+    for (const text of shown) {
+      expect(html).toContain(text);
+    }
+    for (const text of hidden) {
+      expect(html).not.toContain(text);
+    }
+  });
+});

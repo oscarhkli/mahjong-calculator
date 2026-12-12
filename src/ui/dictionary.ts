@@ -4,6 +4,10 @@ import type { Condition, MeldKind } from './calculator-state';
 export interface Dictionary {
   readonly brand: string;
   readonly logoAlt: string;
+  readonly menu: {
+    readonly toggle: string;
+    readonly close: string;
+  };
   readonly pages: {
     readonly calculator: string;
   };
@@ -15,6 +19,7 @@ export interface Dictionary {
   };
   readonly layout: {
     readonly hands: string;
+    readonly exposedMelds: string;
     readonly bonusTiles: string;
     readonly clear: string;
     readonly calculate: string;

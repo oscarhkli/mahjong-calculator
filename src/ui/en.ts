@@ -3,6 +3,10 @@ import type { Dictionary } from './dictionary';
 export const en: Dictionary = {
   brand: 'Mahjong101',
   logoAlt: 'MJ101',
+  menu: {
+    toggle: 'Toggle Menu',
+    close: 'Close Menu',
+  },
   pages: {
     calculator: 'Score Calculator',
   },
@@ -14,6 +18,7 @@ export const en: Dictionary = {
   },
   layout: {
     hands: 'Hands',
+    exposedMelds: 'Exposed',
     bonusTiles: 'Bonus Tiles',
     clear: 'Clear',
     calculate: 'Calculate',
@@ -38,7 +43,7 @@ export const en: Dictionary = {
     totalFaans: 'Total Faans',
     lose: 'You lose…',
     limitHand: '(Limit Hand)',
-    warning: '⚠',
+    warning: '⚠️',
   },
   patterns: {
     TRICK_HAND: 'Trick Hand',
