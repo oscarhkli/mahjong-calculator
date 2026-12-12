@@ -1,4 +1,4 @@
-import { TrashIcon } from './icons';
+import type { Dictionary } from './dictionary';
 import { tileUrl, type TileCode } from './tiles';
 
 const TILE_WIDTH = 40;
@@ -10,6 +10,7 @@ interface TileImageProps {
 
 interface TileButtonProps extends TileImageProps {
   readonly use: 'remove' | 'pick' | 'usedUp';
+  readonly dictionary: Dictionary;
   readonly onClick: () => void;
 }
 
@@ -25,7 +26,7 @@ export function TileImage({ code }: TileImageProps) {
   );
 }
 
-export function TileButton({ code, use, onClick }: TileButtonProps) {
+export function TileButton({ code, use, dictionary, onClick }: TileButtonProps) {
   const dimmed = use === 'usedUp' ? 'opacity-25 grayscale-75' : '';
   return (
     <button
@@ -34,9 +35,18 @@ export function TileButton({ code, use, onClick }: TileButtonProps) {
       onClick={onClick}
     >
       <TileImage code={code} />
-      {use === 'remove' && (
-        <TrashIcon className="pointer-events-none absolute top-1/2 left-1/2 hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-black group-hover:block" />
-      )}
+      {use === 'remove' && <RemoveMark dictionary={dictionary} />}
     </button>
+  );
+}
+
+export function RemoveMark({ dictionary }: { readonly dictionary: Dictionary }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-2xl leading-none text-black group-hover:block"
+    >
+      {dictionary.symbols.cross}
+    </span>
   );
 }

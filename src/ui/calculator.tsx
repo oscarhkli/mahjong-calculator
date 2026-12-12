@@ -4,7 +4,6 @@ import { calculatorReducer, initialState, isUsedUp, openSlots } from './calculat
 import { Conditions } from './conditions';
 import type { Dictionary } from './dictionary';
 import { ExposedMelds } from './exposed-melds';
-import { CalculatorIcon, TrashIcon } from './icons';
 import { MeldBoxes } from './meld-boxes';
 import { orderedMessages } from './result';
 import { ResultTable } from './result-table';
@@ -24,7 +23,7 @@ const PALETTE_ROWS: readonly (readonly (Tile | BonusTile)[])[] = [
 ];
 
 const ACTION_BUTTON =
-  'm-2 flex h-10 items-center rounded-lg bg-slate-500 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 active:bg-slate-600';
+  'm-2 flex h-10 items-center rounded-lg bg-slate-500 px-4 text-2xl leading-none text-white transition-colors hover:bg-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 active:bg-slate-600';
 
 export function Calculator({ dictionary }: CalculatorProps) {
   const [state, dispatch] = useReducer(calculatorReducer, initialState);
@@ -43,6 +42,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
       <div className="mb-5 flex w-full flex-wrap items-center justify-center rounded-lg bg-slate-300/10 shadow-md">
         {state.hand.map((tile, index) => (
           <TileButton
+            dictionary={dictionary}
             key={index}
             code={tile}
             use="remove"
@@ -57,6 +57,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
       </div>
       <h2 className="text-white">{dictionary.layout.exposedMelds}</h2>
       <ExposedMelds
+        dictionary={dictionary}
         melds={state.melds}
         onRemove={(meld, index) => {
           dispatch({ type: 'removeMeld', meld, index });
@@ -66,6 +67,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
       <div className="mb-5 flex min-h-[24px] w-full flex-nowrap justify-center overflow-x-auto rounded-lg bg-slate-300/10 shadow-md">
         {state.bonus.map((tile, index) => (
           <TileButton
+            dictionary={dictionary}
             key={tile}
             code={tile}
             use="remove"
@@ -82,6 +84,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
               const use = isUsedUp(state, tile) ? 'usedUp' : 'pick';
               return (
                 <TileButton
+                  dictionary={dictionary}
                   key={tile}
                   code={tile}
                   use={use}
@@ -148,7 +151,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
             dispatch({ type: 'calculate' });
           }}
         >
-          <CalculatorIcon className="w-10 md:w-6" />
+          {dictionary.symbols.calculate}
         </button>
         <button
           type="button"
@@ -159,7 +162,7 @@ export function Calculator({ dictionary }: CalculatorProps) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <TrashIcon className="w-10 md:w-6" />
+          {dictionary.symbols.clear}
         </button>
       </div>
       {state.result !== undefined && <ResultTable dictionary={dictionary} result={state.result} />}

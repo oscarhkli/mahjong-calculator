@@ -7,6 +7,12 @@ export const en: Dictionary = {
     toggle: 'Toggle Menu',
     close: 'Close Menu',
   },
+  symbols: {
+    menu: '☰',
+    cross: '✕',
+    calculate: '\u{2714}\u{FE0E}',
+    clear: '\u{232B}',
+  },
   pages: {
     about: 'About',
     calculator: 'Score Calculator',

@@ -8,6 +8,12 @@ export interface Dictionary {
     readonly toggle: string;
     readonly close: string;
   };
+  readonly symbols: {
+    readonly menu: string;
+    readonly cross: string;
+    readonly calculate: string;
+    readonly clear: string;
+  };
   readonly pages: {
     readonly about: string;
     readonly calculator: string;

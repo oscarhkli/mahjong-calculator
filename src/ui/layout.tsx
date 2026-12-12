@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Dictionary } from './dictionary';
 import icon from './icon.png';
-import { CloseIcon, MenuIcon } from './icons';
 import kofi from './kofi.png';
 
 const LOGO_SIZE = 32;
@@ -88,11 +87,11 @@ function Menu({ dictionary, currentPage }: HeaderProps) {
     <>
       <button
         type="button"
-        className="p-2 md:hidden"
+        className="h-10 w-10 text-2xl leading-none hover:brightness-90 md:hidden"
         popoverTarget={menuId}
         aria-label={dictionary.menu.toggle}
       >
-        <MenuIcon className="h-6 w-6 hover:brightness-90" />
+        {dictionary.symbols.menu}
       </button>
       <div
         ref={menu}
@@ -103,12 +102,12 @@ function Menu({ dictionary, currentPage }: HeaderProps) {
         <div className="h-1/6" />
         <button
           type="button"
-          className="absolute top-4 right-4 p-2 text-white hover:brightness-90"
+          className="absolute top-4 right-4 h-10 w-10 text-2xl leading-none text-white hover:brightness-90"
           popoverTarget={menuId}
           popoverTargetAction="hide"
           aria-label={dictionary.menu.close}
         >
-          <CloseIcon className="h-6 w-6" />
+          {dictionary.symbols.cross}
         </button>
         <nav className="flex flex-col p-5">
           <PageLinks dictionary={dictionary} currentPage={currentPage} className="h-10 p-2" />

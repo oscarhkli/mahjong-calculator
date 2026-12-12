@@ -1,14 +1,15 @@
 import { chowTiles, type Hand, type Tile } from '../scoring';
 import type { MeldKind } from './calculator-state';
-import { TrashIcon } from './icons';
-import { TileImage } from './tile-button';
+import type { Dictionary } from './dictionary';
+import { RemoveMark, TileImage } from './tile-button';
 
 interface ExposedMeldsProps {
   readonly melds: Hand['exposedMelds'];
+  readonly dictionary: Dictionary;
   readonly onRemove: (meld: MeldKind, index: number) => void;
 }
 
-export function ExposedMelds({ melds, onRemove }: ExposedMeldsProps) {
+export function ExposedMelds({ melds, dictionary, onRemove }: ExposedMeldsProps) {
   const shown: readonly (readonly [MeldKind, number, readonly Tile[]])[] = [
     ...melds.chows.map((start, index) => ['chows', index, chowTiles(start)] as const),
     ...melds.pongs.map((tile, index) => ['pongs', index, [tile, tile, tile]] as const),
@@ -29,7 +30,7 @@ export function ExposedMelds({ melds, onRemove }: ExposedMeldsProps) {
           {tiles.map((tile, position) => (
             <span key={position} className="group relative">
               <TileImage code={tile} />
-              <TrashIcon className="pointer-events-none absolute top-1/2 left-1/2 hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-black group-hover:block" />
+              <RemoveMark dictionary={dictionary} />
             </span>
           ))}
         </button>
