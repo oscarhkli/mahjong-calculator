@@ -6,10 +6,11 @@ const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
 
 export default defineConfig({
   base,
+  appType: 'mpa',
   plugins: [tailwindcss()],
   build: {
     assetsInlineLimit: 0,
-    rolldownOptions: { input: ['index.html'] },
+    rolldownOptions: { input: ['index.html', 'about.html'] },
   },
   test: {
     testTimeout: 30000,

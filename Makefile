@@ -1,12 +1,10 @@
 .PHONY: check deps-lint journeys journeys-local
 
-SKIPPED_JOURNEYS := About
-
 check: deps-lint
 	npm run format:check
 	npm run lint
 	npm run typecheck
-	npm test
+	npm run test:coverage
 	npm run build
 
 deps-lint:
@@ -26,4 +24,4 @@ journeys-local:
 	BASE_PATH=/mahjong-calculator/ npx vite build --outDir "$$dir" --logLevel error; \
 	BASE_PATH=/mahjong-calculator/ npx vite preview --port 4173 --strictPort --outDir "$$dir" >/dev/null & pid=$$!; \
 	curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused --output /dev/null http://localhost:4173/mahjong-calculator/; \
-	JOURNEY_BASE_URL=http://localhost:4173/mahjong-calculator/ npx playwright test --grep-invert "$(SKIPPED_JOURNEYS)"
+	JOURNEY_BASE_URL=http://localhost:4173/mahjong-calculator/ npx playwright test

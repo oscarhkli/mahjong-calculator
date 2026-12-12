@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { preview, type PreviewServer } from 'vite';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { tileCodes } from './ui/tiles';
 
 const cases = [
@@ -15,15 +16,62 @@ const ASSET_REFERENCE = /(?:\/[\w.-]+)*\/assets\/[\w.-]+/g;
 const CSS_URL = /url\(["']?([^"')]+)["']?\)/g;
 const FONTS = ['inter-latin-wght-normal', 'permanent-marker-latin-400-normal'];
 
+const statuses = [
+  { path: '', status: 200 },
+  { path: 'about', status: 200 },
+  { path: 'sitemap.xml', status: 200 },
+  { path: 'sitemap-0.xml', status: 200 },
+  { path: 'robots.txt', status: 200 },
+  { path: 'opengraph-image.png', status: 200 },
+  { path: 'twitter-image.png', status: 200 },
+  { path: 'calculator', status: 404 },
+  { path: 'about/', status: 404 },
+];
+
+const SITE = 'https://mahjong.oscarhkli.com';
+const DESCRIPTION = 'Enjoy Mahjong without complicated score calcuations';
+const pages = [
+  { file: 'index.html', title: 'Score Calculator | Mahjong101', address: `${SITE}/` },
+  { file: 'about.html', title: 'About | Mahjong101', address: `${SITE}/about` },
+];
+
+function headTags(prefix: string, title: string, address: string) {
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${DESCRIPTION}" />`,
+    '<meta name="author" content="Oscar Li" />',
+    '<link rel="author" href="https://oscarhkli.com" />',
+    `<link rel="canonical" href="${address}" />`,
+    '<meta property="og:title" content="Mahjong101" />',
+    `<meta property="og:description" content="${DESCRIPTION}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:url" content="${address}" />`,
+    `<meta property="og:image" content="${SITE}/opengraph-image.png" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:title" content="Mahjong101" />',
+    `<meta name="twitter:description" content="${DESCRIPTION}" />`,
+    `<meta name="twitter:image" content="${SITE}/twitter-image.png" />`,
+    `<link rel="icon" href="${prefix}favicon.ico" sizes="any" />`,
+    `<link rel="icon" type="image/png" href="${prefix}favicon-16x16.png" sizes="16x16" />`,
+    `<link rel="icon" type="image/png" href="${prefix}favicon-32x32.png" sizes="32x32" />`,
+    `<link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png" />`,
+  ];
+}
+
+const ICONS = ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'];
+
 describe('vite build', () => {
   let outDir = '';
-  afterEach(() => {
+  let server: PreviewServer | undefined;
+  afterEach(async () => {
+    await server?.close();
+    vi.unstubAllEnvs();
     rmSync(outDir, { recursive: true, force: true });
   });
 
   it.each(cases)(
     'serves the calculator under BASE_PATH "$base"',
-    ({ base, prefix }) => {
+    async ({ base, prefix }) => {
       const assets = `${prefix}assets/`;
       outDir = mkdtempSync(join(tmpdir(), 'mc-build-'));
       execFileSync('node_modules/.bin/vite', ['build', '--outDir', outDir, '--logLevel', 'error'], {
@@ -35,13 +83,13 @@ describe('vite build', () => {
 
       expect(existsSync(join(outDir, 'calculator'))).toBe(false);
       expect(calculator).toContain('<html lang="en">');
-      expect(calculator).toMatch(/<title>[^<]+<\/title>/);
       expect(calculator).toContain('id="root"');
       expect(script.startsWith(assets)).toBe(true);
       expect(existsSync(join(outDir, 'assets', script.slice(assets.length)))).toBe(true);
 
       const js = readFileSync(join(outDir, 'assets', script.slice(assets.length)), 'utf8');
-      const files = [...tileCodes.map(code => [code, 'svg']), ['icon', 'png']];
+      const images = ['icon', 'kofi'].map(name => [name, 'png']);
+      const files = [...tileCodes.map(code => [code, 'svg']), ...images];
       files.forEach(([name, ext]) => {
         const url =
           new RegExp(`["'\`](${assets}${name}-[\\w-]+\\.${ext})["'\`]`).exec(js)?.[1] ?? '';
@@ -71,6 +119,34 @@ describe('vite build', () => {
         );
         expect(found, font).toHaveLength(1);
       });
+
+      pages.forEach(({ file, title, address }) => {
+        const html = readFileSync(join(outDir, file), 'utf8').replace(/\s+/g, ' ');
+        expect(html).toContain(`src="${script}"`);
+        headTags(prefix, title, address).forEach(tag => {
+          expect(html, file).toContain(tag);
+        });
+      });
+      ICONS.forEach(icon => {
+        expect(existsSync(join(outDir, icon)), icon).toBe(true);
+      });
+      const sitemap = readFileSync(join(outDir, 'sitemap-0.xml'), 'utf8');
+      const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+      expect(addresses).toEqual([`${SITE}/`, `${SITE}/about`]);
+      expect(readFileSync(join(outDir, 'sitemap.xml'), 'utf8')).toContain(
+        '<loc>https://mahjong.oscarhkli.com/sitemap-0.xml</loc>'
+      );
+      expect(readFileSync(join(outDir, 'robots.txt'), 'utf8').split('\n')).toContain(
+        'Sitemap: https://mahjong.oscarhkli.com/sitemap.xml'
+      );
+
+      vi.stubEnv('BASE_PATH', base);
+      server = await preview({ build: { outDir }, preview: { port: 0 }, logLevel: 'error' });
+      const site = server.resolvedUrls?.local[0] ?? '';
+      for (const { path, status } of statuses) {
+        const response = await fetch(new URL(path, site), { redirect: 'manual' });
+        expect(response.status, path).toBe(status);
+      }
     },
     30_000
   );

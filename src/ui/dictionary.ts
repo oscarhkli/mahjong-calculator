@@ -8,14 +8,27 @@ export interface Dictionary {
     readonly toggle: string;
     readonly close: string;
   };
+  readonly symbols: {
+    readonly menu: string;
+    readonly cross: string;
+    readonly calculate: string;
+    readonly clear: string;
+  };
   readonly pages: {
+    readonly about: string;
     readonly calculator: string;
+  };
+  readonly about: {
+    readonly title: string;
+    readonly paragraphs: readonly [string, string, string, string];
   };
   readonly footer: {
     readonly byline: string;
     readonly author: string;
     readonly authorLabel: string;
     readonly copyright: string;
+    readonly donateLabel: string;
+    readonly donateAlt: string;
   };
   readonly layout: {
     readonly hands: string;

@@ -138,3 +138,14 @@ jobs:
           script=$(get "$PAGE_URL" | grep -o 'src="[^"]*\.js"' | cut -d'"' -f2)
           test -n "$script"
           get --output /dev/null "$(echo "$PAGE_URL" | cut -d/ -f1-3)${script}"
+          expect_status() {
+            got=$(curl --silent --show-error --retry 5 --retry-all-errors --output /dev/null --write-out '%{http_code}' "${PAGE_URL%/}/$1")
+            if [ "$got" != "$2" ]; then echo "/$1 answered $got, want $2"; exit 1; fi
+          }
+          for path in '' about sitemap.xml sitemap-0.xml robots.txt opengraph-image.png twitter-image.png; do
+            expect_status "$path" 200
+          done
+          for path in calculator about/; do
+            expect_status "$path" 404
+          done
+          get "${PAGE_URL%/}/about" | grep -F '<title>About | Mahjong101</title>' >/dev/null
