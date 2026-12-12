@@ -28,7 +28,7 @@ export default defineConfig({
       include: ['src/**'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/**/testdata/**', 'src/ui/main.tsx'],
       reporter: [['text', { skipFull: false }], 'json-summary', 'json', 'lcov'],
-      thresholds: { lines: 90, statements: 90, functions: 90, branches: 90 },
+      thresholds: { lines: 95, statements: 95, functions: 95, branches: 95 },
     },
   },
 });
