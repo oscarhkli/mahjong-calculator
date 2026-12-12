@@ -1,6 +1,9 @@
 export { groupHand, splitSuit, type Grouping } from './group';
 export {
   BONUS_TILES,
+  chowTiles,
+  copiesInUse,
+  isChowStart,
   validateHand,
   type BonusTile,
   type ChowStart,

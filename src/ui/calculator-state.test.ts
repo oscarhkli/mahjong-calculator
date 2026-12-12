@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { BonusTile, HandError, PatternType, Tile, Wind, Win } from '../scoring';
+import type { BonusTile, ChowStart, HandError, PatternType, Tile, Wind, Win } from '../scoring';
 import {
   calculatorReducer,
   initialState,
   isConditionDisabled,
+  openSlots,
   type Condition,
+  type MeldKind,
   type CalculatorAction,
   type CalculatorState,
 } from './calculator-state';
@@ -395,5 +397,368 @@ describe('Clear', () => {
       win: 'selfPick',
     });
     expect(play([...pick('C1'), calculate, { type: 'clear' }]).messages).toEqual([]);
+  });
+});
+
+const toggleMeld = (meld: MeldKind): CalculatorAction => ({ type: 'toggleMeld', meld });
+const removeMeld = (meld: MeldKind, index: number): CalculatorAction => ({
+  type: 'removeMeld',
+  meld,
+  index,
+});
+const meldPick = (meld: MeldKind, ...tiles: Tile[]): CalculatorAction[] => [
+  toggleMeld(meld),
+  ...pick(...tiles),
+  toggleMeld(meld),
+];
+
+interface Melds {
+  chows: ChowStart[];
+  pongs: Tile[];
+  kongs: Tile[];
+}
+
+const melds = (placed: Partial<Melds>): Melds => ({ chows: [], pongs: [], kongs: [], ...placed });
+
+const ELEVEN: Tile[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'B1', 'B2'];
+
+describe('exposed melds', () => {
+  it.each<{
+    name: string;
+    actions: CalculatorAction[];
+    melds: Partial<Melds>;
+    hand: Tile[];
+    refused?: true;
+  }>([
+    {
+      name: 'a Chow, a Pong and a Kong go to their own lists, in the order picked',
+      actions: [
+        ...meldPick('chows', 'C1', 'B4'),
+        ...meldPick('pongs', 'D2'),
+        ...meldPick('kongs', 'EAST'),
+      ],
+      melds: { chows: ['C1', 'B4'], pongs: ['D2'], kongs: ['EAST'] },
+      hand: [],
+    },
+    {
+      name: 'two Pongs keep the order picked',
+      actions: meldPick('pongs', 'D3', 'D2'),
+      melds: { pongs: ['D3', 'D2'] },
+      hand: [],
+    },
+    {
+      name: 'a second box replaces the first',
+      actions: [toggleMeld('chows'), toggleMeld('pongs'), ...pick('B1')],
+      melds: { pongs: ['B1'] },
+      hand: [],
+    },
+    {
+      name: 'a Chow on rank 8, rank 9, a wind or a dragon is refused',
+      actions: meldPick('chows', 'C8', 'B9', 'EAST', 'RED'),
+      melds: {},
+      hand: [],
+      refused: true,
+    },
+    {
+      name: 'a Chow with a tile at 3 copies in the hand is accepted',
+      actions: [...pick('C2', 'C2', 'C2'), ...meldPick('chows', 'C1')],
+      melds: { chows: ['C1'] },
+      hand: ['C2', 'C2', 'C2'],
+    },
+    {
+      name: 'a Chow with a tile at 4 copies in the hand is refused',
+      actions: [...pick('C2', 'C2', 'C2', 'C2'), ...meldPick('chows', 'C1')],
+      melds: {},
+      hand: ['C2', 'C2', 'C2', 'C2'],
+    },
+    {
+      name: 'a Chow with a tile at 3 copies in a Pong is accepted',
+      actions: [...meldPick('pongs', 'C2'), ...meldPick('chows', 'C1')],
+      melds: { pongs: ['C2'], chows: ['C1'] },
+      hand: [],
+    },
+    {
+      name: 'a Chow with a tile at 4 copies across a Pong and the hand is refused',
+      actions: [...meldPick('pongs', 'C2'), ...pick('C2'), ...meldPick('chows', 'C1')],
+      melds: { pongs: ['C2'] },
+      hand: ['C2'],
+    },
+    {
+      name: 'a Chow with a tile at 4 copies in a Kong is refused',
+      actions: [...meldPick('kongs', 'C2'), ...meldPick('chows', 'C1')],
+      melds: { kongs: ['C2'] },
+      hand: [],
+    },
+    {
+      name: 'a Chow with a tile at 4 copies across other Chows is refused',
+      actions: meldPick('chows', 'C1', 'C1', 'C2', 'C2', 'C1'),
+      melds: { chows: ['C1', 'C1', 'C2', 'C2'] },
+      hand: [],
+    },
+    {
+      name: 'a Pong with 1 copy in the hand is accepted',
+      actions: [...pick('C1'), ...meldPick('pongs', 'C1')],
+      melds: { pongs: ['C1'] },
+      hand: ['C1'],
+    },
+    {
+      name: 'a Pong with 2 copies in the hand is refused',
+      actions: [...pick('C1', 'C1'), ...meldPick('pongs', 'C1')],
+      melds: {},
+      hand: ['C1', 'C1'],
+      refused: true,
+    },
+    {
+      name: 'a Pong with 1 copy in a Chow is accepted',
+      actions: [...meldPick('chows', 'C1'), ...meldPick('pongs', 'C1')],
+      melds: { chows: ['C1'], pongs: ['C1'] },
+      hand: [],
+    },
+    {
+      name: 'a Pong with 2 copies in two Chows is refused',
+      actions: [...meldPick('chows', 'C1', 'C1'), ...meldPick('pongs', 'C1')],
+      melds: { chows: ['C1', 'C1'] },
+      hand: [],
+    },
+    {
+      name: 'a Pong with another Pong of the tile is refused',
+      actions: meldPick('pongs', 'C1', 'C1'),
+      melds: { pongs: ['C1'] },
+      hand: [],
+    },
+    {
+      name: 'a Kong with no copy in use is accepted',
+      actions: meldPick('kongs', 'C1'),
+      melds: { kongs: ['C1'] },
+      hand: [],
+    },
+    {
+      name: 'a Kong with 1 copy in the hand is refused',
+      actions: [...pick('C1'), ...meldPick('kongs', 'C1')],
+      melds: {},
+      hand: ['C1'],
+      refused: true,
+    },
+    {
+      name: 'a Kong with 1 copy in a Chow is refused',
+      actions: [...meldPick('chows', 'C1'), ...meldPick('kongs', 'C1')],
+      melds: { chows: ['C1'] },
+      hand: [],
+    },
+    {
+      name: '11 hand tiles and a Chow are accepted',
+      actions: [...pick(...ELEVEN), ...meldPick('chows', 'D1')],
+      melds: { chows: ['D1'] },
+      hand: ELEVEN,
+    },
+    {
+      name: '12 hand tiles and a Chow are refused',
+      actions: [...pick(...ELEVEN, 'B3'), ...meldPick('chows', 'D1')],
+      melds: {},
+      hand: [...ELEVEN, 'B3'],
+      refused: true,
+    },
+    {
+      name: '11 hand tiles and a Kong are accepted, because a Kong takes 3 slots',
+      actions: [...pick(...ELEVEN), ...meldPick('kongs', 'D1')],
+      melds: { kongs: ['D1'] },
+      hand: ELEVEN,
+    },
+    {
+      name: '12 hand tiles and a Pong are refused',
+      actions: [...pick(...ELEVEN, 'B3'), ...meldPick('pongs', 'D1')],
+      melds: {},
+      hand: [...ELEVEN, 'B3'],
+    },
+    {
+      name: '14 hand tiles refuse a hand pick',
+      actions: pick(...FOURTEEN, 'D1'),
+      melds: {},
+      hand: FOURTEEN,
+    },
+    {
+      name: 'a Pong and 9 hand tiles (12 slots) refuse a Chow',
+      actions: [
+        ...meldPick('pongs', 'EAST'),
+        ...pick('C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9'),
+        ...meldPick('chows', 'D1'),
+      ],
+      melds: { pongs: ['EAST'] },
+      hand: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9'],
+    },
+    {
+      name: 'a Pong and 8 hand tiles (11 slots) accept a Chow',
+      actions: [
+        ...meldPick('pongs', 'EAST'),
+        ...pick('C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'),
+        ...meldPick('chows', 'D1'),
+      ],
+      melds: { pongs: ['EAST'], chows: ['D1'] },
+      hand: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'],
+    },
+    {
+      name: 'a hand pick with a Pong and 11 hand tiles (14 slots) is refused',
+      actions: [...meldPick('pongs', 'EAST'), ...pick(...ELEVEN, 'B3')],
+      melds: { pongs: ['EAST'] },
+      hand: ELEVEN,
+    },
+    {
+      name: 'removing a Pong, with a Kong picked first, leaves the Chow and the Kong',
+      actions: [
+        ...meldPick('kongs', 'EAST'),
+        ...meldPick('chows', 'C1'),
+        ...meldPick('pongs', 'B1'),
+        removeMeld('pongs', 0),
+      ],
+      melds: { chows: ['C1'], kongs: ['EAST'] },
+      hand: [],
+    },
+    {
+      name: 'a removal index past the end changes nothing',
+      actions: [...meldPick('pongs', 'B1'), removeMeld('pongs', 1)],
+      melds: { pongs: ['B1'] },
+      hand: [],
+      refused: true,
+    },
+    {
+      name: 'a negative removal index changes nothing',
+      actions: [...meldPick('pongs', 'B1'), removeMeld('pongs', -1)],
+      melds: { pongs: ['B1'] },
+      hand: [],
+    },
+    {
+      name: 'removing a meld adds no tile to the hand',
+      actions: [...meldPick('kongs', 'B1'), removeMeld('kongs', 0)],
+      melds: {},
+      hand: [],
+    },
+    {
+      name: 'Clear empties the melds',
+      actions: [...meldPick('chows', 'C1'), ...meldPick('pongs', 'B1'), { type: 'clear' }],
+      melds: {},
+      hand: [],
+    },
+  ])('$name', ({ actions, melds: expected, hand, refused }) => {
+    const state = play(actions);
+    expect({ melds: state.melds, hand: state.hand }).toEqual({ melds: melds(expected), hand });
+    const at = actions.findLastIndex(({ type }) => type === 'pick' || type === 'removeMeld');
+    const last = actions[at];
+    if (refused && last) {
+      const before = play(actions.slice(0, at));
+      expect(calculatorReducer(before, last)).toBe(before);
+    }
+  });
+
+  it.each<{ name: string; presses: MeldKind[]; box: MeldKind | undefined }>([
+    { name: 'one click turns a box on', presses: ['chows'], box: 'chows' },
+    { name: 'a second click turns it off', presses: ['chows', 'chows'], box: undefined },
+    { name: 'another box replaces it', presses: ['chows', 'pongs'], box: 'pongs' },
+    { name: 'three boxes leave the last', presses: ['chows', 'pongs', 'kongs'], box: 'kongs' },
+  ])('$name', ({ presses, box }) => {
+    expect(play(presses.map(toggleMeld)).meld).toBe(box);
+  });
+
+  it('a bonus tile with a box on still goes to the bonus tiles', () => {
+    const state = play([toggleMeld('pongs'), ...pick('F1')]);
+    expect({ bonus: state.bonus, melds: state.melds }).toEqual({
+      bonus: ['F1'],
+      melds: melds({}),
+    });
+  });
+
+  it('Clear keeps the box on', () => {
+    expect(play([toggleMeld('kongs'), { type: 'clear' }]).meld).toBe('kongs');
+  });
+
+  it.each<{ name: string; actions: CalculatorAction[]; slots: number }>([
+    { name: 'starts with 14 open slots', actions: [], slots: 14 },
+    { name: 'a hand tile takes 1', actions: pick('C1'), slots: 13 },
+    { name: 'a Chow takes 3', actions: meldPick('chows', 'C1'), slots: 11 },
+    { name: 'a Pong takes 3', actions: meldPick('pongs', 'C1'), slots: 11 },
+    { name: 'a Kong takes 3', actions: meldPick('kongs', 'C1'), slots: 11 },
+    {
+      name: 'a Kong, a Chow and a Pong take 9',
+      actions: [
+        ...meldPick('kongs', 'EAST'),
+        ...meldPick('chows', 'C1'),
+        ...meldPick('pongs', 'B1'),
+      ],
+      slots: 5,
+    },
+    {
+      name: 'removing the Pong frees 3',
+      actions: [
+        ...meldPick('kongs', 'EAST'),
+        ...meldPick('chows', 'C1'),
+        ...meldPick('pongs', 'B1'),
+        removeMeld('pongs', 0),
+      ],
+      slots: 8,
+    },
+  ])('open slots: $name', ({ actions, slots }) => {
+    expect(openSlots(play(actions))).toBe(slots);
+  });
+});
+
+describe('exposed melds and the result', () => {
+  const FLOWER_HAND = pick('F1', 'F2', 'F3', 'F4', 'S1', 'S2', 'S3');
+  const KONG_HAND = [
+    ...meldPick('kongs', 'B1'),
+    ...pick('B2', 'B2', 'B2', 'B3', 'B3', 'B3', 'B8', 'B8', 'B9', 'B9', 'B9'),
+  ];
+
+  it('Calculate scores a hand with a Kong and shows no message', () => {
+    const state = play([...KONG_HAND, toggle('byKong'), calculate]);
+    expect(state.result?.winningHandTypes).toEqual([
+      'ALL_IN_TRIPLETS',
+      'ALL_ONE_SUIT',
+      'NO_FLOWERS',
+      'WIN_BY_KONG',
+      'SELF_PICK',
+    ]);
+    expect(state.messages).toEqual([]);
+  });
+
+  it('Win by Kong with no Kong still shows its message', () => {
+    const state = play([
+      ...pick(...ELEVEN),
+      ...meldPick('pongs', 'EAST'),
+      toggle('byKong'),
+      calculate,
+    ]);
+    expect(state.result).toBeUndefined();
+    expect(state.messages).toEqual(['winByKong']);
+  });
+
+  it('an accepted meld pick hides the result', () => {
+    const scored = play([...FLOWER_HAND, calculate]);
+    expect(scored.result).toBeDefined();
+    expect(play([...FLOWER_HAND, calculate, ...meldPick('chows', 'C1')]).result).toBeUndefined();
+  });
+
+  it('a meld removal hides the result', () => {
+    const scored = play([...KONG_HAND, calculate]);
+    expect(scored.result).toBeDefined();
+    expect(calculatorReducer(scored, removeMeld('kongs', 0)).result).toBeUndefined();
+  });
+
+  it('Clear hides the result', () => {
+    expect(play([...KONG_HAND, calculate, { type: 'clear' }]).result).toBeUndefined();
+  });
+
+  it('a box toggle keeps the result', () => {
+    const scored = play([...KONG_HAND, calculate]);
+    expect(calculatorReducer(scored, toggleMeld('chows')).result).toBe(scored.result);
+  });
+
+  it('a refused meld pick returns the same state, result kept', () => {
+    const scored = play([...KONG_HAND, calculate, toggleMeld('chows')]);
+    expect(calculatorReducer(scored, { type: 'pick', tile: 'C1' })).toBe(scored);
+    expect(scored.result).toBeDefined();
+  });
+
+  it('a bad meld removal index returns the same state, result kept', () => {
+    const scored = play([...KONG_HAND, calculate]);
+    expect(calculatorReducer(scored, removeMeld('kongs', 1))).toBe(scored);
   });
 });

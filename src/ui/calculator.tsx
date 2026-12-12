@@ -1,8 +1,10 @@
 import { useEffect, useId, useReducer } from 'react';
 import { BONUS_TILES, SUIT_TILES, type BonusTile, type Tile } from '../scoring';
-import { calculatorReducer, initialState, MAX_HAND } from './calculator-state';
+import { calculatorReducer, initialState, openSlots } from './calculator-state';
 import { Conditions } from './conditions';
 import type { Dictionary } from './dictionary';
+import { ExposedMelds } from './exposed-melds';
+import { MeldBoxes } from './meld-boxes';
 import { orderedMessages } from './result';
 import { ResultTable } from './result-table';
 import { TileButton, TileImage } from './tile-button';
@@ -23,7 +25,7 @@ const PALETTE_ROWS: readonly (readonly (Tile | BonusTile)[])[] = [
 export function Calculator({ dictionary }: CalculatorProps) {
   const [state, dispatch] = useReducer(calculatorReducer, initialState);
   const messagesId = useId();
-  const emptySlots = Array.from({ length: MAX_HAND - state.hand.length }, (_, i) => i);
+  const emptySlots = Array.from({ length: openSlots(state) }, (_, i) => i);
 
   useEffect(() => {
     if (state.result !== undefined) {
@@ -48,6 +50,12 @@ export function Calculator({ dictionary }: CalculatorProps) {
           <TileImage key={slot} code="BACK" />
         ))}
       </div>
+      <ExposedMelds
+        melds={state.melds}
+        onRemove={(meld, index) => {
+          dispatch({ type: 'removeMeld', meld, index });
+        }}
+      />
       <h2>{dictionary.layout.bonusTiles}</h2>
       <div>
         {state.bonus.map((tile, index) => (
@@ -60,6 +68,13 @@ export function Calculator({ dictionary }: CalculatorProps) {
           />
         ))}
       </div>
+      <MeldBoxes
+        dictionary={dictionary}
+        meld={state.meld}
+        onToggle={meld => {
+          dispatch({ type: 'toggleMeld', meld });
+        }}
+      />
       {PALETTE_ROWS.map(row => (
         <div key={row.join()}>
           {row.map(tile => (

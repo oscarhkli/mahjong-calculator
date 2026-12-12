@@ -16,7 +16,6 @@ import {
   remove,
   resultHeading,
   resultRows,
-  scoreSelfPickedHandAsSouth,
   seatWind,
   toggle,
   turnPrevailingWind,
@@ -29,6 +28,15 @@ const ONE_KONG = 'There must be at least 2 Kongs if Win by Double Kong is select
 
 async function expectRows(page: Page, rows: string[]) {
   await expect(resultRows(page)).toHaveText(rows, { useInnerText: true });
+}
+
+async function scoreMeldedHandSelfPickedAsSouth(page: Page) {
+  await meld(page, 'Pong', 'B1');
+  await pick(page, 'B2 B3 B4 C1 C2 C3 C4 C5 C6 D5 D5');
+  await toggle(page, 'Self-Pick');
+  await turnSeatWind(page, 1);
+  await calculate(page);
+  await expect(resultHeading(page)).toBeVisible();
 }
 
 test.beforeEach(async ({ page }) => {
@@ -121,7 +129,7 @@ test.describe('Calculate', () => {
 });
 
 test('Clear empties the tiles and the result, and keeps winds and checkboxes', async ({ page }) => {
-  await scoreSelfPickedHandAsSouth(page);
+  await scoreMeldedHandSelfPickedAsSouth(page);
   await clear(page);
   await expect(images(page, 'BACK')).toHaveCount(14);
   await expect(resultHeading(page)).toHaveCount(0);
@@ -200,6 +208,23 @@ test.describe('Change', () => {
     await remove(page, 'B1');
     await expect(images(page, 'BACK')).toHaveCount(14);
     await expect(images(page, 'B1')).toHaveCount(1);
+  });
+
+  test('exposed melds read Chow, Pong, Kong and removing one keeps the others', async ({
+    page,
+  }) => {
+    await meld(page, 'Kong', 'EAST');
+    await meld(page, 'Chow', 'C1');
+    await meld(page, 'Pong', 'B1');
+    await expect(images(page, 'BACK')).toHaveCount(5);
+    const melds = calculator(page).getByRole('button');
+    await expect(melds.nth(0)).toHaveAccessibleName('C1C2C3');
+    await expect(melds.nth(1)).toHaveAccessibleName('B1B1B1');
+    await expect(melds.nth(2)).toHaveAccessibleName('EASTEASTEASTEAST');
+    await remove(page, 'B1');
+    await expect(melds.nth(0)).toHaveAccessibleName('C1C2C3');
+    await expect(melds.nth(1)).toHaveAccessibleName('EASTEASTEASTEAST');
+    await expect(images(page, 'BACK')).toHaveCount(8);
   });
 
   test('clicking a bonus tile removes it', async ({ page }) => {
@@ -301,7 +326,7 @@ test('Calculate scrolls to the result every time and Clear scrolls back to the t
 });
 
 test('Reload starts a fresh calculator', async ({ page }) => {
-  await scoreSelfPickedHandAsSouth(page);
+  await scoreMeldedHandSelfPickedAsSouth(page);
   await page.reload();
   await expectFreshCalculator(page);
 });

@@ -1,6 +1,6 @@
 .PHONY: check deps-lint journeys journeys-local
 
-SKIPPED_JOURNEYS := About|exposed|meld box|chow cannot|pong or a kong|one kong
+SKIPPED_JOURNEYS := About
 
 check: deps-lint
 	npm run format:check
