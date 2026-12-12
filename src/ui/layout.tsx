@@ -1,8 +1,11 @@
-import type { ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Dictionary } from './dictionary';
 import icon from './icon.png';
+import { CloseIcon, MenuIcon } from './icons';
 
 const LOGO_SIZE = 32;
+const WIDE_SCREEN = '(min-width: 768px)';
+const LINK = 'transition-all duration-300 ease-in-out hover:bg-slate-600 hover:text-slate-50';
 
 const PAGES = [{ name: 'calculator', href: import.meta.env.BASE_URL }] as const satisfies readonly {
   readonly name: keyof Dictionary['pages'];
@@ -12,6 +15,7 @@ const PAGES = [{ name: 'calculator', href: import.meta.env.BASE_URL }] as const 
 interface LayoutProps {
   readonly dictionary: Dictionary;
   readonly year: number;
+  readonly currentPage: keyof Dictionary['pages'];
   readonly children: ReactNode;
 }
 
@@ -19,52 +23,134 @@ interface DictionaryProps {
   readonly dictionary: Dictionary;
 }
 
-export function Layout({ dictionary, year, children }: LayoutProps) {
+interface HeaderProps extends DictionaryProps {
+  readonly currentPage: keyof Dictionary['pages'];
+}
+
+export function Layout({ dictionary, year, currentPage, children }: LayoutProps) {
   return (
-    <>
-      <Header dictionary={dictionary} />
-      <main>{children}</main>
+    <div className="flex min-h-screen flex-col bg-slate-500 antialiased select-none">
+      <Header dictionary={dictionary} currentPage={currentPage} />
+      <main className="flex grow justify-center bg-[#305430] p-1">
+        <div className="w-full sm:max-w-full md:max-w-[768px]">{children}</div>
+      </main>
       <Footer dictionary={dictionary} year={year} />
-    </>
+    </div>
   );
 }
 
 function Logo({ dictionary }: DictionaryProps) {
   return (
-    <p>
+    <p className="flex items-center font-brand text-lg leading-none text-white">
       <img src={icon} alt={dictionary.logoAlt} width={LOGO_SIZE} height={LOGO_SIZE} />
-      {dictionary.brand}
+      &nbsp;{dictionary.brand}
     </p>
   );
 }
 
-function Header({ dictionary }: DictionaryProps) {
+function Header({ dictionary, currentPage }: HeaderProps) {
   return (
-    <header>
+    <header className="flex w-full items-center bg-slate-500 p-4 text-white">
       <Logo dictionary={dictionary} />
-      <nav>
-        {PAGES.map(({ name, href }) => (
-          <a key={name} href={href}>
-            {dictionary.pages[name]}
-          </a>
-        ))}
-      </nav>
+      <div className="ml-auto flex items-center">
+        <nav className="hidden md:flex">
+          <PageLinks dictionary={dictionary} currentPage={currentPage} className="p-1 px-3" />
+        </nav>
+        <Menu dictionary={dictionary} currentPage={currentPage} />
+      </div>
     </header>
   );
+}
+
+function Menu({ dictionary, currentPage }: HeaderProps) {
+  const menuId = useId();
+  const menu = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wide = window.matchMedia(WIDE_SCREEN);
+    const closeWhenWide = () => {
+      const popover = menu.current;
+      if (wide.matches && popover) {
+        popover.hidePopover();
+      }
+    };
+    wide.addEventListener('change', closeWhenWide);
+    return () => {
+      wide.removeEventListener('change', closeWhenWide);
+    };
+  }, []);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="p-2 md:hidden"
+        popoverTarget={menuId}
+        aria-label={dictionary.menu.toggle}
+      >
+        <MenuIcon className="h-6 w-6 hover:brightness-90" />
+      </button>
+      <div
+        ref={menu}
+        id={menuId}
+        popover="auto"
+        className="h-full w-full border-0 bg-slate-500/95 text-white"
+      >
+        <div className="h-1/6" />
+        <button
+          type="button"
+          className="absolute top-4 right-4 p-2 text-white hover:brightness-90"
+          popoverTarget={menuId}
+          popoverTargetAction="hide"
+          aria-label={dictionary.menu.close}
+        >
+          <CloseIcon className="h-6 w-6" />
+        </button>
+        <nav className="flex flex-col p-5">
+          <PageLinks dictionary={dictionary} currentPage={currentPage} className="h-10 p-2" />
+        </nav>
+      </div>
+    </>
+  );
+}
+
+function PageLinks({
+  dictionary,
+  currentPage,
+  className,
+}: HeaderProps & { readonly className: string }) {
+  return PAGES.map(({ name, href }) => {
+    const highlight = [currentPage].includes(name) ? 'bg-slate-400 text-slate-50' : '';
+    return (
+      <a key={name} href={href} className={`${LINK} ${className} ${highlight}`}>
+        {dictionary.pages[name]}
+      </a>
+    );
+  });
 }
 
 function Footer({ dictionary, year }: DictionaryProps & { readonly year: number }) {
   const { byline, author, authorLabel, copyright } = dictionary.footer;
   return (
-    <footer>
-      <Logo dictionary={dictionary} />
-      <p>
-        {byline}&nbsp;
-        <a href="https://oscarhkli.com" target="_blank" rel="noreferrer" aria-label={authorLabel}>
-          {author}
-        </a>
-      </p>
-      <p>{copyright.replace('{year}', String(year))}</p>
+    <footer className="mt-auto flex min-h-[100px] w-full flex-wrap items-center bg-slate-500 p-4 text-sm text-white">
+      <div className="mb-2">
+        <Logo dictionary={dictionary} />
+      </div>
+      <div className="ml-auto min-w-24 px-1">
+        <p>
+          {byline}&nbsp;
+          <a
+            href="https://oscarhkli.com"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={authorLabel}
+            className="font-bold text-white underline transition-all duration-300 ease-in-out hover:brightness-75"
+          >
+            {author}
+          </a>
+        </p>
+        <p className="text-xs">{copyright.replace('{year}', String(year))}</p>
+      </div>
     </footer>
   );
 }

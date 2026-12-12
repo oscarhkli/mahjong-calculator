@@ -3,6 +3,10 @@ import type { Dictionary } from './dictionary';
 export const en: Dictionary = {
   brand: 'Mahjong101',
   logoAlt: 'MJ101',
+  menu: {
+    toggle: 'Toggle Menu',
+    close: 'Close Menu',
+  },
   pages: {
     calculator: 'Score Calculator',
   },

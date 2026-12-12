@@ -1,5 +1,6 @@
 @eslint/js
 @playwright/test
+@tailwindcss/vite
 @types/node
 @types/react
 @types/react-dom
@@ -14,6 +15,7 @@ eslint-plugin-sonarjs
 prettier
 react
 react-dom
+tailwindcss
 typescript
 vite
 vitest
