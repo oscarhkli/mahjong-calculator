@@ -119,6 +119,8 @@ describe('vite build', () => {
         expect(url.startsWith(assets), url).toBe(true);
         expect(existsSync(join(outDir, url.slice(prefix.length))), url).toBe(true);
       });
+      expect(css, 'one theme only').not.toMatch(/prefers-color-scheme|light-dark\(/);
+      expect(css).toContain('color-scheme:dark');
       FONTS.forEach(font => {
         const found = cssUrls.filter(
           url => url.startsWith(`${assets}${font}-`) && url.endsWith('.woff2')

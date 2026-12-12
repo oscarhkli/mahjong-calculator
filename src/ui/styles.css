@@ -8,6 +8,10 @@
   --font-brand: 'Permanent Marker', cursive;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 :root:lang(zh) {
   --font-sans: 'LXGW WenKai Mono TC', ui-sans-serif, system-ui, sans-serif;
 }
