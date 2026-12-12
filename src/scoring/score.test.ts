@@ -31,6 +31,10 @@ const request = (overrides: Partial<HandRequest>): HandRequest => ({
 
 const three = (...tiles: Tile[]): Tile[] => tiles.flatMap(tile => [tile, tile, tile]);
 
+const F7: BonusTile[] = ['F1', 'F2', 'F3', 'F4', 'S2', 'S3', 'S4'];
+const F8: BonusTile[] = [...F7, 'S1'];
+const LAST_CATCH = { ...SELF_PICK, isWinByLastCatch: true };
+
 describe('scoreHand', () => {
   it.each(handRows.map(row => [row.source, row] as const))('scores %s', (_source, row) => {
     expect(scoreHand(row.request)).toEqual({ ok: true, ...row.expected });
@@ -236,33 +240,6 @@ describe('best split', () => {
     });
   });
 
-  it('scores a flowers-only win when no split is complete', () => {
-    const hand = request({
-      handTiles: [
-        'C1',
-        'C3',
-        'C5',
-        'C7',
-        'C9',
-        'B1',
-        'B3',
-        'B5',
-        'B7',
-        'B9',
-        'D1',
-        'D3',
-        'D5',
-        'D7',
-      ],
-      bonusTiles: ['F1', 'F2', 'F3', 'F4', 'S1', 'S2', 'S3'],
-    });
-    expect(scoreHand(hand)).toEqual({
-      ok: true,
-      winningHandTypes: ['FLOWER_HANDS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'],
-      faans: 3,
-    });
-  });
-
   it('scores TRICK_HAND when no split is complete and fewer than 7 flowers', () => {
     const hand = request({
       handTiles: [
@@ -283,5 +260,170 @@ describe('best split', () => {
       ],
     });
     expect(scoreHand(hand)).toEqual({ ok: true, winningHandTypes: ['TRICK_HAND'], faans: -1 });
+  });
+});
+
+describe('flower win without a complete hand', () => {
+  const unfinished: Partial<HandRequest> = {
+    handTiles: ['C1', 'C3', 'C5', 'C7', 'C9'],
+    exposedMelds: { kongs: ['B1', 'B5'] },
+  };
+
+  it.each<[string, Partial<HandRequest>, PatternType, number]>([
+    ['F7 by discard', { bonusTiles: F7 }, 'FLOWER_HANDS', 3],
+    ['F7 self-picked', { bonusTiles: F7, winningConditions: SELF_PICK }, 'FLOWER_HANDS', 3],
+    ['F7 by Last Catch', { bonusTiles: F7, winningConditions: LAST_CATCH }, 'FLOWER_HANDS', 3],
+    [
+      'F7 by Robbing Kong',
+      { bonusTiles: F7, winningConditions: { ...NO_FLAGS, isRobbingKong: true } },
+      'FLOWER_HANDS',
+      3,
+    ],
+    [
+      'F7 by Double Kong',
+      {
+        ...unfinished,
+        bonusTiles: F7,
+        winningConditions: { ...SELF_PICK, isWinByDoubleKong: true },
+      },
+      'FLOWER_HANDS',
+      3,
+    ],
+    [
+      'F8 by Kong',
+      { ...unfinished, bonusTiles: F8, winningConditions: { ...SELF_PICK, isWinByKong: true } },
+      'GREAT_FLOWERS',
+      8,
+    ],
+  ])('%s scores the flower pattern alone', (_name, overrides, pattern, faans) => {
+    expect(scoreHand(request(overrides))).toEqual({
+      ok: true,
+      winningHandTypes: [pattern],
+      faans,
+    });
+  });
+});
+
+describe('flower win with a complete hand', () => {
+  const noPattern: Tile[] = [
+    ...(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'D1', 'D2', 'D3'] as const),
+    ...three('B5'),
+    'B2',
+    'B2',
+  ];
+  const windPong: Tile[] = [
+    ...(['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'D1', 'D2', 'D3'] as const),
+    ...three('EAST'),
+    'B2',
+    'B2',
+  ];
+  const exposedChow: Partial<HandRequest> = {
+    handTiles: ['C4', 'C5', 'C6', 'D1', 'D2', 'D3', ...three('B5'), 'B2', 'B2'],
+    exposedMelds: { chows: ['C1'] },
+  };
+  const robbing = { ...NO_FLAGS, isRobbingKong: true };
+
+  it.each<[string, Partial<HandRequest>, PatternType[], number]>([
+    [
+      'no pattern, F7, self-picked',
+      { handTiles: noPattern, bonusTiles: F7, winningConditions: SELF_PICK },
+      ['WIN_FROM_WALL', 'FLOWER_HANDS', 'SELF_PICK'],
+      5,
+    ],
+    [
+      'no pattern, F8, self-picked',
+      { handTiles: noPattern, bonusTiles: F8, winningConditions: SELF_PICK },
+      ['WIN_FROM_WALL', 'GREAT_FLOWERS', 'SELF_PICK'],
+      10,
+    ],
+    [
+      'no pattern, F7, by discard',
+      { handTiles: noPattern, bonusTiles: F7 },
+      ['WIN_FROM_WALL', 'FLOWER_HANDS'],
+      4,
+    ],
+    [
+      'no pattern, F7, by Last Catch',
+      { handTiles: noPattern, bonusTiles: F7, winningConditions: LAST_CATCH },
+      ['WIN_FROM_WALL', 'FLOWER_HANDS', 'WIN_BY_LAST_CATCH', 'SELF_PICK'],
+      6,
+    ],
+    [
+      'no pattern, F7, by Robbing Kong',
+      { handTiles: noPattern, bonusTiles: F7, winningConditions: robbing },
+      ['WIN_FROM_WALL', 'FLOWER_HANDS', 'ROBBING_KONG'],
+      5,
+    ],
+    [
+      'wind Pong, F7, self-picked',
+      { handTiles: windPong, bonusTiles: F7, winningConditions: SELF_PICK },
+      ['WIN_FROM_WALL', 'PREVAILING_WIND', 'SEAT_WIND', 'FLOWER_HANDS', 'SELF_PICK'],
+      7,
+    ],
+    [
+      'wind Pong, F7, by discard',
+      { handTiles: windPong, bonusTiles: F7 },
+      ['WIN_FROM_WALL', 'PREVAILING_WIND', 'SEAT_WIND', 'FLOWER_HANDS'],
+      6,
+    ],
+    [
+      'exposed Chow, F7, self-picked',
+      { ...exposedChow, bonusTiles: F7, winningConditions: SELF_PICK },
+      ['FLOWER_HANDS', 'SELF_PICK'],
+      4,
+    ],
+  ])('%s', (_name, overrides, winningHandTypes, faans) => {
+    expect(scoreHand(request(overrides))).toEqual({ ok: true, winningHandTypes, faans });
+  });
+});
+
+describe('flower win on a limit hand', () => {
+  const orphans: Tile[] = [...three('C1', 'C9', 'B1', 'B9'), 'D1', 'D1'];
+  const thirteen: Tile[] = [
+    ...(['C1', 'C1', 'C9', 'B1', 'B9', 'D1', 'D9'] as const),
+    ...(['EAST', 'SOUTH', 'WEST', 'NORTH', 'RED', 'GREEN', 'WHITE'] as const),
+  ];
+
+  it.each<[string, Partial<HandRequest>, PatternType[]]>([
+    [
+      'ORPHANS, F7, by discard',
+      { handTiles: orphans, bonusTiles: F7 },
+      ['ORPHANS', 'WIN_FROM_WALL', 'FLOWER_HANDS'],
+    ],
+    [
+      'ORPHANS, F8, self-picked',
+      { handTiles: orphans, bonusTiles: F8, winningConditions: SELF_PICK },
+      ['ORPHANS', 'WIN_FROM_WALL', 'GREAT_FLOWERS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'],
+    ],
+    [
+      'ALL_HONOR_TILES, F7, by discard',
+      {
+        handTiles: [...three('EAST', 'RED', 'GREEN', 'WHITE'), 'SOUTH', 'SOUTH'],
+        bonusTiles: F7,
+      },
+      ['ALL_HONOR_TILES', 'WIN_FROM_WALL', 'FLOWER_HANDS'],
+    ],
+    [
+      'GREAT_WINDS, F8, by discard',
+      { handTiles: [...three('EAST', 'SOUTH', 'WEST', 'NORTH'), 'C5', 'C5'], bonusTiles: F8 },
+      ['GREAT_WINDS', 'WIN_FROM_WALL', 'GREAT_FLOWERS'],
+    ],
+    [
+      'THIRTEEN_ORPHANS, F7, by discard',
+      { handTiles: thirteen, bonusTiles: F7 },
+      ['THIRTEEN_ORPHANS', 'FLOWER_HANDS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'],
+    ],
+    [
+      'ALL_KONGS, F7, self-picked',
+      {
+        handTiles: ['RED', 'RED'],
+        exposedMelds: { kongs: ['C2', 'C3', 'B4', 'D5'] },
+        bonusTiles: F7,
+        winningConditions: SELF_PICK,
+      },
+      ['ALL_KONGS', 'FLOWER_HANDS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'],
+    ],
+  ])('%s', (_name, overrides, winningHandTypes) => {
+    expect(scoreHand(request(overrides))).toEqual({ ok: true, winningHandTypes, faans: 13 });
   });
 });

@@ -6,7 +6,9 @@ import {
   type Result,
 } from './fixture';
 
-const REASONS = ['missed grouping', 'null eye', 'limit hand extras'];
+const REASONS = ['missed grouping', 'null eye', 'limit hand extras', 'flowers only'];
+
+const FLOWER_WINS = ['FLOWER_HANDS', 'GREAT_FLOWERS'];
 
 const OVERRIDDEN = [
   'PREVAILING_WIND',
@@ -15,8 +17,6 @@ const OVERRIDDEN = [
   'NO_FLOWERS',
   'FLOWER_OF_OWN_WIND',
   'ALL_FLOWERS',
-  'FLOWER_HANDS',
-  'GREAT_FLOWERS',
 ];
 
 const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: Result }> = {
@@ -40,9 +40,11 @@ const ADDED: Record<string, { java: Result | 'NullPointerException'; expected?: 
   },
   'flower hands': {
     java: { winningHandTypes: ['FLOWER_HANDS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'], faans: 3 },
+    expected: { winningHandTypes: ['FLOWER_HANDS'], faans: 3 },
   },
   'great flowers': {
     java: { winningHandTypes: ['GREAT_FLOWERS', 'SELF_PICK_WITHOUT_EXTRA_FAAN'], faans: 8 },
+    expected: { winningHandTypes: ['GREAT_FLOWERS'], faans: 8 },
   },
   'self pick': {
     java: {
@@ -160,10 +162,16 @@ describe('expected results exported from the Java scorer', () => {
       if (reasons.includes('limit hand extras')) {
         expect(isLimit(hand.java.winningHandTypes), hand.source).toBe(true);
       }
+      if (reasons.includes('flowers only')) {
+        const [flower, ...rest] = hand.expected.winningHandTypes;
+        expect(FLOWER_WINS, hand.source).toContain(flower);
+        expect(rest, hand.source).toEqual([]);
+        expect(hand.java.winningHandTypes, hand.source).toContain(flower);
+      }
     }
   });
 
-  it('adds no wind, dragon or flower item to a limit hand', () => {
+  it('adds no wind, dragon or 0 to 6 flower item to a limit hand', () => {
     expect(limitHands.size).toBe(6);
     for (const hand of hands.filter(h => isLimit(h.expected.winningHandTypes))) {
       expect(
@@ -180,13 +188,6 @@ describe('expected results exported from the Java scorer', () => {
     expect(hand?.java).toEqual(java);
     const expected = row.expected ?? row.java;
     expect(hand?.expected).toEqual(expected);
-  });
-
-  it('drops the flower hand from the nine gates component hand', () => {
-    const hand = hands.find(h => h.source === 'MahjongApiComponentTest#4');
-    expect(hand?.java).toEqual({ winningHandTypes: ['NINE_GATES', 'FLOWER_HANDS'], faans: 13 });
-    expect(hand?.expected).toEqual({ winningHandTypes: ['NINE_GATES'], faans: 10 });
-    expect(hand?.reasons).toEqual(['limit hand extras']);
   });
 
   it('lists 32 unique patterns, and expected uses every one and no other', () => {

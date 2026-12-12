@@ -63,16 +63,6 @@ describe('cleanUp', () => {
   it.each<[string, PatternType[], PatternType[]]>([
     ['adds CHICKEN_HAND to an empty list', [], ['CHICKEN_HAND']],
     [
-      'drops WIN_FROM_WALL beside FLOWER_HANDS alone',
-      ['WIN_FROM_WALL', 'FLOWER_HANDS'],
-      ['FLOWER_HANDS'],
-    ],
-    [
-      'drops WIN_FROM_WALL beside GREAT_FLOWERS alone',
-      ['WIN_FROM_WALL', 'GREAT_FLOWERS'],
-      ['GREAT_FLOWERS'],
-    ],
-    [
       'keeps WIN_FROM_WALL when other items exist',
       ['COMMON_HAND', 'WIN_FROM_WALL', 'FLOWER_HANDS'],
       ['COMMON_HAND', 'WIN_FROM_WALL', 'FLOWER_HANDS'],
