@@ -164,6 +164,10 @@ describe('About page', () => {
   it('lists About before Score Calculator in the nav', () => {
     expect(texts(page, 'header > div > nav a')).toEqual(['About', 'Score Calculator']);
   });
+
+  it('highlights only the About link, in the nav bar and in the menu', () => {
+    expect(texts(page, 'header nav a.bg-slate-400')).toEqual(['About', 'About']);
+  });
 });
 
 describe('Footer', () => {

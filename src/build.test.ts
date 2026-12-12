@@ -39,6 +39,8 @@ function headTags(prefix: string, title: string, address: string) {
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${DESCRIPTION}" />`,
+    '<meta name="author" content="Oscar Li" />',
+    '<link rel="author" href="https://oscarhkli.com" />',
     `<link rel="canonical" href="${address}" />`,
     '<meta property="og:title" content="Mahjong101" />',
     `<meta property="og:description" content="${DESCRIPTION}" />`,
@@ -131,6 +133,12 @@ describe('vite build', () => {
       const sitemap = readFileSync(join(outDir, 'sitemap-0.xml'), 'utf8');
       const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
       expect(addresses).toEqual([`${SITE}/`, `${SITE}/about`]);
+      expect(readFileSync(join(outDir, 'sitemap.xml'), 'utf8')).toContain(
+        '<loc>https://mahjong.oscarhkli.com/sitemap-0.xml</loc>'
+      );
+      expect(readFileSync(join(outDir, 'robots.txt'), 'utf8').split('\n')).toContain(
+        'Sitemap: https://mahjong.oscarhkli.com/sitemap.xml'
+      );
 
       vi.stubEnv('BASE_PATH', base);
       server = await preview({ build: { outDir }, preview: { port: 0 }, logLevel: 'error' });
