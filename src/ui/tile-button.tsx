@@ -46,7 +46,7 @@ export function RemoveMark({ dictionary }: { readonly dictionary: Dictionary }) 
       aria-hidden="true"
       className="pointer-events-none absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 text-2xl leading-none text-black group-hover:block"
     >
-      {dictionary.symbols.cross}
+      {dictionary.symbols.clear}
     </span>
   );
 }

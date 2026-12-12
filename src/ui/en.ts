@@ -3,6 +3,7 @@ import type { Dictionary } from './dictionary';
 export const en: Dictionary = {
   brand: 'Mahjong101',
   logoAlt: 'MJ101',
+  language: 'Language',
   menu: {
     toggle: 'Toggle Menu',
     close: 'Close Menu',

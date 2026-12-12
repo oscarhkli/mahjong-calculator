@@ -1,13 +1,22 @@
 import { About } from './about';
 import { Calculator } from './calculator';
 import type { Dictionary } from './dictionary';
-import { en } from './en';
+import { CATALOG, useLang } from './lang';
 import { Layout } from './layout';
 
 export function App({ page }: { readonly page: keyof Dictionary['pages'] }) {
-  const content = page === 'about' ? <About dictionary={en} /> : <Calculator dictionary={en} />;
+  const [lang, setLang] = useLang();
+  const dictionary = CATALOG[lang];
+  const content =
+    page === 'about' ? <About dictionary={dictionary} /> : <Calculator dictionary={dictionary} />;
   return (
-    <Layout dictionary={en} year={new Date().getFullYear()} currentPage={page}>
+    <Layout
+      dictionary={dictionary}
+      year={new Date().getFullYear()}
+      currentPage={page}
+      lang={lang}
+      onLangChange={setLang}
+    >
       {content}
     </Layout>
   );

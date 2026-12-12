@@ -14,7 +14,13 @@ const cases = [
 
 const ASSET_REFERENCE = /(?:\/[\w.-]+)*\/assets\/[\w.-]+/g;
 const CSS_URL = /url\(["']?([^"')]+)["']?\)/g;
-const FONTS = ['inter-latin-wght-normal', 'permanent-marker-latin-400-normal'];
+const FONTS = [
+  'inter-latin-wght-normal',
+  'permanent-marker-latin-400-normal',
+  'lxgw-wenkai-mono-tc-latin-400-normal',
+  'lxgw-wenkai-mono-tc-latin-700-normal',
+];
+const STYLESHEET = /<link rel="stylesheet" crossorigin href="([^"]+)"/g;
 
 const statuses = [
   { path: '', status: 200 },
@@ -123,6 +129,11 @@ describe('vite build', () => {
       pages.forEach(({ file, title, address }) => {
         const html = readFileSync(join(outDir, file), 'utf8').replace(/\s+/g, ' ');
         expect(html).toContain(`src="${script}"`);
+        const linked = [...html.matchAll(STYLESHEET)]
+          .map(match => readFileSync(join(outDir, String(match[1]).slice(prefix.length)), 'utf8'))
+          .join('');
+        expect(linked, file).toContain('inter-latin-wght-normal');
+        expect(linked, file).not.toContain('lxgw-wenkai');
         headTags(prefix, title, address).forEach(tag => {
           expect(html, file).toContain(tag);
         });

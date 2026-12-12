@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Dictionary } from './dictionary';
 import icon from './icon.png';
 import kofi from './kofi.png';
+import { LANG_LABELS, LANGS, type Lang } from './lang';
 
 const LOGO_SIZE = 32;
 const WIDE_SCREEN = '(min-width: 768px)';
@@ -19,6 +20,8 @@ interface LayoutProps {
   readonly dictionary: Dictionary;
   readonly year: number;
   readonly currentPage: keyof Dictionary['pages'];
+  readonly lang: Lang;
+  readonly onLangChange: (lang: Lang) => void;
   readonly children: ReactNode;
 }
 
@@ -26,18 +29,30 @@ interface DictionaryProps {
   readonly dictionary: Dictionary;
 }
 
+interface LanguageProps extends DictionaryProps {
+  readonly lang: Lang;
+  readonly onLangChange: (lang: Lang) => void;
+}
+
 interface HeaderProps extends DictionaryProps {
   readonly currentPage: keyof Dictionary['pages'];
 }
 
-export function Layout({ dictionary, year, currentPage, children }: LayoutProps) {
+export function Layout({
+  dictionary,
+  year,
+  currentPage,
+  lang,
+  onLangChange,
+  children,
+}: LayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-slate-500 antialiased select-none">
       <Header dictionary={dictionary} currentPage={currentPage} />
       <main className="flex grow justify-center bg-[#305430] p-1">
         <div className="w-full sm:max-w-full md:max-w-[768px]">{children}</div>
       </main>
-      <Footer dictionary={dictionary} year={year} />
+      <Footer dictionary={dictionary} year={year} lang={lang} onLangChange={onLangChange} />
     </div>
   );
 }
@@ -132,10 +147,15 @@ function PageLinks({
   });
 }
 
-function Footer({ dictionary, year }: DictionaryProps & { readonly year: number }) {
+function Footer({
+  dictionary,
+  year,
+  lang,
+  onLangChange,
+}: LanguageProps & { readonly year: number }) {
   const { byline, author, authorLabel, copyright, donateLabel, donateAlt } = dictionary.footer;
   return (
-    <footer className="mt-auto flex min-h-[100px] w-full flex-wrap items-center bg-slate-500 p-4 text-sm text-white">
+    <footer className="mt-auto flex min-h-[100px] w-full flex-wrap items-center bg-slate-500 p-4 font-inter text-sm text-white">
       <div className="mb-2">
         <Logo dictionary={dictionary} />
       </div>
@@ -164,7 +184,30 @@ function Footer({ dictionary, year }: DictionaryProps & { readonly year: number 
           </p>
           <p className="text-xs">{copyright.replace('{year}', String(year))}</p>
         </div>
+        <LanguageSelect dictionary={dictionary} lang={lang} onLangChange={onLangChange} />
       </div>
     </footer>
+  );
+}
+
+function LanguageSelect({ dictionary, lang, onLangChange }: LanguageProps) {
+  return (
+    <select
+      aria-label={dictionary.language}
+      value={lang}
+      onChange={event => {
+        const chosen = LANGS.find(option => option === event.target.value);
+        if (chosen) {
+          onLangChange(chosen);
+        }
+      }}
+      className="cursor-pointer rounded-lg border border-slate-200 bg-slate-400 p-1 text-white hover:brightness-90"
+    >
+      {LANGS.map(option => (
+        <option key={option} value={option}>
+          {LANG_LABELS[option]}
+        </option>
+      ))}
+    </select>
   );
 }
