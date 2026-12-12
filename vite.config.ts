@@ -12,13 +12,23 @@ export default defineConfig({
     rolldownOptions: { input: ['index.html'] },
   },
   test: {
-    include: ['src/**/*.test.{ts,tsx}', 'eslint-rules/**/*.test.js'],
     testTimeout: 30000,
+    projects: [
+      {
+        extends: true,
+        test: { name: 'node', include: ['src/**/*.test.ts', 'eslint-rules/**/*.test.js'] },
+      },
+      {
+        extends: true,
+        test: { name: 'dom', include: ['src/**/*.test.tsx'], environment: 'jsdom' },
+      },
+    ],
     coverage: {
       provider: 'v8',
       include: ['src/**'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/**/testdata/**', 'src/ui/main.tsx'],
       reporter: [['text', { skipFull: false }], 'json-summary', 'json', 'lcov'],
+      thresholds: { lines: 90, statements: 90, functions: 90, branches: 90 },
     },
   },
 });
