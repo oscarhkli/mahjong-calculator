@@ -198,7 +198,13 @@ describe('Language', () => {
   it('switches to Chinese and back at once, keeping the picked tiles', () => {
     render(<App page="calculator" />);
     pick('C1');
+    expect(screen.getByRole('combobox', { name: 'Language' })).toBeDefined();
+    expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual([
+      'English',
+      '中文',
+    ]);
     choose('zh');
+    expect(screen.getByRole('combobox', { name: '語言' })).toBeDefined();
     expect(heading('手牌')).not.toBeNull();
     expect(images('C1')).toHaveLength(2);
     expect(document.documentElement.lang).toBe('zh');

@@ -13,3 +13,16 @@ test('Chinese text uses LXGW WenKai Mono TC and the footer keeps Inter', async (
   );
   await expect(page.getByRole('contentinfo')).toHaveCSS('font-family', /Inter/);
 });
+
+test.describe('English visit', () => {
+  test.use({ locale: 'en-GB' });
+
+  test('loads no Chinese font stylesheet', async ({ page }) => {
+    const requested: string[] = [];
+    page.on('request', request => requested.push(request.url()));
+    await open(page, '');
+    await expect(calculator(page).getByRole('heading', { name: 'Hands' })).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect(requested.filter(url => /zh-font|lxgw/.test(url))).toEqual([]);
+  });
+});
