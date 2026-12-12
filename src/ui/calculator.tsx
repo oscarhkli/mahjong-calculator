@@ -1,9 +1,10 @@
 import { useEffect, useId, useReducer } from 'react';
 import { BONUS_TILES, SUIT_TILES, type BonusTile, type Tile } from '../scoring';
-import { calculatorReducer, initialState, openSlots } from './calculator-state';
+import { calculatorReducer, initialState, isUsedUp, openSlots } from './calculator-state';
 import { Conditions } from './conditions';
 import type { Dictionary } from './dictionary';
 import { ExposedMelds } from './exposed-melds';
+import { CalculatorIcon, TrashIcon } from './icons';
 import { MeldBoxes } from './meld-boxes';
 import { orderedMessages } from './result';
 import { ResultTable } from './result-table';
@@ -22,6 +23,9 @@ const PALETTE_ROWS: readonly (readonly (Tile | BonusTile)[])[] = [
   BONUS_TILES,
 ];
 
+const ACTION_BUTTON =
+  'm-2 flex h-10 items-center rounded-lg bg-slate-500 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500 active:bg-slate-600';
+
 export function Calculator({ dictionary }: CalculatorProps) {
   const [state, dispatch] = useReducer(calculatorReducer, initialState);
   const messagesId = useId();
@@ -34,13 +38,14 @@ export function Calculator({ dictionary }: CalculatorProps) {
   }, [state.result]);
 
   return (
-    <>
-      <h2>{dictionary.layout.hands}</h2>
-      <div>
+    <div className="p-4">
+      <h2 className="text-white">{dictionary.layout.hands}</h2>
+      <div className="mb-5 flex w-full flex-wrap items-center justify-center rounded-lg bg-slate-300/10 shadow-md">
         {state.hand.map((tile, index) => (
           <TileButton
             key={index}
             code={tile}
+            use="remove"
             onClick={() => {
               dispatch({ type: 'removeHand', index });
             }}
@@ -56,52 +61,61 @@ export function Calculator({ dictionary }: CalculatorProps) {
           dispatch({ type: 'removeMeld', meld, index });
         }}
       />
-      <h2>{dictionary.layout.bonusTiles}</h2>
-      <div>
+      <h2 className="text-white">{dictionary.layout.bonusTiles}</h2>
+      <div className="mb-5 flex min-h-[24px] w-full flex-nowrap justify-center overflow-x-auto rounded-lg bg-slate-300/10 shadow-md">
         {state.bonus.map((tile, index) => (
           <TileButton
             key={tile}
             code={tile}
+            use="remove"
             onClick={() => {
               dispatch({ type: 'removeBonus', index });
             }}
           />
         ))}
       </div>
-      <MeldBoxes
-        dictionary={dictionary}
-        meld={state.meld}
-        onToggle={meld => {
-          dispatch({ type: 'toggleMeld', meld });
-        }}
-      />
-      {PALETTE_ROWS.map(row => (
-        <div key={row.join()}>
-          {row.map(tile => (
-            <TileButton
-              key={tile}
-              code={tile}
-              onClick={() => {
-                dispatch({ type: 'pick', tile });
-              }}
-            />
-          ))}
-        </div>
-      ))}
-      <WindButton
-        caption={dictionary.layout.prevailingWind}
-        wind={state.prevailingWind}
-        onClick={() => {
-          dispatch({ type: 'turnWind', wind: 'prevailing' });
-        }}
-      />
-      <WindButton
-        caption={dictionary.layout.seatWind}
-        wind={state.seatWind}
-        onClick={() => {
-          dispatch({ type: 'turnWind', wind: 'seat' });
-        }}
-      />
+      <div className="min-h-[76px] w-full rounded-lg bg-slate-300/10 shadow-md">
+        {PALETTE_ROWS.map(row => (
+          <div key={row.join()} className="flex w-full flex-nowrap justify-center">
+            {row.map(tile => {
+              const use = isUsedUp(state, tile) ? 'usedUp' : 'pick';
+              return (
+                <TileButton
+                  key={tile}
+                  code={tile}
+                  use={use}
+                  onClick={() => {
+                    dispatch({ type: 'pick', tile });
+                  }}
+                />
+              );
+            })}
+          </div>
+        ))}
+        <MeldBoxes
+          dictionary={dictionary}
+          meld={state.meld}
+          onToggle={meld => {
+            dispatch({ type: 'toggleMeld', meld });
+          }}
+        />
+      </div>
+      <div className="flex flex-wrap justify-center gap-4">
+        <WindButton
+          caption={dictionary.layout.prevailingWind}
+          wind={state.prevailingWind}
+          onClick={() => {
+            dispatch({ type: 'turnWind', wind: 'prevailing' });
+          }}
+        />
+        <WindButton
+          caption={dictionary.layout.seatWind}
+          wind={state.seatWind}
+          onClick={() => {
+            dispatch({ type: 'turnWind', wind: 'seat' });
+          }}
+        />
+      </div>
       <Conditions
         dictionary={dictionary}
         win={state.win}
@@ -109,32 +123,45 @@ export function Calculator({ dictionary }: CalculatorProps) {
           dispatch({ type: 'toggle', condition });
         }}
       />
-      <div id={messagesId} aria-live="polite">
-        {orderedMessages(state.messages).map(code => (
-          <p key={code}>
-            <span aria-hidden="true">{dictionary.result.warning}</span> {dictionary.errors[code]}
-          </p>
-        ))}
+      <div id={messagesId} aria-live="polite" className="m-1 flex justify-center">
+        {state.messages.length > 0 && (
+          <div className="m-1 w-auto rounded-lg bg-slate-500 p-4 text-center text-sm font-bold text-white shadow-md">
+            {orderedMessages(state.messages).map(code => {
+              const text = dictionary.errors[code];
+              return (
+                <p key={code}>
+                  <span aria-hidden="true">{dictionary.result.warning}</span> {text}
+                </p>
+              );
+            })}
+          </div>
+        )}
       </div>
-      <button
-        type="button"
-        aria-describedby={messagesId}
-        onClick={() => {
-          dispatch({ type: 'calculate' });
-        }}
-      >
-        {dictionary.layout.calculate}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          dispatch({ type: 'clear' });
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      >
-        {dictionary.layout.clear}
-      </button>
+      <div className="flex flex-wrap justify-center">
+        <button
+          type="button"
+          className={ACTION_BUTTON}
+          aria-label={dictionary.layout.calculate}
+          aria-describedby={messagesId}
+          onClick={() => {
+            dispatch({ type: 'calculate' });
+          }}
+        >
+          <CalculatorIcon className="w-10 md:w-6" />
+        </button>
+        <button
+          type="button"
+          className={ACTION_BUTTON}
+          aria-label={dictionary.layout.clear}
+          onClick={() => {
+            dispatch({ type: 'clear' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <TrashIcon className="w-10 md:w-6" />
+        </button>
+      </div>
       {state.result !== undefined && <ResultTable dictionary={dictionary} result={state.result} />}
-    </>
+    </div>
   );
 }

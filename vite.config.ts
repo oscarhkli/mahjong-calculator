@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 
 const basePath = process.env['BASE_PATH'] ?? '';
@@ -5,6 +6,7 @@ const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
 
 export default defineConfig({
   base,
+  plugins: [tailwindcss()],
   build: {
     assetsInlineLimit: 0,
     rolldownOptions: { input: ['index.html'] },

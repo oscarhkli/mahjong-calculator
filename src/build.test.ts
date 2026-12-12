@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -12,6 +12,8 @@ const cases = [
 ];
 
 const ASSET_REFERENCE = /(?:\/[\w.-]+)*\/assets\/[\w.-]+/g;
+const CSS_URL = /url\(["']?([^"')]+)["']?\)/g;
+const FONTS = ['inter-latin', 'permanent-marker-latin'];
 
 describe('vite build', () => {
   let outDir = '';
@@ -53,6 +55,20 @@ describe('vite build', () => {
           expect(existsSync(join(outDir, ref.slice(prefix.length))), ref).toBe(true);
         }
       );
+
+      const css = readdirSync(join(outDir, 'assets'))
+        .filter(name => name.endsWith('.css'))
+        .map(name => readFileSync(join(outDir, 'assets', name), 'utf8'))
+        .join('');
+      const cssUrls = [...css.matchAll(CSS_URL)].map(match => String(match[1]));
+      cssUrls.forEach(url => {
+        expect(url.startsWith(assets), url).toBe(true);
+        expect(existsSync(join(outDir, url.slice(prefix.length))), url).toBe(true);
+      });
+      FONTS.forEach(font => {
+        const found = cssUrls.filter(url => url.startsWith(`${assets}${font}-`));
+        expect(found, font).toHaveLength(1);
+      });
     },
     30_000
   );
