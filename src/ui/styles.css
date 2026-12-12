@@ -3,6 +3,15 @@
 @import '@fontsource/permanent-marker/400.css';
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-inter: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter);
   --font-brand: 'Permanent Marker', cursive;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root:lang(zh) {
+  --font-sans: 'LXGW WenKai Mono TC', ui-sans-serif, system-ui, sans-serif;
 }

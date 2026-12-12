@@ -4,6 +4,7 @@ import type { Condition, MeldKind } from './calculator-state';
 export interface Dictionary {
   readonly brand: string;
   readonly logoAlt: string;
+  readonly language: string;
   readonly menu: {
     readonly toggle: string;
     readonly close: string;
@@ -20,7 +21,7 @@ export interface Dictionary {
   };
   readonly about: {
     readonly title: string;
-    readonly paragraphs: readonly [string, string, string, string];
+    readonly paragraphs: readonly [string, ...string[]];
   };
   readonly footer: {
     readonly byline: string;

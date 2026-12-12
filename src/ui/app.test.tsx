@@ -129,6 +129,40 @@ describe('App', () => {
   });
 
   it.each([
+    {
+      row: 'hand',
+      picks: () => {
+        pick('C1');
+      },
+      button: 'C1',
+      mark: '⌫',
+    },
+    {
+      row: 'bonus row',
+      picks: () => {
+        pick('F1');
+      },
+      button: 'F1',
+      mark: '⌫',
+    },
+    {
+      row: 'exposed meld',
+      picks: () => {
+        toggle('Pong');
+        pick('C1');
+      },
+      button: 'C1C1C1',
+      mark: '⌫⌫⌫',
+    },
+    { row: 'menu close button', picks: () => undefined, button: 'Close Menu', mark: '✕' },
+  ])('marks the $row with $mark', ({ picks, button, mark }) => {
+    picks();
+    expect(screen.getAllByRole('button', { name: button, hidden: true })[0]?.textContent).toBe(
+      mark
+    );
+  });
+
+  it.each([
     { name: 'closes the menu when the screen becomes wide', matches: true, closed: 1 },
     { name: 'leaves the menu when the screen becomes narrow', matches: false, closed: 0 },
   ])('$name', ({ matches, closed }) => {
@@ -142,6 +176,66 @@ const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html
 
 const texts = (page: Document, selector: string) =>
   [...page.querySelectorAll(selector)].map(element => element.textContent);
+
+const choose = (lang: string) => {
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: lang } });
+};
+
+const heading = (name: string) => screen.queryByRole('heading', { name });
+
+describe('Language', () => {
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', () => new EventTarget());
+  });
+
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('switches to Chinese and back at once, keeping the picked tiles', () => {
+    render(<App page="calculator" />);
+    pick('C1');
+    expect(screen.getByRole('combobox', { name: 'Language' })).toBeDefined();
+    expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual([
+      'English',
+      '中文',
+    ]);
+    choose('zh');
+    expect(screen.getByRole('combobox', { name: '語言' })).toBeDefined();
+    expect(heading('手牌')).not.toBeNull();
+    expect(images('C1')).toHaveLength(2);
+    expect(document.documentElement.lang).toBe('zh');
+    choose('en');
+    expect(heading('Hands')).not.toBeNull();
+    expect(images('C1')).toHaveLength(2);
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('saves only a choice, and starts in the saved language', () => {
+    render(<App page="calculator" />);
+    expect(localStorage).toHaveLength(0);
+    choose('zh');
+    cleanup();
+    render(<App page="calculator" />);
+    expect(heading('手牌')).not.toBeNull();
+  });
+
+  it('still changes the language when the browser blocks storage', () => {
+    const blocked = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked);
+    render(<App page="calculator" />);
+    choose('zh');
+    expect(heading('手牌')).not.toBeNull();
+    expect(read).toHaveBeenCalled();
+    expect(write).toHaveBeenCalled();
+  });
+});
 
 describe('About page', () => {
   const page = parse(renderToStaticMarkup(<App page="about" />));
@@ -173,7 +267,13 @@ describe('About page', () => {
 describe('Footer', () => {
   const page = parse(
     renderToStaticMarkup(
-      <Layout dictionary={en} year={2026} currentPage="calculator">
+      <Layout
+        dictionary={en}
+        year={2026}
+        currentPage="calculator"
+        lang="en"
+        onLangChange={() => undefined}
+      >
         {null}
       </Layout>
     )

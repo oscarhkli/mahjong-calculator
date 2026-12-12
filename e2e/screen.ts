@@ -65,7 +65,7 @@ export async function remove(page: Page, code: string) {
   await click(images(page, code).first());
 }
 
-export async function meld(page: Page, kind: 'Chow' | 'Pong' | 'Kong', tiles: string) {
+export async function meld(page: Page, kind: string, tiles: string) {
   await toggle(page, kind);
   await pick(page, tiles);
   await toggle(page, kind);

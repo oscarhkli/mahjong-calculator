@@ -1,5 +1,6 @@
 @eslint/js
 @fontsource-variable/inter
+@fontsource/lxgw-wenkai-mono-tc
 @fontsource/permanent-marker
 @playwright/test
 @tailwindcss/vite
