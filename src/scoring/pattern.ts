@@ -82,8 +82,6 @@ const SELF_PICK_SWAP = { from: 'ALL_IN_TRIPLETS', to: 'SELF_TRIPLETS' } as const
   PatternType
 >;
 
-const FLOWER_WINS = ['GREAT_FLOWERS', 'FLOWER_HANDS'] as const satisfies readonly PatternType[];
-
 const NO_WIN_FROM_WALL = [
   'NINE_GATES',
   'THIRTEEN_ORPHANS',
@@ -115,13 +113,8 @@ export function cleanUp(items: readonly PatternType[]): PatternType[] {
   if (items.length === 0) {
     return ['CHICKEN_HAND'];
   }
-  const withoutWall = items.filter(type => type !== 'WIN_FROM_WALL');
-  const onlyFlowerWins =
-    items.length === 2 &&
-    items.includes('WIN_FROM_WALL') &&
-    FLOWER_WINS.some(type => items.includes(type));
-  if (onlyFlowerWins || NO_WIN_FROM_WALL.some(type => items.includes(type))) {
-    return withoutWall;
+  if (NO_WIN_FROM_WALL.some(type => items.includes(type))) {
+    return items.filter(type => type !== 'WIN_FROM_WALL');
   }
   return [...items];
 }

@@ -124,7 +124,27 @@ test.describe('Calculate', () => {
   test('seven bonus tiles and no hand is a flower hand', async ({ page }) => {
     await pick(page, 'F1 F2 F3 F4 S1 S2 S3');
     await calculate(page);
-    await expectRows(page, ['Flower Hands +3', 'Self-Pick', 'Total Faans 3']);
+    await expectRows(page, ['Flower Hands +3', 'Total Faans 3']);
+  });
+
+  test('a hand with no pattern and seven bonus tiles, then self-picked', async ({ page }) => {
+    await pick(page, 'C1 C2 C3 C4 C5 C6 D1 D2 D3 B5 B5 B5 B2 B2 F1 F2 F3 F4 S2 S3 S4');
+    await calculate(page);
+    await expectRows(page, ['Win From Wall +1', 'Flower Hands +3', 'Total Faans 4']);
+    await toggle(page, 'Self-Pick');
+    await calculate(page);
+    await expectRows(page, [
+      'Win From Wall +1',
+      'Flower Hands +3',
+      'Self-Pick +1',
+      'Total Faans 5',
+    ]);
+  });
+
+  test('nine gates keeps the flower hand', async ({ page }) => {
+    await pick(page, 'D1 D1 D1 D2 D3 D4 D5 D6 D7 D8 D9 D9 D9 D8 F1 F2 F3 F4 S2 S3 S4');
+    await calculate(page);
+    await expectRows(page, ['Nine Gates +10', 'Flower Hands +3', 'Total Faans 13 (Limit Hand)']);
   });
 });
 

@@ -6499,10 +6499,9 @@
       "faans": 13
     },
     "expected": {
-      "winningHandTypes": ["NINE_GATES"],
-      "faans": 10
-    },
-    "reasons": ["limit hand extras"]
+      "winningHandTypes": ["NINE_GATES", "FLOWER_HANDS"],
+      "faans": 13
+    }
   },
   {
     "source": "MahjongApiComponentTest#5",
@@ -6585,9 +6584,10 @@
       "faans": 3
     },
     "expected": {
-      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "winningHandTypes": ["FLOWER_HANDS"],
       "faans": 3
-    }
+    },
+    "reasons": ["flowers only"]
   },
   {
     "source": "added: winds",
@@ -7035,9 +7035,10 @@
       "faans": 3
     },
     "expected": {
-      "winningHandTypes": ["FLOWER_HANDS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "winningHandTypes": ["FLOWER_HANDS"],
       "faans": 3
-    }
+    },
+    "reasons": ["flowers only"]
   },
   {
     "source": "added: great flowers",
@@ -7113,9 +7114,10 @@
       "faans": 8
     },
     "expected": {
-      "winningHandTypes": ["GREAT_FLOWERS", "SELF_PICK_WITHOUT_EXTRA_FAAN"],
+      "winningHandTypes": ["GREAT_FLOWERS"],
       "faans": 8
-    }
+    },
+    "reasons": ["flowers only"]
   },
   {
     "source": "added: self pick",

@@ -34,6 +34,12 @@ const SELF_PICKED: readonly Win[] = ['selfPick', 'lastCatch', 'byKong', 'byDoubl
 
 const KONG_WINS: readonly Win[] = ['byKong', 'byDoubleKong'];
 
+const KEPT_ON_LIMIT_HAND: readonly PatternType[] = [
+  'WIN_FROM_WALL',
+  'FLOWER_HANDS',
+  'GREAT_FLOWERS',
+];
+
 const WIN_EVENTS: Record<Win, readonly PatternType[]> = {
   discard: [],
   selfPick: [],
@@ -87,7 +93,7 @@ function typesOf(hand: Hand): PatternType[] {
 
 function withoutSplit(hand: Hand): PatternType[] {
   if (hand.bonusTiles.length >= 7) {
-    return itemsFor(hand, NO_MELDS, []);
+    return flowerItems(hand.bonusTiles, hand.wind.seat);
   }
   return ['TRICK_HAND'];
 }
@@ -111,7 +117,7 @@ function itemsFor(hand: Hand, split: Grouping, patterns: readonly PatternType[])
   const concealedSelfPick = isConcealed(hand) && SELF_PICKED.includes(hand.win);
   const swapped = swapForSelfPick(patterns, concealedSelfPick);
   const cleaned = cleanUp([...swapped, ...bonusItems(hand, split, patterns)]);
-  return [...cleaned, ...winItems(hand, patterns, cleaned)];
+  return [...cleaned, ...winItems(hand, patterns)];
 }
 
 function specialHand(hand: Hand): PatternType | undefined {
@@ -213,7 +219,7 @@ function bonusItems(hand: Hand, split: Grouping, patterns: readonly PatternType[
     ...flowerItems(hand.bonusTiles, hand.wind.seat),
   ];
   if (hasLimitHand(patterns)) {
-    return items.filter(type => type === 'WIN_FROM_WALL');
+    return items.filter(type => KEPT_ON_LIMIT_HAND.includes(type));
   }
   return items;
 }
@@ -254,20 +260,14 @@ export function flowerItems(bonusTiles: readonly BonusTile[], seat: Wind): Patte
   return own;
 }
 
-function winItems(
-  hand: Hand,
-  patterns: readonly PatternType[],
-  items: readonly PatternType[]
-): PatternType[] {
-  const flowersOnly =
-    patterns.length === 0 && (items.includes('GREAT_FLOWERS') || items.includes('FLOWER_HANDS'));
-  const plainItem = hasLimitHand(patterns) || flowersOnly;
+function winItems(hand: Hand, patterns: readonly PatternType[]): PatternType[] {
+  const plainItem = hasLimitHand(patterns);
   const event =
     KONG_WINS.includes(hand.win) && patterns.includes('ALL_KONGS') ? [] : WIN_EVENTS[hand.win];
   if (SELF_PICKED.includes(hand.win)) {
     return [...event, plainItem ? 'SELF_PICK_WITHOUT_EXTRA_FAAN' : 'SELF_PICK'];
   }
-  if (patterns.includes('THIRTEEN_ORPHANS') || flowersOnly) {
+  if (patterns.includes('THIRTEEN_ORPHANS')) {
     return [...event, 'SELF_PICK_WITHOUT_EXTRA_FAAN'];
   }
   return [...event];
