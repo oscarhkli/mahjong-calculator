@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PatternType } from '../scoring';
 import { App } from './app';
 import { en } from './en';
+import { Layout } from './layout';
 import { ResultTable } from './result-table';
 
 const COMMON_HAND = 'D1 D2 D3 B2 B3 B4 C1 C2 C3 C4 C5 C6 D5 D5';
@@ -42,7 +43,7 @@ describe('App', () => {
     vi.stubGlobal('scrollTo', scrollTo);
     HTMLElement.prototype.hidePopover = hidePopover;
     vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(PAGE_HEIGHT);
-    render(<App />);
+    render(<App page="calculator" />);
   });
 
   afterEach(() => {
@@ -134,6 +135,54 @@ describe('App', () => {
     wideScreen.matches = matches;
     wideScreen.dispatchEvent(new Event('change'));
     expect(hidePopover).toHaveBeenCalledTimes(closed);
+  });
+});
+
+const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+
+const texts = (page: Document, selector: string) =>
+  [...page.querySelectorAll(selector)].map(element => element.textContent);
+
+describe('About page', () => {
+  const page = parse(renderToStaticMarkup(<App page="about" />));
+
+  it('shows its heading and four paragraphs', () => {
+    expect(texts(page, 'main h1')).toEqual(['About Mahjong101']);
+    expect(texts(page, 'main p')).toEqual([
+      'When friends gather in Hong Kong, there’s one classic activity that always stands out – playing Mahjong. It’s a timeless favourite.',
+      'But let’s be honest: the Hong Kong Mahjong scoring system can be daunting. With over 15 types of winning hands and more than 10 scoring rules, it’s a challenge to keep everything straight. Usually, there’s that one friend who knows it all. But what if they’re not around?',
+      'No need to worry or feel awkward – Mahjong101 is here to help. It calculates faans for you in seconds. Simply input your hand, exposed melds, and game conditions, and Mahjong101 will deliver an accurate score with a detailed breakdown.',
+      'Master the faan system and enjoy stress-free Mahjong with Mahjong101!',
+    ]);
+  });
+
+  it('lets the text be selected', () => {
+    expect(page.querySelector('main .select-text h1')).not.toBeNull();
+    expect(page.querySelectorAll('main .select-text p')).toHaveLength(4);
+  });
+
+  it('lists About before Score Calculator in the nav', () => {
+    expect(texts(page, 'header > div > nav a')).toEqual(['About', 'Score Calculator']);
+  });
+});
+
+describe('Footer', () => {
+  const page = parse(
+    renderToStaticMarkup(
+      <Layout dictionary={en} year={2026} currentPage="calculator">
+        {null}
+      </Layout>
+    )
+  );
+
+  it('links to Ko-fi in a new tab with a button image served by this site', () => {
+    const link = page.querySelector('footer a[href="https://ko-fi.com/Q5Q219FE1Z"]');
+    expect(link?.getAttribute('target')).toBe('_blank');
+    expect(link?.getAttribute('aria-label')).toBe('Support me at ko-fi.com');
+    const image = link?.querySelector('img');
+    expect(image?.getAttribute('alt')).toBe('Buy Me a Coffee at ko-fi.com');
+    expect(image?.getAttribute('src')).toContain('kofi');
+    expect(image?.getAttribute('src')).not.toContain('ko-fi.com');
   });
 });
 

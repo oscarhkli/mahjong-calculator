@@ -4,5 +4,6 @@ import './styles.css';
 
 const root = document.getElementById('root');
 if (root) {
-  createRoot(root).render(<App />);
+  const page = root.dataset['page'] === 'about' ? 'about' : 'calculator';
+  createRoot(root).render(<App page={page} />);
 }

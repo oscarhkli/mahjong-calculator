@@ -2,12 +2,16 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Dictionary } from './dictionary';
 import icon from './icon.png';
 import { CloseIcon, MenuIcon } from './icons';
+import kofi from './kofi.png';
 
 const LOGO_SIZE = 32;
 const WIDE_SCREEN = '(min-width: 768px)';
 const LINK = 'transition-all duration-300 ease-in-out hover:bg-slate-600 hover:text-slate-50';
 
-const PAGES = [{ name: 'calculator', href: import.meta.env.BASE_URL }] as const satisfies readonly {
+const PAGES = [
+  { name: 'about', href: `${import.meta.env.BASE_URL}about` },
+  { name: 'calculator', href: import.meta.env.BASE_URL },
+] as const satisfies readonly {
   readonly name: keyof Dictionary['pages'];
   readonly href: string;
 }[];
@@ -130,26 +134,37 @@ function PageLinks({
 }
 
 function Footer({ dictionary, year }: DictionaryProps & { readonly year: number }) {
-  const { byline, author, authorLabel, copyright } = dictionary.footer;
+  const { byline, author, authorLabel, copyright, donateLabel, donateAlt } = dictionary.footer;
   return (
     <footer className="mt-auto flex min-h-[100px] w-full flex-wrap items-center bg-slate-500 p-4 text-sm text-white">
       <div className="mb-2">
         <Logo dictionary={dictionary} />
       </div>
-      <div className="ml-auto min-w-24 px-1">
-        <p>
-          {byline}&nbsp;
-          <a
-            href="https://oscarhkli.com"
-            target="_blank"
-            rel="noreferrer"
-            aria-label={authorLabel}
-            className="font-bold text-white underline transition-all duration-300 ease-in-out hover:brightness-75"
-          >
-            {author}
-          </a>
-        </p>
-        <p className="text-xs">{copyright.replace('{year}', String(year))}</p>
+      <div className="ml-auto flex items-center space-x-2">
+        <a
+          href="https://ko-fi.com/Q5Q219FE1Z"
+          target="_blank"
+          rel="noreferrer"
+          aria-label={donateLabel}
+          className="w-[145px] transition-all duration-300 ease-in-out hover:brightness-90"
+        >
+          <img src={kofi} alt={donateAlt} width={145} height={36} />
+        </a>
+        <div className="min-w-24 px-1">
+          <p>
+            {byline}&nbsp;
+            <a
+              href="https://oscarhkli.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={authorLabel}
+              className="font-bold text-white underline transition-all duration-300 ease-in-out hover:brightness-75"
+            >
+              {author}
+            </a>
+          </p>
+          <p className="text-xs">{copyright.replace('{year}', String(year))}</p>
+        </div>
       </div>
     </footer>
   );
