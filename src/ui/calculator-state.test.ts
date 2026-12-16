@@ -313,12 +313,6 @@ describe('Calculate', () => {
     expect(second.result).toEqual(first.result);
   });
 
-  it('with an error while a result shows, hides the result and shows the message', () => {
-    const state = calculatorReducer(calculatorReducer(scored(), toggle('byKong')), calculate);
-    expect(state.result).toBeUndefined();
-    expect(state.messages).toEqual(['winByKong']);
-  });
-
   it('a success after an error clears the messages', () => {
     const failed = play([...pick('C1'), calculate]);
     const rest = COMMON_HAND.filter((_, i) => i !== COMMON_HAND.indexOf('C1'));
@@ -355,27 +349,33 @@ describe('Calculate', () => {
       actions: [{ type: 'removeBonus', index: 0 }],
       hidden: false,
     },
+    { name: 'a checkbox hides the result', actions: [toggle('selfPick')], hidden: true },
+    { name: 'a seat wind turn hides the result', actions: [turn('seat')], hidden: true },
     {
-      name: 'a wind turn keeps the result',
-      actions: [turn('seat'), turn('prevailing')],
+      name: 'a prevailing wind turn hides the result',
+      actions: [turn('prevailing')],
+      hidden: true,
+    },
+    {
+      name: 'a disabled checkbox keeps the result',
+      actions: [toggle('selfPick'), calculate, toggle('robbingKong')],
       hidden: false,
     },
-    { name: 'a checkbox keeps the result', actions: [toggle('selfPick')], hidden: false },
   ])('$name', ({ actions, hidden }) => {
     const state = actions.reduce(calculatorReducer, scored());
     expect(state.result === undefined).toBe(hidden);
   });
 
-  it('a checkbox or wind change shows the old result until Calculate', () => {
-    const changed = [toggle('selfPick'), turn('seat')].reduce(calculatorReducer, scored());
-    expect(typesOf(changed)).not.toContain('SELF_PICK');
-    expect(typesOf(calculatorReducer(changed, calculate))).toContain('SELF_PICK');
+  it('Calculate after a change scores the new inputs', () => {
+    const state = [toggle('selfPick'), turn('seat'), calculate].reduce(calculatorReducer, scored());
+    expect(typesOf(state)).toContain('SELF_PICK');
   });
 
   it.each<{ name: string; actions: CalculatorAction[] }>([
     { name: 'a pick', actions: pick('C2') },
     { name: 'a removal', actions: [{ type: 'removeHand', index: 0 }] },
     { name: 'a checkbox', actions: [toggle('selfPick')] },
+    { name: 'a wind turn', actions: [turn('seat')] },
   ])('$name keeps the messages', ({ actions }) => {
     const failed = play([...pick('C1'), calculate]);
     const state = actions.reduce(calculatorReducer, failed);
@@ -735,6 +735,12 @@ describe('exposed melds and the result', () => {
     const scored = play([...FLOWER_HAND, calculate]);
     expect(scored.result).toBeDefined();
     expect(play([...FLOWER_HAND, calculate, ...meldPick('chows', 'C1')]).result).toBeUndefined();
+  });
+
+  it('a hand pick hides a flower hand result', () => {
+    const scored = play([...FLOWER_HAND, calculate]);
+    expect(scored.result).toBeDefined();
+    expect(calculatorReducer(scored, { type: 'pick', tile: 'C1' }).result).toBeUndefined();
   });
 
   it('a meld removal hides the result', () => {
