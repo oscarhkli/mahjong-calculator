@@ -86,9 +86,7 @@ function pickTile(state: CalculatorState, tile: Tile | BonusTile): CalculatorSta
 }
 
 function pickBonus(state: CalculatorState, tile: BonusTile): CalculatorState {
-  return state.bonus.includes(tile)
-    ? state
-    : { ...state, bonus: [...state.bonus, tile], result: undefined };
+  return state.bonus.includes(tile) ? state : { ...state, bonus: [...state.bonus, tile] };
 }
 
 function pickSuited(state: CalculatorState, tile: Tile): CalculatorState {
@@ -107,9 +105,7 @@ function pickSuited(state: CalculatorState, tile: Tile): CalculatorState {
         ? withMelds(state, { kongs: [...kongs, tile] })
         : state;
     case undefined:
-      return fits(state, [tile], 1)
-        ? { ...state, hand: [...state.hand, tile], result: undefined }
-        : state;
+      return fits(state, [tile], 1) ? { ...state, hand: [...state.hand, tile] } : state;
   }
 }
 
@@ -117,7 +113,7 @@ function withMelds(
   state: CalculatorState,
   changed: Partial<Hand['exposedMelds']>
 ): CalculatorState {
-  return { ...state, melds: { ...state.melds, ...changed }, result: undefined };
+  return { ...state, melds: { ...state.melds, ...changed } };
 }
 
 function removeMeld(state: CalculatorState, kind: MeldKind, index: number): CalculatorState {
@@ -158,15 +154,13 @@ function toggleCondition(win: Win, condition: Condition): Win {
 }
 
 function removeHandTile(state: CalculatorState, index: number): CalculatorState {
-  return state.hand[index] === undefined
-    ? state
-    : { ...state, hand: without(state.hand, index), result: undefined };
+  return state.hand[index] === undefined ? state : { ...state, hand: without(state.hand, index) };
 }
 
 function removeBonusTile(state: CalculatorState, index: number): CalculatorState {
   return state.bonus[index] === undefined
     ? state
-    : { ...state, bonus: without(state.bonus, index), result: undefined };
+    : { ...state, bonus: without(state.bonus, index) };
 }
 
 function turned(wind: Wind): Wind {
@@ -199,10 +193,19 @@ function calculate(state: CalculatorState): CalculatorState {
     : { ...state, result: undefined, messages: scored.errors };
 }
 
+const SCORED_INPUTS = ['hand', 'bonus', 'melds', 'prevailingWind', 'seatWind', 'win'] as const;
+
 export function calculatorReducer(
   state: CalculatorState,
   action: CalculatorAction
 ): CalculatorState {
+  const next = applyAction(state, action);
+  return SCORED_INPUTS.some(input => next[input] !== state[input])
+    ? { ...next, result: undefined }
+    : next;
+}
+
+function applyAction(state: CalculatorState, action: CalculatorAction): CalculatorState {
   switch (action.type) {
     case 'pick':
       return pickTile(state, action.tile);

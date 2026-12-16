@@ -209,13 +209,17 @@ test.describe('Error', () => {
 });
 
 test.describe('Change', () => {
-  test('a wind or a checkbox keeps the result, removing a tile hides it', async ({ page }) => {
+  test('a checkbox, a wind or a tile change hides the result until Calculate', async ({ page }) => {
     await pick(page, COMMON_HAND);
     await calculate(page);
     await expect(resultHeading(page)).toBeVisible();
-    await turnPrevailingWind(page, 1);
-    await expect(resultHeading(page)).toBeVisible();
     await toggle(page, 'Self-Pick');
+    await expect(resultHeading(page)).toHaveCount(0);
+    await calculate(page);
+    await expect(resultHeading(page)).toBeVisible();
+    await turnPrevailingWind(page, 1);
+    await expect(resultHeading(page)).toHaveCount(0);
+    await calculate(page);
     await expect(resultHeading(page)).toBeVisible();
     await remove(page, 'D5');
     await expect(resultHeading(page)).toHaveCount(0);
